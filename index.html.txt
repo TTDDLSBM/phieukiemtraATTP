@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Hệ Thống Phiếu Kiểm Tra ATTP & Suất Ăn</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --yes: #15803d;
+      --yes-bg: #dcfce7;
+      --no: #b91c1c;
+      --no-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .btn-back {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* HOME MENU */
+    .home-intro {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .form-card:active { transform: scale(0.99); border-color: var(--primary); }
+    .form-card-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ccfbf1;
+      color: var(--primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+    .form-card-body { flex: 1; }
+    .form-card-title { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+    .form-card-sub { font-size: 12.5px; color: var(--muted); }
+    .form-card-arrow { color: #94a3b8; font-size: 20px; font-weight: bold; }
+
+    /* FORM SECTIONS */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-group { margin-bottom: 10px; }
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .time-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .time-cell input {
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .time-cell span {
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .btn-small {
+      background: #e2e8f0;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* CHECKLIST ITEMS */
+    .group-header {
+      background: #f0fdfa;
+      border-left: 4px solid var(--primary);
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary-dark);
+      margin: 14px 0 8px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .subgroup-header {
+      background: #f8fafc;
+      padding: 7px 11px;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 13.5px;
+      color: #334155;
+      margin: 8px 0 6px 0;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .check-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .check-item-text {
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .check-stt {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+    .check-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .toggle-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      padding: 9px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .toggle-btn.active-yes {
+      background: var(--yes-bg);
+      border-color: var(--yes);
+      color: var(--yes);
+    }
+    .toggle-btn.active-no {
+      background: var(--no-bg);
+      border-color: var(--no);
+      color: var(--no);
+    }
+
+    /* SIGNATURE PAD */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .sig-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .sig-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+    .sig-box-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    canvas.sig-canvas {
+      width: 100%;
+      height: 120px;
+      background: #fff;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      touch-action: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* BOTTOM ACTION BAR */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 60;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .btn-action {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-pdf { background: var(--primary); color: #fff; }
+    .btn-word { background: #1d4ed8; color: #fff; }
+    .btn-clear { background: #fee2e2; color: #b91c1c; flex: 0.55; }
+
+    /* PRINT / A4 SHEET PREVIEW */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm 12mm 14mm;
+      }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #app-ui {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        font-family: "Times New Roman", Times, serif;
+        color: #000;
+        font-size: 12.5pt;
+        line-height: 1.35;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app-ui">
+  <div class="topbar">
+    <h1 id="topbar-title">Danh Sách Phiếu Kiểm Tra</h1>
+    <button id="btn-back" class="btn-back" style="display:none;" onclick="goHome()">← Chọn phiếu</button>
+  </div>
+
+  <!-- MÀN HÌNH 1: CHỌN PHIẾU -->
+  <div id="home-view" class="container">
+    <div class="home-intro">
+      Chọn biểu mẫu bên dưới để tích <strong>Có / Không</strong>, ghi nhận xét, ký tên và xuất file <strong>PDF hoặc Word khổ A4</strong>. Dữ liệu đang nhập tự động lưu trên máy.
+    </div>
+    <div id="form-list" class="form-grid"></div>
+  </div>
+
+  <!-- MÀN HÌNH 2: NHẬP LIỆU PHIẾU -->
+  <div id="editor-view" class="container" style="display:none;">
+    <div class="card">
+      <div class="section-title">
+        <span>Thông tin chung</span>
+        <button class="btn-small" onclick="fillCurrentDateTime()">Điền giờ hiện tại</button>
+      </div>
+      <div class="field-group">
+        <label>Thành viên kiểm tra</label>
+        <input type="text" id="inp-member" placeholder="Nhập họ tên thành viên kiểm tra..." oninput="saveCurrentState()" />
+      </div>
+      <div class="field-group">
+        <label>Địa điểm kiểm tra</label>
+        <input type="text" id="inp-location" placeholder="VD: Bếp ăn A11, Căng tin, Cửa hàng tiện ích..." oninput="saveCurrentState()" />
+      </div>
+      <div class="field-group" style="margin-bottom:0;">
+        <label>Thời gian kiểm tra</label>
+        <div class="time-row">
+          <div class="time-cell"><input type="text" id="inp-hour" placeholder="00" oninput="saveCurrentState()" /><span>Giờ</span></div>
+          <div class="time-cell"><input type="text" id="inp-minute" placeholder="00" oninput="saveCurrentState()" /><span>Phút</span></div>
+          <div class="time-cell"><input type="text" id="inp-day" placeholder="00" oninput="saveCurrentState()" /><span>Ngày</span></div>
+          <div class="time-cell"><input type="text" id="inp-month" placeholder="00" oninput="saveCurrentState()" /><span>Tháng</span></div>
+          <div class="time-cell"><input type="text" id="inp-year" placeholder="2026" oninput="saveCurrentState()" /><span>Năm</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="checklist-container"></div>
+
+    <!-- PHẦN NHẬN XÉT / GHI CHÚ -->
+    <div class="card" id="notes-card">
+      <div class="section-title">
+        <span>Nhận xét / Ghi chú (Dòng kẻ cuối phiếu)</span>
+      </div>
+      <textarea id="inp-notes" rows="5" placeholder="Nhập nội dung nhận xét, kiến nghị (nếu để trống khi xuất file sẽ in ra các dòng chấm như mẫu giấy)..." oninput="saveCurrentState()"></textarea>
+    </div>
+
+    <!-- PHẦN CHỮ KÝ -->
+    <div class="card">
+      <div class="section-title"><span>Ký xác nhận</span></div>
+      <div class="sig-grid">
+        <div class="sig-box">
+          <div class="sig-box-title">
+            <span id="sig-left-label">Xác nhận của Công ty cung cấp suất ăn</span>
+            <button class="btn-small" onclick="clearSignature('left')">Xóa chữ ký</button>
+          </div>
+          <canvas id="sig-left" class="sig-canvas"></canvas>
+          <input type="text" id="inp-sign-left-name" placeholder="Họ và tên người ký bên trái..." oninput="saveCurrentState()" />
+        </div>
+        <div class="sig-box">
+          <div class="sig-box-title">
+            <span id="sig-right-label">Người kiểm tra, giám sát</span>
+            <button class="btn-small" onclick="clearSignature('right')">Xóa chữ ký</button>
+          </div>
+          <canvas id="sig-right" class="sig-canvas"></canvas>
+          <input type="text" id="inp-sign-right-name" placeholder="Họ và tên người kiểm tra..." oninput="saveCurrentState()" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bottom-bar" class="bottom-bar" style="display:none;">
+    <button class="btn-action btn-clear" onclick="resetCurrentForm()">Làm mới</button>
+    <button class="btn-action btn-pdf" onclick="exportPDF()">In / Lưu PDF A4</button>
+    <button class="btn-action btn-word" onclick="exportWord()">Tải Word (.doc)</button>
+  </div>
+</div>
+
+<!-- VÙNG DÀN TRANG CHUẨN A4 ĐỂ IN / XUẤT PDF -->
+<div id="print-area"></div>
+
+<script>
+const FORMS = [
+  {
+    id: "phieu-suat-an",
+    title: "PHIẾU KIỂM TRA VỀ SUẤT ĂN",
+    subtitle: "4 nhóm mục: Số lượng, Quy cách suất ăn, Dinh dưỡng & vi sinh, Lưu mẫu",
+    colHeader: "Nội dung",
+    hasGroupCol: true,
+    noteLines: 9,
+    leftSignTitle: "Xác nhận của Công ty cung cấp suất ăn",
+    rightSignTitle: "Người kiểm tra, giám sát",
+    sections: [
+      {
+        stt: "1",
+        groupName: "Số lượng suất ăn",
+        items: [
+          { id: "sa_1_1", text: "Đủ số lượng theo báo ăn" },
+          { id: "sa_1_2", text: "Có dán nhãn đúng quy định" }
+        ]
+      },
+      {
+        stt: "2",
+        groupName: "Quy cách suất ăn",
+        subgroups: [
+          {
+            title: "Chất lượng cháo",
+            items: [
+              { id: "sa_2_1", text: "Cháo bị tách nước, nấu sai định lượng, sai chủng loại?" },
+              { id: "sa_2_2", text: "Cháo bị khê hay có mùi chua?" }
+            ]
+          },
+          {
+            title: "Chất lượng súp",
+            items: [
+              { id: "sa_2_3", text: "Mùi vị của súp có chua không?" },
+              { id: "sa_2_4", text: "Độ đặc của súp đạt yêu cầu?" },
+              { id: "sa_2_5", text: "Súp nấu đúng chủng loại, định lượng không?" }
+            ]
+          },
+          {
+            title: "Chất lượng cơm",
+            items: [
+              { id: "sa_2_6", text: "Cơm có mềm dẻo, không sống sượng, không nát, không khê?" },
+              { id: "sa_2_7", text: "Cơm miến nấu có đạt yêu cầu kỹ thuật (mềm, dẻo, cơm và miến quyện vào nhau, miến không bị khô?" },
+              { id: "sa_2_8", text: "Cơm nát của các suất tập nuốt nấu có đạt yêu cầu kỹ thuật?" }
+            ]
+          },
+          {
+            title: "Chất lượng các món ăn",
+            items: [
+              { id: "sa_2_9", text: "Món ăn có mùi ôi, thiu?" },
+              { id: "sa_2_10", text: "Thay đổi món ăn trong thực đơn có báo trước với TTDD?" }
+            ]
+          },
+          {
+            title: "Chất lượng các suất ăn đặc biệt (ghép tạng, tập nuốt, thực đơn riêng)",
+            items: [
+              { id: "sa_2_11", text: "Suất ăn ghép tạng có được chia ở phòng riêng biệt không?" },
+              { id: "sa_2_12", text: "Suất ăn tập nuốt có trơn, mềm, dễ nuốt đạt yêu cầu kỹ thuật đúng giai đoạn chế biến không?" }
+            ]
+          },
+          {
+            title: "Chất lượng các loại quả/tráng miệng kèm theo các suất ăn tự chọn",
+            items: [
+              { id: "sa_2_13", text: "Các loại quả tươi, còn nguyên vẹn, không bị dập nát?" },
+              { id: "sa_2_14", text: "Có đúng thực đơn và đủ định lượng?" },
+              { id: "sa_2_15", text: "Đồ bao gói sẵn bao bì còn nguyên vẹn và còn hạn sử dụng?" },
+              { id: "sa_2_16", text: "Định lượng đúng theo thực đơn?" },
+              { id: "sa_2_17", text: "Dụng cụ ăn sạch?" },
+              { id: "sa_2_18", text: "Suất ăn đặc biệt đúng kỹ thuật?" }
+            ]
+          }
+        ]
+      },
+      {
+        stt: "3",
+        groupName: "Chỉ tiêu dinh dưỡng và vi sinh",
+        items: [
+          { id: "sa_3_1", text: "Có lấy mẫu định kỳ/đột xuất?" },
+          { id: "sa_3_2", text: "Kết quả đạt tiêu chuẩn theo quy định?" }
+        ]
+      },
+      {
+        stt: "4",
+        groupName: "Lưu mẫu",
+        items: [
+          { id: "sa_4_1", text: "Có tủ lưu mẫu riêng biệt?" },
+          { id: "sa_4_2", text: "Nhiệt độ tủ lưu mẫu đảm bảo (2-8° C), có nhiệt kế đo nhiệt độ tủ?" },
+          { id: "sa_4_3", text: "Lưu đầy đủ các mẫu thực phẩm theo thực đơn hàng ngày?" },
+          { id: "sa_4_4", text: "Các mẫu thực phẩm lưu đủ định lượng theo quy định? (đặc 100g, lỏng 150ml)" },
+          { id: "sa_4_5", text: "Mẫu lưu được niêm phong, ghi đầy đủ thông tin theo quy định?" },
+          { id: "sa_4_6", text: "Mẫu thức ăn có được để riêng từng bữa, từng ngày?" },
+          { id: "sa_4_7", text: "Thời gian lưu mẫu có đảm bảo 24h?" },
+          { id: "sa_4_8", text: "Tủ lưu mẫu vệ sinh sạch sẽ?" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "phieu-van-chuyen",
+    title: "PHIẾU KIỂM TRA VỀ VẬN CHUYỂN SUẤT ĂN",
+    subtitle: "9 tiêu chí kiểm tra vận chuyển, nhiệt độ, bàn giao suất ăn",
+    colHeader: "Nội dung",
+    hasGroupCol: false,
+    noteLines: 11,
+    leftSignTitle: "Xác nhận của Công ty cung cấp suất ăn",
+    rightSignTitle: "Người kiểm tra, giám sát",
+    sections: [
+      {
+        items: [
+          { id: "vc_1", stt: "1", text: "Phương tiện vận chuyển suất ăn được vệ sinh sạch?" },
+          { id: "vc_2", stt: "2", text: "Đối với thức ăn nóng có chế độ vận chuyển bảo quản nóng? (nhiệt độ suất ăn khi bàn giao trên 50°C)" },
+          { id: "vc_3", stt: "3", text: "Đối với thức ăn cần bảo quản lạnh có đảm bảo nhiệt độ trước khi vận chuyển? (< 20°C)" },
+          { id: "vc_4", stt: "4", text: "Canh, thức ăn lỏng có thiết bị chuyên dụng tránh làm xáo trộn, đổ vỡ?" },
+          { id: "vc_5", stt: "5", text: "Suất ăn bàn giao cho TT/ khoa/phòng có đúng giờ quy định?" },
+          { id: "vc_6", stt: "6", text: "Suất ăn bàn giao cho TT/khoa/phòng đủ số lượng, đúng ký hiệu?" },
+          { id: "vc_7", stt: "7", text: "Đũa thìa kèm theo được bao gói kín sạch sẽ?" },
+          { id: "vc_8", stt: "8", text: "Suất ăn khi bàn giao cho TT/ khoa/ phòng có ký nhận đầy đủ?" },
+          { id: "vc_9", stt: "9", text: "Suất ăn có được bàn giao đến tận tay người bệnh không?" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "phieu-nguon-goc",
+    title: "PHIẾU KIỂM TRA NGUỒN GỐC THỰC PHẨM",
+    subtitle: "Mục I: Kiểm soát nguyên liệu đầu vào & Mục II: Tình trạng cảm quan thực phẩm",
+    sttLabel: "TT",
+    colHeader: "Nội dung",
+    hasGroupCol: false,
+    noteLines: 14,
+    leftSignTitle: "Xác nhận của Công ty cung cấp suất ăn",
+    rightSignTitle: "Người kiểm tra, giám sát",
+    sections: [
+      {
+        roman: "I",
+        groupName: "Kiểm soát nguyên liệu đầu vào",
+        items: [
+          { id: "ng_1_1", stt: "1", text: "Nguồn gốc các thực phẩm nhập có đúng so với hợp đồng đã ký giữa đơn vị cung cấp thực phẩm với Công ty không?" },
+          { id: "ng_1_2", stt: "2", text: "Hóa đơn, phiếu xuất kho có đúng nơi đã đăng ký hợp đồng không?" },
+          { id: "ng_1_3", stt: "3", text: "Đối với loại thực phẩm tươi sống, đông lạnh: Giấy chứng nhận kiểm dịch động vật; thông tin trên nhãn sản phẩm (tên sản phẩm, nhà sản xuất, địa chỉ sản xuất, ngày sản xuất, hạn dùng, quy cách đóng gói, yêu cầu bảo quản...)." },
+          { id: "ng_1_4", stt: "4", text: "Đối với loại thực phẩm bao gói sẵn: Kiểm tra nhãn sản phẩm (tên sản phẩm, cơ sở sản xuất, địa chỉ sản xuất, lô sản xuất, ngày sản xuất, thời hạn sử dụng, quy cách đóng gói, khối lượng, hướng dẫn sử dụng, yêu cầu bảo quản). Kiểm tra các giấy tờ liên quan đến sản phẩm (giấy chứng nhận đủ điều kiện ATTP, giấy tiếp nhận công bố hợp quy hoặc giấy xác nhận công bố phù hợp quy định ATTP đối với sản phẩm...)." },
+          { id: "ng_1_5", stt: "5", text: "Nguồn nguyên liệu thực phẩm có vi phạm các nội dung tại Mục 1: Vi phạm quy định về điều kiện đảm bảo an toàn đối với sản phẩm thực phẩm trong Chương II. Hành vi vi phạm hành chính, hình thức xử phạt, mức phạt và biện pháp khắc phục của Nghị định 155/2018/NĐ-CP ngày 04/9/2018 và Nghị định 124/2021/NĐ-CP ngày 28/12/2021 Quy định xử phạt về vi phạm hành chính về an toàn thực phẩm." }
+        ]
+      },
+      {
+        roman: "II",
+        groupName: "Kiểm tra đánh giá tình trạng cảm quan về chất lượng, ATTP của thực phẩm",
+        items: [
+          { id: "ng_2_1", stt: "1", text: "Rau, củ tươi xanh; còn nguyên vẹn; không bị hỏng, dập nát." },
+          { id: "ng_2_2", stt: "2", text: "Thịt lợn có màu hồng tươi, không rỉ nước, độ đàn hồi cao." },
+          { id: "ng_2_3", stt: "3", text: "Thịt bò có màu đỏ tươi, thớ nhỏ mịn, mỡ bò màu vàng nhạt." },
+          { id: "ng_2_4", stt: "4", text: "Thịt gà thớ thịt mịn, độ đàn hồi cao, da gà lành lặn, không có vết bẩn mốc, không có vết lạ." },
+          { id: "ng_2_5", stt: "5", text: "Cá tươi, mình cá ít nhớt, có mùi tanh đặc trưng, mang khép kín màu đỏ tươi hoặc đỏ sẫm. Mắt cá sáng và hơi lồi. Thịt cá chắc, sự đàn hồi cao, thịt dính chặt với xương." },
+          { id: "ng_2_6", stt: "6", text: "Tôm, mực còn tươi, nguyên con, đầu dính chặt với thân; sờ vào có cảm giác mềm dẻo, căng tự nhiên, độ đàn hồi cao; ngửi có mùi tanh đặc trưng, không có mùi lạ (như mùi khai, mùi hắc, mùi hôi...)." },
+          { id: "ng_2_7", stt: "7", text: "Đối với thực phẩm đông lạnh: đóng gói không bị kết dính lại với nhau, bên trong không có nước, không bị đóng đá hoặc kết băng; thông tin về hạn sử dụng và ngày sản xuất được in trên bao bì và phải còn hạn sử dụng." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "phieu-ve-sinh-van-hanh",
+    title: "PHIẾU KIỂM TRA ĐIỀU KIỆN VỆ SINH CHUNG, VẬN HÀNH",
+    subtitle: "9 mục từ I đến IX: Dụng cụ, Sơ chế, Chế biến, Sổ sách, Chia suất ăn, Nhân viên, Bảo quản, Test nhanh, Vi phạm khác",
+    colHeader: "Nội dung",
+    hasGroupCol: false,
+    noteLines: 5,
+    leftSignTitle: "Xác nhận của Công ty cung cấp suất ăn",
+    rightSignTitle: "Người kiểm tra, giám sát",
+    sections: [
+      {
+        roman: "I",
+        groupName: "Kiểm tra dụng cụ, vệ sinh chung",
+        items: [
+          { id: "vs_1_1", stt: "1", text: "Dụng cụ chứa đựng thực phẩm, dụng cụ nấu, bàn chia suất ăn, xe vận chuyển đồ ăn được vệ sinh sạch?" },
+          { id: "vs_1_2", stt: "2", text: "• Test định kỳ bát, đĩa, thớt, dụng cụ nấu\n- Tổng số vi khuẩn hiếu khí\n- Coliform, ecoli, tụ cầu..." },
+          { id: "vs_1_3", stt: "3", text: "Khu vực nhập thực phẩm, sơ chế, chế biến, khu chia suất ăn được vệ sinh sạch?" },
+          { id: "vs_1_4", stt: "4", text: "Sàn bếp được vệ sinh sạch sẽ, không còn đọng nước?" },
+          { id: "vs_1_5", stt: "5", text: "Có biện pháp hạn chế côn trùng và động vật gây hại?" },
+          { id: "vs_1_6", stt: "6", text: "Thùng rác có nắp đậy?" }
+        ]
+      },
+      {
+        roman: "II",
+        groupName: "Kiểm tra khâu sơ chế",
+        items: [
+          { id: "vs_2_1", stt: "1", text: "Rau, củ được loại bỏ phần không ăn được và được rửa sạch theo đúng quy trình?" },
+          { id: "vs_2_2", stt: "2", text: "Các loại thực phẩm sống (thịt, cá, tôm...) phải được làm sạch và loại bỏ phần không ăn được?" },
+          { id: "vs_2_3", stt: "3", text: "Thực phẩm bao gói bao bì còn nguyên vẹn và còn hạn sử dụng?" }
+        ]
+      },
+      {
+        roman: "III",
+        groupName: "Kiểm tra khâu chế biến",
+        items: [
+          { id: "vs_3_1", stt: "1", text: "Người tham gia chế biến phải mặc trang phục, đội mũ, đeo khẩu trang..." },
+          { id: "vs_3_2", stt: "2", text: "Dụng cụ chứa đựng thực phẩm sống – chín riêng biệt?" },
+          { id: "vs_3_3", stt: "3", text: "Nơi để thực phẩm sống – chín riêng biệt?" },
+          { id: "vs_3_4", stt: "4", text: "Chế biến suất ăn theo đúng thực đơn?" }
+        ]
+      },
+      {
+        roman: "IV",
+        groupName: "Kiểm tra sổ sách liên quan",
+        items: [
+          { id: "vs_4_1", stt: "1", text: "Sổ kiểm thực ba bước ghi đúng quy định? (Theo Quyết định 1246/QĐ- BYT)." },
+          { id: "vs_4_2", stt: "2", text: "Dầu hủy có hóa đơn mua bán, ghi chép sổ sách đầy đủ?" },
+          { id: "vs_4_3", stt: "3", text: "Các thực phẩm không đạt, yêu cầu hủy có được ghi chép đầy đủ và hủy đúng nơi quy định?" },
+          { id: "vs_4_4", stt: "4", text: "Các dụng cụ, máy móc có được bảo dưỡng định kỳ và ghi chép đầy đủ?" }
+        ]
+      },
+      {
+        roman: "V",
+        groupName: "Kiểm tra chia suất ăn cho người bệnh",
+        items: [
+          { id: "vs_5_1", stt: "1", text: "Nhân viên chia suất ăn có đảm bảo vệ sinh tay, trang phục, khẩu trang, bao tóc, có dụng cụ chia gắp riêng biệt các món ăn?" },
+          { id: "vs_5_2", stt: "2", text: "Các suất ăn (đặc biệt, cháo, bún, phở, cơm, súp...) chia đúng, đủ định lượng theo thực đơn?" },
+          { id: "vs_5_3", stt: "3", text: "Số lượng suất ăn có đủ theo chế độ báo đặt?" },
+          { id: "vs_5_4", stt: "4", text: "Suất ăn có được dán nhãn đúng quy định và đúng thực đơn không?" },
+          { id: "vs_5_6", stt: "6", text: "Suất ăn bàn giao cho TT/khoa/phòng đủ số lượng, đúng ký hiệu?" },
+          { id: "vs_5_7", stt: "7", text: "Đũa thìa kèm theo được bao gói kín sạch sẽ?" }
+        ]
+      },
+      {
+        roman: "VI",
+        groupName: "Nhân viên",
+        items: [
+          { id: "vs_6_1", stt: "1", text: "Thực hành vệ sinh tay đúng quy định" },
+          { id: "vs_6_2", stt: "2", text: "Thực hiện trang phục, bao tóc, khẩu trang, biển thẻ trong quá trình chế biến suất ăn?" },
+          { id: "vs_6_3", stt: "3", text: "Kiểm tra kiến thức ATTP có đạt?" },
+          { id: "vs_6_4", stt: "4", text: "Kiểm tra hồ sơ nhân viên: hợp đồng, giấy khám sức khỏe?" },
+          { id: "vs_6_5", stt: "5", text: "Có dép/giày đi tại khu vực bếp nấu/chế biến suất ăn" }
+        ]
+      },
+      {
+        roman: "VII",
+        groupName: "Kiểm tra điều kiện bảo quản thực phẩm",
+        items: [
+          { id: "vs_7_1", stt: "1", text: "Bảo quản thực phẩm sống – chín riêng biệt?" },
+          { id: "vs_7_2", stt: "2", text: "Thực phẩm chín bảo quản có tem nhãn ghi thời gian chế biến và hạn sử dụng?" },
+          { id: "vs_7_3", stt: "3", text: "Nhiệt độ tủ, kho mát đảm bảo từ 2 – 8°C?" },
+          { id: "vs_7_4", stt: "4", text: "Nhiệt độ tủ, kho đông đảm bảo từ -10 đến -20°C?" },
+          { id: "vs_7_5", stt: "5", text: "Kho bảo quản sắp xếp thực phẩm trên kệ giá cách tường, cách nền, cách trần?" },
+          { id: "vs_7_6", stt: "6", text: "Vệ sinh tủ, kho bảo quản sạch?" },
+          { id: "vs_7_7", stt: "7", text: "Khu vực chia suất ăn ghép tạng, ghép tủy, phòng chia súp ăn sonde riêng biệt, vệ sinh sạch sẽ?" }
+        ]
+      },
+      {
+        roman: "VIII",
+        groupName: "Kiểm tra một số chỉ tiêu về chất lượng, ATTP bằng test nhanh và kiểm định",
+        items: [
+          { id: "vs_8_1", stt: "1", text: "Kiểm tra, giám sát định kỳ hoặc đột xuất độ sạch bát đĩa, test hàn the..." },
+          { id: "vs_8_2", stt: "2", text: "Giám sát lấy mẫu súp, cháo gửi làm kiểm định về giá trị dinh dưỡng và chỉ tiêu vi sinh." }
+        ]
+      },
+      {
+        roman: "IX",
+        groupName: "Vi phạm các nội dung khác",
+        items: [
+          { id: "vs_9_1", stt: "1", text: "Vi phạm nội dung được quy định tại Mục 2: Vi phạm quy định về điều kiện đảm bảo ATTP trong sản xuất, kinh doanh, cung cấp thực phẩm trong Chương II. Hành vi vi phạm hành chính, hình thức xử phạt, mức phạt và biện pháp khắc phục của Nghị định 155/2018/NĐ-CP ngày 04/9/2018 và Nghị định 124/2021/NĐ-CP ngày 28/12/2021 Quy định xử phạt về vi phạm hành chính về an toàn thực phẩm." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "phieu-cua-hang-tien-ich",
+    title: "PHIẾU KIỂM TRA ATTP TẠI CỬA HÀNG TIỆN ÍCH",
+    subtitle: "7 mục từ I đến VII: Pháp lý, Nguyên liệu, Chất lượng thực phẩm, Bảo quản, Vệ sinh, Nhân viên, Vi phạm khác",
+    colHeader: "Nội dung",
+    hasGroupCol: false,
+    noteLines: 0,
+    leftSignTitle: "Xác nhận của Công ty cung cấp",
+    rightSignTitle: "Người kiểm tra, giám sát",
+    sections: [
+      {
+        roman: "I",
+        groupName: "Hồ sơ hành chính pháp lý",
+        items: [
+          { id: "ch_1_1", stt: "1", text: "Giấy kinh doanh?" },
+          { id: "ch_1_2", stt: "2", text: "Giấy chứng nhận cơ sở đủ điều kiện ATTP?" },
+          { id: "ch_1_3", stt: "3", text: "Giấy tập huấn kiến thức ATTP của người tiếp xúc với thực phẩm?" },
+          { id: "ch_1_4", stt: "4", text: "Phiếu khám sức khỏe của người tiếp xúc với thực phẩm?" }
+        ]
+      },
+      {
+        roman: "II",
+        groupName: "Kiểm soát nguyên liệu đầu vào",
+        items: [
+          { id: "ch_2_1", stt: "1", text: "Nguồn gốc thực phẩm nhập có đúng so với hợp đồng đã ký giữa đơn vị cung cấp thực phẩm với công ty không?" },
+          { id: "ch_2_2", stt: "2", text: "Hóa đơn, phiếu xuất kho, tem nhãn trên bao bì có đúng nơi đã ký hợp đồng không?" },
+          { id: "ch_2_3", stt: "3", text: "Đối với loại thực phẩm bao gói sẵn: Kiểm tra nhãn sản phẩm (tên sản phẩm, cơ sở sản xuất, địa chỉ sản xuất, lô sản xuất, ngày sản xuất, thời hạn sử dụng, quy cách đóng gói, khối lượng, hướng dẫn sử dụng, yêu cầu bảo quản). Kiểm tra các giấy tờ liên quan đến sản phẩm (giấy chứng nhận đủ điều kiện ATTP, giấy tiếp nhận công bố hợp quy hoặc giấy xác nhận công bố phù hợp quy định ATTP đối với sản phẩm...)?" }
+        ]
+      },
+      {
+        roman: "III",
+        groupName: "Kiểm tra chất lượng thực phẩm",
+        subgroups: [
+          {
+            stt: "1",
+            title: "Chất lượng thực phẩm chế biến sẵn",
+            items: [
+              { id: "ch_3_1_1", stt: "1.1", text: "Sản phẩm pha chế sẵn có bảo quản ngăn mát đảm bảo từ 2-8°C và được bảo quản từ 6-8h?" },
+              { id: "ch_3_1_2", stt: "1.2", text: "Sản phẩm pha chế có tem ghi ngày tháng pha chế và hạn sử dụng?" }
+            ]
+          },
+          {
+            stt: "2",
+            title: "Chất lượng thực phẩm bao gói sẵn",
+            items: [
+              { id: "ch_3_2_1", stt: "2.1", text: "Bao bì có còn nguyên vẹn?" },
+              { id: "ch_3_2_2", stt: "2.2", text: "Thực phẩm có nhãn bằng tiếng nước ngoài có tem nhãn phụ bằng tiếng Việt không?" },
+              { id: "ch_3_2_3", stt: "2.3", text: "Sản phẩm có ghi tên và địa chỉ nhà sản xuất, ngày sản xuất, còn hạn sử dụng?" }
+            ]
+          }
+        ]
+      },
+      {
+        roman: "IV",
+        groupName: "Kiểm tra điều kiện bảo quản thực phẩm",
+        items: [
+          { id: "ch_4_1", stt: "1", text: "Bảo quản thực phẩm sống – chín riêng biệt?" },
+          { id: "ch_4_2", stt: "2", text: "Sản phẩm pha chế sẵn có bảo quản ngăn mát đảm bảo từ 2-8°C và được bảo quản thời gian (Đối với nước ép quả: HSD 4h, đối với cà phê đã pha chế thêm đường: HSD 24h, đối với cốt cà phê: HSD 03 ngày, đối với quả bổ miếng: HSD 24h)" },
+          { id: "ch_4_3", stt: "3", text: "Nhiệt độ tủ, kho mát đảm bảo từ 2 – 8°C?" },
+          { id: "ch_4_4", stt: "4", text: "Nhiệt độ tủ, kho đông đảm bảo từ -10 đến -20°C?" },
+          { id: "ch_4_5", stt: "5", text: "Vệ sinh tủ, kho bảo quản sạch?" }
+        ]
+      },
+      {
+        roman: "V",
+        groupName: "Kiểm tra dụng cụ, vệ sinh chung",
+        items: [
+          { id: "ch_5_1", stt: "1", text: "Vệ sinh chung sạch?" },
+          { id: "ch_5_2", stt: "2", text: "Có biện pháp hạn chế côn trùng và động vật gây hại?" },
+          { id: "ch_5_3", stt: "3", text: "Thùng rác có nắp đậy?" },
+          { id: "ch_5_4", stt: "4", text: "Các sản phẩm để trên kệ giá (không để trượt xuống nền)?" }
+        ]
+      },
+      {
+        roman: "VI",
+        groupName: "Kiểm tra thực hành của nhân viên",
+        items: [
+          { id: "ch_6_1", stt: "1", text: "Thực hành vệ sinh tay đúng quy định?" },
+          { id: "ch_6_2", stt: "2", text: "Thực hiện trang phục, bao tóc, khẩu trang, biển thẻ trong quá trình chế biến suất ăn?" },
+          { id: "ch_6_3", stt: "3", text: "Kiểm tra kiến thức ATTP có đạt?" },
+          { id: "ch_6_4", stt: "4", text: "Kiểm tra hồ sơ nhân viên: đầy đủ hợp đồng và giấy khám sức khỏe?" }
+        ]
+      },
+      {
+        roman: "VII",
+        groupName: "Nội dung vi phạm khác",
+        items: [
+          { id: "ch_7_1", stt: "1", text: "Vi phạm các nội dung khác tại Nghị định 155/2018/NĐ-CP ngày 04/9/2018 và Nghị định 124/2021/NĐ-CP ngày 28/12/2021 Quy định xử phạt về vi phạm hành chính về an toàn thực phẩm." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "phieu-cang-tin",
+    title: "PHIẾU KIỂM TRA ATTP TẠI CĂNG TIN",
+    subtitle: "6 mục từ I đến VI: Pháp lý, Nguyên liệu đầu vào, Chất lượng thực phẩm, Test nhanh, Bảo quản, Vệ sinh chung",
+    sttLabel: "TT",
+    colHeader: "Các nội dung",
+    hasGroupCol: false,
+    noteLines: 5,
+    leftSignTitle: "Xác nhận của Công ty cung cấp suất ăn",
+    rightSignTitle: "Người kiểm tra, giám sát",
+    sections: [
+      {
+        roman: "I",
+        groupName: "Hồ sơ hành chính pháp lý",
+        items: [
+          { id: "ct_1_1", stt: "1", text: "Giấy kinh doanh" },
+          { id: "ct_1_2", stt: "2", text: "Giấy chứng nhận cơ sở đủ điều kiện ATTP" },
+          { id: "ct_1_3", stt: "3", text: "Giấy tập huấn kiến thức ATTP của người tiếp xúc với thực phẩm" },
+          { id: "ct_1_4", stt: "4", text: "Giấy khám sức khỏe của người tiếp xúc với thực phẩm" }
+        ]
+      },
+      {
+        roman: "II",
+        groupName: "Kiểm soát nguyên liệu đầu vào",
+        items: [
+          { id: "ct_2_1", stt: "1", text: "Nguồn gốc thực phẩm nhập có đúng so với hợp đồng đã ký giữa đơn vị cung cấp thực phẩm với công ty không?" },
+          { id: "ct_2_2", stt: "2", text: "Hóa đơn, phiếu xuất kho, tem nhãn trên bao bì có đúng nơi đã ký hợp đồng không?" },
+          { id: "ct_2_3", stt: "3", text: "Đối với loại thực phẩm tươi sống, đông lạnh: Giấy chứng nhận kiểm dịch động vật; thông tin trên nhãn sản phẩm (tên sản phẩm, nhà sản xuất, địa chỉ sản xuất, ngày sản xuất, hạn dùng, quy cách đóng gói, yêu cầu bảo quản...)." },
+          { id: "ct_2_4", stt: "4", text: "Đối với loại thực phẩm bao gói sẵn: Kiểm tra nhãn sản phẩm (tên sản phẩm, cơ sở sản xuất, địa chỉ sản xuất, lô sản xuất, ngày sản xuất, thời hạn sử dụng, quy cách đóng gói, khối lượng, hướng dẫn sử dụng, yêu cầu bảo quản). Kiểm tra các giấy tờ liên quan đến sản phẩm (giấy chứng nhận đủ điều kiện ATTP, giấy tiếp nhận công bố hợp quy hoặc giấy xác nhận công bố phù hợp quy định ATTP đối với sản phẩm...)." },
+          { id: "ct_2_5", stt: "5", text: "Nguồn nguyên liệu thực phẩm có vi phạm các nội dung tại Mục 1: Vi phạm quy định về điều kiện đảm bảo an toàn đối với sản phẩm thực phẩm trong Chương II. Hành vi vi phạm hành chính, hình thức xử phạt, mức phạt và biện pháp khắc phục của Nghị định 155/2018/NĐ-CP ngày 04/9/2018 và Nghị định 124/2021/NĐ-CP ngày 28/12/2021 Quy định xử phạt về vi phạm hành chính về an toàn thực phẩm." }
+        ]
+      },
+      {
+        roman: "III",
+        groupName: "Kiểm tra chất lượng thực phẩm",
+        subgroups: [
+          {
+            stt: "1",
+            title: "Chất lượng thực phẩm cần chế biến",
+            items: [
+              { id: "ct_3_1_1", stt: "1.1", text: "Rau, củ tươi xanh; còn nguyên vẹn; không bị dập nát, thâm nhũn." },
+              { id: "ct_3_1_2", stt: "1.2", text: "Thịt lợn có màu hồng tươi, không rỉ nước, độ đàn hồi cao." },
+              { id: "ct_3_1_3", stt: "1.3", text: "Thịt bò có màu đỏ tươi, thớ nhỏ mịn, mỡ bò màu vàng nhạt." },
+              { id: "ct_3_1_4", stt: "1.4", text: "Thịt gà thớ thịt mịn, độ đàn hồi cao, da gà lành lặn, không có vết bẩn mốc, không có vết lạ." },
+              { id: "ct_3_1_5", stt: "1.5", text: "Đối với thực phẩm đông lạnh: đóng gói không bị kết dính lại với nhau, bên trong không có nước, không bị đóng đá hoặc kết băng; thông tin về hạn sử dụng và ngày sản xuất được in trên bao bì và phải còn hạn sử dụng." }
+            ]
+          },
+          {
+            stt: "2",
+            title: "Chất lượng thực phẩm chế biến sẵn",
+            items: [
+              { id: "ct_3_2_1", stt: "2.1", text: "Sản phẩm pha chế sẵn có bảo quản ngăn mát đảm bảo từ 2-8°C và được bảo quản thời gian (Đối với nước ép quả: HSD 4h, đối với cà phê đã pha chế thêm đường: HSD 24h, đối với cốt cà phê: HSD 03 ngày, đối với quả bổ miếng: HSD 24h)" },
+              { id: "ct_3_2_2", stt: "2.2", text: "Sản phẩm pha chế có tem ghi ngày tháng pha chế và hạn sử dụng ?" }
+            ]
+          },
+          {
+            stt: "3",
+            title: "Chất lượng thực phẩm bao gói sẵn",
+            items: [
+              { id: "ct_3_3_1", stt: "3.1", text: "Bao bì có còn nguyên vẹn?" },
+              { id: "ct_3_3_2", stt: "3.2", text: "Thực phẩm có nhãn bằng tiếng nước ngoài có tem nhãn phụ bằng tiếng Việt không?" },
+              { id: "ct_3_3_3", stt: "3.3", text: "Sản phẩm có ghi tên và địa chỉ nhà sản xuất, ngày sản xuất, còn hạn sử dụng?" }
+            ]
+          }
+        ]
+      },
+      {
+        roman: "IV",
+        groupName: "Kiểm tra một số chỉ tiêu về chất lượng, ATTP bằng test nhanh",
+        items: [
+          { id: "ct_4_1", stt: "1", text: "Kiểm tra, giám sát định kỳ hoặc đột xuất độ sạch bát đĩa, test hàn the?" }
+        ]
+      },
+      {
+        roman: "V",
+        groupName: "Kiểm tra điều kiện bảo quản thực phẩm",
+        items: [
+          { id: "ct_5_1", stt: "1", text: "Bảo quản thực phẩm sống – chín riêng biệt?" },
+          { id: "ct_5_2", stt: "2", text: "Nhiệt độ tủ, kho mát đảm bảo từ 2 – 8°C?" },
+          { id: "ct_5_3", stt: "3", text: "Nhiệt độ tủ, kho đông đảm bảo từ -10 đến -20°C?" },
+          { id: "ct_5_4", stt: "4", text: "Vệ sinh tủ, kho bảo quản sạch?" }
+        ]
+      },
+      {
+        roman: "VI",
+        groupName: "Kiểm tra dụng cụ, vệ sinh chung",
+        items: []
+      }
+    ]
+  }
+];
+
+let currentForm = null;
+let formState = {};
+const sigPads = {};
+
+function initHome() {
+  const listEl = document.getElementById("form-list");
+  listEl.innerHTML = "";
+  FORMS.forEach((f, idx) => {
+    const saved = localStorage.getItem("attp_draft_" + f.id);
+    let badgeText = (idx + 1);
+    let extraNote = "";
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        const count = Object.keys(parsed.checks || {}).length;
+        if (count > 0) extraNote = ` • Đã tick ${count} mục`;
+      } catch (e) {}
+    }
+    const card = document.createElement("div");
+    card.className = "form-card";
+    card.onclick = () => openForm(f.id);
+    card.innerHTML = `
+      <div class="form-card-badge">${badgeText}</div>
+      <div class="form-card-body">
+        <div class="form-card-title">${f.title}</div>
+        <div class="form-card-sub">${f.subtitle}${extraNote}</div>
+      </div>
+      <div class="form-card-arrow">›</div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+function openForm(formId) {
+  currentForm = FORMS.find(f => f.id === formId);
+  if (!currentForm) return;
+
+  document.getElementById("home-view").style.display = "none";
+  document.getElementById("editor-view").style.display = "block";
+  document.getElementById("bottom-bar").style.display = "flex";
+  document.getElementById("btn-back").style.display = "inline-block";
+  document.getElementById("topbar-title").textContent = currentForm.title;
+
+  document.getElementById("sig-left-label").textContent = currentForm.leftSignTitle;
+  document.getElementById("sig-right-label").textContent = currentForm.rightSignTitle;
+  document.getElementById("notes-card").style.display = currentForm.noteLines > 0 ? "block" : "none";
+
+  formState = {
+    member: "",
+    location: "",
+    hour: "",
+    minute: "",
+    day: "",
+    month: "",
+    year: "2026",
+    checks: {},
+    notes: "",
+    signLeftName: "",
+    signRightName: "",
+    signLeftImg: "",
+    signRightImg: ""
+  };
+
+  const saved = localStorage.getItem("attp_draft_" + currentForm.id);
+  if (saved) {
+    try {
+      formState = { ...formState, ...JSON.parse(saved) };
+    } catch (e) {}
+  }
+
+  document.getElementById("inp-member").value = formState.member || "";
+  document.getElementById("inp-location").value = formState.location || "";
+  document.getElementById("inp-hour").value = formState.hour || "";
+  document.getElementById("inp-minute").value = formState.minute || "";
+  document.getElementById("inp-day").value = formState.day || "";
+  document.getElementById("inp-month").value = formState.month || "";
+  document.getElementById("inp-year").value = formState.year || "2026";
+  document.getElementById("inp-notes").value = formState.notes || "";
+  document.getElementById("inp-sign-left-name").value = formState.signLeftName || "";
+  document.getElementById("inp-sign-right-name").value = formState.signRightName || "";
+
+  renderChecklist();
+  setTimeout(() => {
+    setupSignatureCanvas("left", "sig-left", formState.signLeftImg);
+    setupSignatureCanvas("right", "sig-right", formState.signRightImg);
+  }, 50);
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  saveCurrentState();
+  currentForm = null;
+  document.getElementById("home-view").style.display = "block";
+  document.getElementById("editor-view").style.display = "none";
+  document.getElementById("bottom-bar").style.display = "none";
+  document.getElementById("btn-back").style.display = "none";
+  document.getElementById("topbar-title").textContent = "Danh Sách Phiếu Kiểm Tra";
+  initHome();
+}
+
+function fillCurrentDateTime() {
+  const now = new Date();
+  document.getElementById("inp-hour").value = String(now.getHours()).padStart(2, "0");
+  document.getElementById("inp-minute").value = String(now.getMinutes()).padStart(2, "0");
+  document.getElementById("inp-day").value = String(now.getDate()).padStart(2, "0");
+  document.getElementById("inp-month").value = String(now.getMonth() + 1).padStart(2, "0");
+  document.getElementById("inp-year").value = String(now.getFullYear());
+  saveCurrentState();
+}
+
+function renderChecklist() {
+  const container = document.getElementById("checklist-container");
+  container.innerHTML = "";
+
+  currentForm.sections.forEach(sec => {
+    if (sec.groupName) {
+      const prefix = sec.roman ? `${sec.roman}. ` : (sec.stt ? `${sec.stt}. ` : "");
+      const gh = document.createElement("div");
+      gh.className = "group-header";
+      gh.textContent = prefix + sec.groupName;
+      container.appendChild(gh);
+    }
+
+    if (sec.items) {
+      sec.items.forEach(item => container.appendChild(createCheckItemEl(item)));
+    }
+
+    if (sec.subgroups) {
+      sec.subgroups.forEach(sub => {
+        const sgh = document.createElement("div");
+        sgh.className = "subgroup-header";
+        sgh.textContent = (sub.stt ? `${sub.stt}. ` : "") + sub.title;
+        container.appendChild(sgh);
+        sub.items.forEach(item => container.appendChild(createCheckItemEl(item)));
+      });
+    }
+  });
+}
+
+function createCheckItemEl(item) {
+  const val = formState.checks[item.id] || "";
+  const div = document.createElement("div");
+  div.className = "check-item";
+  const sttHtml = item.stt ? `<span class="check-stt">${item.stt}</span>` : "";
+  const textHtml = item.text.replace(/\n/g, "<br/>");
+
+  div.innerHTML = `
+    <div class="check-item-text">${sttHtml}${textHtml}</div>
+    <div class="check-actions">
+      <button type="button" class="toggle-btn ${val === 'yes' ? 'active-yes' : ''}" onclick="toggleCheck('${item.id}', 'yes', this)">✓ Có</button>
+      <button type="button" class="toggle-btn ${val === 'no' ? 'active-no' : ''}" onclick="toggleCheck('${item.id}', 'no', this)">✕ Không</button>
+    </div>
+  `;
+  return div;
+}
+
+function toggleCheck(itemId, choice, btnEl) {
+  if (formState.checks[itemId] === choice) {
+    delete formState.checks[itemId];
+  } else {
+    formState.checks[itemId] = choice;
+  }
+  const parent = btnEl.parentElement;
+  const btns = parent.querySelectorAll(".toggle-btn");
+  btns[0].classList.toggle("active-yes", formState.checks[itemId] === "yes");
+  btns[1].classList.toggle("active-no", formState.checks[itemId] === "no");
+  saveCurrentState();
+}
+
+function saveCurrentState() {
+  if (!currentForm) return;
+  formState.member = document.getElementById("inp-member").value;
+  formState.location = document.getElementById("inp-location").value;
+  formState.hour = document.getElementById("inp-hour").value;
+  formState.minute = document.getElementById("inp-minute").value;
+  formState.day = document.getElementById("inp-day").value;
+  formState.month = document.getElementById("inp-month").value;
+  formState.year = document.getElementById("inp-year").value;
+  formState.notes = document.getElementById("inp-notes").value;
+  formState.signLeftName = document.getElementById("inp-sign-left-name").value;
+  formState.signRightName = document.getElementById("inp-sign-right-name").value;
+  localStorage.setItem("attp_draft_" + currentForm.id, JSON.stringify(formState));
+}
+
+function resetCurrentForm() {
+  if (!confirm("Xóa toàn bộ nội dung đã nhập của phiếu này?")) return;
+  localStorage.removeItem("attp_draft_" + currentForm.id);
+  openForm(currentForm.id);
+}
+
+/* SIGNATURE PAD */
+function setupSignatureCanvas(key, canvasId, existingDataUrl) {
+  const canvas = document.getElementById(canvasId);
+  const ratio = Math.max(window.devicePixelRatio || 1, 1);
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio, ratio);
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#0f172a";
+
+  let drawing = false;
+  let hasStroke = false;
+
+  if (existingDataUrl) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      hasStroke = true;
+    };
+    img.src = existingDataUrl;
+  }
+
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const touch = e.touches ? e.touches[0] : e;
+    return { x: touch.clientX - r.left, y: touch.clientY - r.top };
+  }
+
+  function start(e) {
+    drawing = true;
+    hasStroke = true;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function move(e) {
+    if (!drawing) return;
+    const pos = getPos(e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+    if (e.cancelable) e.preventDefault();
+  }
+
+  function end() {
+    if (!drawing) return;
+    drawing = false;
+    if (hasStroke) {
+      const dataUrl = canvas.toDataURL("image/png");
+      if (key === "left") formState.signLeftImg = dataUrl;
+      else formState.signRightImg = dataUrl;
+      saveCurrentState();
+    }
+  }
+
+  canvas.onmousedown = start;
+  canvas.onmousemove = move;
+  window.addEventListener("mouseup", end);
+  canvas.ontouchstart = start;
+  canvas.ontouchmove = move;
+  canvas.ontouchend = end;
+
+  sigPads[key] = { canvas, ctx, rect };
+}
+
+function clearSignature(key) {
+  const pad = sigPads[key];
+  if (!pad) return;
+  pad.ctx.clearRect(0, 0, pad.rect.width, pad.rect.height);
+  if (key === "left") formState.signLeftImg = "";
+  else formState.signRightImg = "";
+  saveCurrentState();
+}
+
+/* TÊN FILE TỰ ĐỘNG: [Ngày 2 số][Tháng 2 số][Năm]_[Giờ 2 số][Phút 2 số] [TÊN PHIẾU] */
+function pad2(val) {
+  const digits = String(val || "").replace(/\D/g, "");
+  return digits.padStart(2, "0");
+}
+
+function getExportFileName() {
+  const now = new Date();
+  const dayStr = pad2((formState.day || "").trim() || String(now.getDate()));
+  const monthStr = pad2((formState.month || "").trim() || String(now.getMonth() + 1));
+  const yearStr = String((formState.year || "").trim() || String(now.getFullYear())).replace(/\D/g, "") || String(now.getFullYear());
+  const hourStr = pad2((formState.hour || "").trim() || String(now.getHours()));
+  const minuteStr = pad2((formState.minute || "").trim() || String(now.getMinutes()));
+
+  const formTitle = (currentForm && currentForm.title ? currentForm.title : "PHIẾU KIỂM TRA")
+    .replace(/[\\/:*?"<>|]/g, "")
+    .trim();
+
+  return `${dayStr}${monthStr}${yearStr}_${hourStr}${minuteStr} ${formTitle}`;
+}
+
+/* BUILD A4 HTML DOCUMENT */
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function dotFill(val, minDots) {
+  const clean = escapeHtml(val).trim();
+  if (clean) return `<strong>${clean}</strong>`;
+  return ".".repeat(minDots);
+}
+
+function buildA4DocumentHTML() {
+  const f = currentForm;
+  const sttHeader = f.sttLabel || "STT";
+  const checks = formState.checks || {};
+
+  let tableHead = "";
+  if (f.hasGroupCol) {
+    tableHead = `
+      <tr>
+        <th style="width:7%; text-align:center;">${sttHeader}</th>
+        <th colspan="2" style="width:75%; text-align:center;">${f.colHeader}</th>
+        <th style="width:9%; text-align:center;">Có</th>
+        <th style="width:9%; text-align:center;">Không</th>
+      </tr>
+    `;
+  } else {
+    tableHead = `
+      <tr>
+        <th style="width:7%; text-align:center;">${sttHeader}</th>
+        <th style="width:75%; text-align:center;">${f.colHeader}</th>
+        <th style="width:9%; text-align:center;">Có</th>
+        <th style="width:9%; text-align:center;">Không</th>
+      </tr>
+    `;
+  }
+
+  let rowsHtml = "";
+
+  if (f.hasGroupCol) {
+    f.sections.forEach(sec => {
+      let flatRows = [];
+      if (sec.items) {
+        sec.items.forEach(it => flatRows.push({ type: "item", item: it }));
+      }
+      if (sec.subgroups) {
+        sec.subgroups.forEach(sub => {
+          flatRows.push({ type: "sub", title: sub.title });
+          sub.items.forEach(it => flatRows.push({ type: "item", item: it }));
+        });
+      }
+      const span = flatRows.length;
+      flatRows.forEach((r, idx) => {
+        rowsHtml += "<tr>";
+        if (idx === 0) {
+          rowsHtml += `<td rowspan="${span}" style="text-align:center; vertical-align:top;">${sec.stt}</td>`;
+          rowsHtml += `<td rowspan="${span}" style="width:16%; vertical-align:top;">${escapeHtml(sec.groupName)}</td>`;
+        }
+        if (r.type === "sub") {
+          rowsHtml += `<td colspan="3" style="font-weight:bold; font-style:italic;">${escapeHtml(r.title)}</td>`;
+        } else {
+          const v = checks[r.item.id];
+          rowsHtml += `<td>${escapeHtml(r.item.text).replace(/\n/g, "<br/>")}</td>`;
+          rowsHtml += `<td style="text-align:center; font-weight:bold;">${v === "yes" ? "✓" : ""}</td>`;
+          rowsHtml += `<td style="text-align:center; font-weight:bold;">${v === "no" ? "✓" : ""}</td>`;
+        }
+        rowsHtml += "</tr>";
+      });
+    });
+  } else {
+    f.sections.forEach(sec => {
+      if (sec.groupName) {
+        rowsHtml += `
+          <tr>
+            <td style="text-align:center; font-weight:bold;">${sec.roman || sec.stt || ""}</td>
+            <td style="font-weight:bold;">${escapeHtml(sec.groupName)}</td>
+            <td></td>
+            <td></td>
+          </tr>
+        `;
+      }
+      if (sec.items) {
+        sec.items.forEach(it => {
+          const v = checks[it.id];
+          rowsHtml += `
+            <tr>
+              <td style="text-align:center;">${it.stt || ""}</td>
+              <td>${escapeHtml(it.text).replace(/\n/g, "<br/>")}</td>
+              <td style="text-align:center; font-weight:bold;">${v === "yes" ? "✓" : ""}</td>
+              <td style="text-align:center; font-weight:bold;">${v === "no" ? "✓" : ""}</td>
+            </tr>
+          `;
+        });
+      }
+      if (sec.subgroups) {
+        sec.subgroups.forEach(sub => {
+          rowsHtml += `
+            <tr>
+              <td style="text-align:center; font-weight:bold;">${sub.stt || ""}</td>
+              <td style="font-weight:bold; font-style:italic;">${escapeHtml(sub.title)}</td>
+              <td></td>
+              <td></td>
+            </tr>
+          `;
+          sub.items.forEach(it => {
+            const v = checks[it.id];
+            rowsHtml += `
+              <tr>
+                <td style="text-align:center;">${it.stt || ""}</td>
+                <td>${escapeHtml(it.text).replace(/\n/g, "<br/>")}</td>
+                <td style="text-align:center; font-weight:bold;">${v === "yes" ? "✓" : ""}</td>
+                <td style="text-align:center; font-weight:bold;">${v === "no" ? "✓" : ""}</td>
+              </tr>
+            `;
+          });
+        });
+      }
+    });
+  }
+
+  let notesHtml = "";
+  if (f.noteLines > 0) {
+    const rawNotes = (formState.notes || "").trim();
+    if (rawNotes) {
+      const lines = rawNotes.split("\n");
+      const total = Math.max(f.noteLines, lines.length);
+      for (let i = 0; i < total; i++) {
+        const lineText = lines[i] ? escapeHtml(lines[i]) : "&nbsp;";
+        notesHtml += `<div style="border-bottom: 1px dotted #000; min-height: 22px; padding-top: 3px;">${lineText}</div>`;
+      }
+    } else {
+      for (let i = 0; i < f.noteLines; i++) {
+        notesHtml += `<div style="border-bottom: 1px dotted #000; height: 22px;">&nbsp;</div>`;
+      }
+    }
+    notesHtml = `<div style="margin-top: 8px; margin-bottom: 14px;">${notesHtml}</div>`;
+  } else {
+    notesHtml = `<div style="height: 16px;"></div>`;
+  }
+
+  const leftImgHtml = formState.signLeftImg
+    ? `<img src="${formState.signLeftImg}" style="height:56px; max-width:160px; object-fit:contain; display:block; margin:4px auto;" />`
+    : `<div style="height:56px;"></div>`;
+
+  const rightImgHtml = formState.signRightImg
+    ? `<img src="${formState.signRightImg}" style="height:56px; max-width:160px; object-fit:contain; display:block; margin:4px auto;" />`
+    : `<div style="height:56px;"></div>`;
+
+  const memberLine = formState.member
+    ? `Thành viên kiểm tra: <strong>${escapeHtml(formState.member)}</strong>`
+    : `Thành viên kiểm tra: ..........................................................................................................`;
+
+  const locLine = formState.location
+    ? `Địa điểm kiểm tra: <strong>${escapeHtml(formState.location)}</strong>`
+    : `Địa điểm kiểm tra: ...............................................................................................................`;
+
+  const h = dotFill(formState.hour, 8);
+  const m = dotFill(formState.minute, 8);
+  const d = dotFill(formState.day, 6);
+  const mo = dotFill(formState.month, 6);
+  const y = dotFill(formState.year, 10);
+
+  return `
+    <div style="font-family:'Times New Roman', Times, serif; font-size:12.5pt; line-height:1.35; color:#000;">
+      <div style="text-align:center; font-weight:bold; font-size:13.5pt; margin-bottom:8px;">
+        ${escapeHtml(f.title)}
+      </div>
+      <div style="margin-bottom:3px;">${memberLine}</div>
+      <div style="margin-bottom:3px;">${locLine}</div>
+      <div style="margin-bottom:8px;">
+        Thời gian kiểm tra: ${h} giờ ${m} phút, ngày ${d} tháng ${mo} năm ${y}
+      </div>
+
+      <table style="width:100%; border-collapse:collapse; font-size:12pt;" border="1" cellspacing="0" cellpadding="4">
+        <thead>${tableHead}</thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+
+      ${notesHtml}
+
+      <table style="width:100%; border:none; border-collapse:collapse; margin-top:6px; page-break-inside:avoid;">
+        <tr>
+          <td style="width:50%; text-align:center; vertical-align:top; border:none;">
+            <strong>${escapeHtml(f.leftSignTitle)}</strong>
+            ${leftImgHtml}
+            <div><strong>${escapeHtml(formState.signLeftName)}</strong></div>
+          </td>
+          <td style="width:50%; text-align:center; vertical-align:top; border:none;">
+            <strong>${escapeHtml(f.rightSignTitle)}</strong>
+            ${rightImgHtml}
+            <div><strong>${escapeHtml(formState.signRightName)}</strong></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+function exportPDF() {
+  saveCurrentState();
+  const prevTitle = document.title;
+  const exportName = getExportFileName();
+  const printArea = document.getElementById("print-area");
+
+  printArea.innerHTML = buildA4DocumentHTML();
+  document.title = exportName;
+
+  window.print();
+
+  setTimeout(() => {
+    document.title = prevTitle;
+  }, 1000);
+}
+
+function exportWord() {
+  saveCurrentState();
+  const exportName = getExportFileName();
+  const bodyContent = buildA4DocumentHTML();
+  const wordHtml = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office'
+          xmlns:w='urn:schemas-microsoft-com:office:word'
+          xmlns='http://www.w3.org/TR/REC-html40'>
+    <head>
+      <meta charset='utf-8'>
+      <title>${escapeHtml(exportName)}</title>
+      <style>
+        @page WordSection1 {
+          size: 595.3pt 841.9pt;
+          margin: 36.0pt 42.0pt 36.0pt 42.0pt;
+        }
+        div.WordSection1 { page: WordSection1; }
+        table { border-collapse: collapse; }
+        td, th { border: 1px solid #000; padding: 4pt 5pt; }
+      </style>
+    </head>
+    <body>
+      <div class="WordSection1">${bodyContent}</div>
+    </body>
+    </html>
+  `;
+
+  const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
+  const fileName = `${exportName}.doc`;
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+initHome();
+</script>
+</body>
+</html>
