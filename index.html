@@ -168,6 +168,38 @@
       background: #fff;
       color: var(--text);
     }
+    .facility-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .facility-btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .facility-btn.active {
+      background: #ccfbf1;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .filter-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 600px) {
+      .filter-row-2 { grid-template-columns: 190px 1fr; }
+    }
+
     .time-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -288,7 +320,17 @@
     }
     .shared-item-main { flex: 1; }
     .shared-item-title { font-weight: 700; font-size: 14.5px; color: var(--text); }
-    .shared-item-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .shared-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+    .shared-item-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
     .shared-item-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 
     .bottom-bar {
@@ -369,6 +411,13 @@
         <button class="btn-small" onclick="fillCurrentDateTime()">Điền giờ hiện tại</button>
       </div>
       <div class="field-group">
+        <label>Cơ sở kiểm tra</label>
+        <div class="facility-choice">
+          <button type="button" id="btn-fac-HN" class="facility-btn" onclick="setFacility('HN')">Hà Nội (HN)</button>
+          <button type="button" id="btn-fac-NB" class="facility-btn" onclick="setFacility('NB')">Ninh Bình (NB)</button>
+        </div>
+      </div>
+      <div class="field-group">
         <label>Thành viên kiểm tra</label>
         <input type="text" id="inp-member" placeholder="Nhập họ tên thành viên kiểm tra..." oninput="saveCurrentState()" />
       </div>
@@ -425,11 +474,21 @@
         <span>Danh sách phiếu chung</span>
         <button class="btn-small" onclick="loadSharedRecords()">↻ Tải lại</button>
       </div>
-      <div class="field-group">
-        <label>Lọc theo loại phiếu</label>
-        <select id="filter-form" onchange="renderSharedList()">
-          <option value="">-- Tất cả 6 phiếu kiểm tra --</option>
-        </select>
+      <div class="filter-row-2">
+        <div class="field-group" style="margin-bottom:0;">
+          <label>Cơ sở</label>
+          <select id="filter-facility" onchange="renderSharedList()">
+            <option value="">Tất cả cơ sở</option>
+            <option value="HN">Hà Nội (HN)</option>
+            <option value="NB">Ninh Bình (NB)</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label>Loại phiếu</label>
+          <select id="filter-form" onchange="renderSharedList()">
+            <option value="">-- Tất cả 6 phiếu kiểm tra --</option>
+          </select>
+        </div>
       </div>
       <div class="field-group" style="margin-bottom:0;">
         <label>Tìm theo địa điểm hoặc người kiểm tra</label>
@@ -464,7 +523,6 @@
 <div id="print-area"></div>
 
 <script>
-// DÁN LINK WEB APP CỦA GOOGLE APPS SCRIPT VÀO DÒNG DƯỚI ĐÂY:
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwdjiBmY72TwL4vknSG54nM2C5asYkVce732iEvadcx9Z_c6bk0wHSORPnoeyxU5Z7p/exec";
 
 const FORMS = [
@@ -920,6 +978,28 @@ const sigPads = {};
 let sharedRecords = [];
 let selectedIds = new Set();
 
+function normalizeFacility(val) {
+  return (val === "NB" || val === "HN") ? val : "HN";
+}
+
+function getFacilityLabel(val) {
+  return normalizeFacility(val) === "NB" ? "Ninh Bình (NB)" : "Hà Nội (HN)";
+}
+
+function updateFacilityButtons() {
+  const fac = normalizeFacility(formState.facility);
+  const btnHN = document.getElementById("btn-fac-HN");
+  const btnNB = document.getElementById("btn-fac-NB");
+  if (btnHN) btnHN.classList.toggle("active", fac === "HN");
+  if (btnNB) btnNB.classList.toggle("active", fac === "NB");
+}
+
+function setFacility(fac) {
+  formState.facility = normalizeFacility(fac);
+  updateFacilityButtons();
+  saveCurrentState();
+}
+
 function initHome() {
   const listEl = document.getElementById("form-list");
   listEl.innerHTML = "";
@@ -930,7 +1010,8 @@ function initHome() {
       try {
         const parsed = JSON.parse(saved);
         const count = Object.keys(parsed.checks || {}).length;
-        if (count > 0) extraNote = ` • Nháp: ${count} mục`;
+        const facCode = normalizeFacility(parsed.facility);
+        if (count > 0) extraNote = ` • Nháp [${facCode}]: ${count} mục`;
       } catch (e) {}
     }
     const card = document.createElement("div");
@@ -989,6 +1070,7 @@ function openForm(formId, overrideState = null) {
   document.getElementById("notes-card").style.display = currentForm.noteLines > 0 ? "block" : "none";
 
   formState = {
+    facility: "HN",
     member: "",
     location: "",
     hour: "",
@@ -1012,6 +1094,9 @@ function openForm(formId, overrideState = null) {
       try { formState = { ...formState, ...JSON.parse(saved) }; } catch (e) {}
     }
   }
+
+  formState.facility = normalizeFacility(formState.facility);
+  updateFacilityButtons();
 
   document.getElementById("inp-member").value = formState.member || "";
   document.getElementById("inp-location").value = formState.location || "";
@@ -1096,6 +1181,7 @@ function toggleCheck(itemId, choice, btnEl) {
 
 function saveCurrentState() {
   if (!currentForm) return;
+  formState.facility = normalizeFacility(formState.facility);
   formState.member = document.getElementById("inp-member").value;
   formState.location = document.getElementById("inp-location").value;
   formState.hour = document.getElementById("inp-hour").value;
@@ -1112,7 +1198,7 @@ function saveCurrentState() {
 function resetCurrentForm() {
   if (!confirm("Xóa toàn bộ nội dung đang nhập của phiếu này?")) return;
   localStorage.removeItem("attp_draft_" + currentForm.id);
-  openForm(currentForm.id, {});
+  openForm(currentForm.id, { facility: formState.facility });
 }
 
 function setupSignatureCanvas(key, canvasId, existingDataUrl) {
@@ -1197,6 +1283,7 @@ function pad2(val) {
   return digits.padStart(2, "0");
 }
 
+/* MẪU CHUẨN: [Ngày 2 số][Tháng 2 số][Năm]_[Giờ 2 số][Phút 2 số]_[HN|NB] [TÊN PHIẾU] */
 function getExportFileNameFor(formObj = currentForm, stateObj = formState) {
   const now = new Date();
   const dayStr = pad2((stateObj.day || "").trim() || String(now.getDate()));
@@ -1204,12 +1291,13 @@ function getExportFileNameFor(formObj = currentForm, stateObj = formState) {
   const yearStr = String((stateObj.year || "").trim() || String(now.getFullYear())).replace(/\D/g, "") || String(now.getFullYear());
   const hourStr = pad2((stateObj.hour || "").trim() || String(now.getHours()));
   const minuteStr = pad2((stateObj.minute || "").trim() || String(now.getMinutes()));
+  const facility = normalizeFacility(stateObj.facility);
 
   const formTitle = (formObj && formObj.title ? formObj.title : "PHIẾU KIỂM TRA")
     .replace(/[\\/:*?"<>|]/g, "")
     .trim();
 
-  return `${dayStr}${monthStr}${yearStr}_${hourStr}${minuteStr} ${formTitle}`;
+  return `${dayStr}${monthStr}${yearStr}_${hourStr}${minuteStr}_${facility} ${formTitle}`;
 }
 
 function escapeHtml(str) {
@@ -1355,6 +1443,8 @@ function buildA4DocumentHTML(formObj = currentForm, stateObj = formState) {
     ? `<p style="margin:4pt 0; text-align:center; ${tnFont}"><img src="${stateObj.signRightImg}" style="height:42pt; max-width:120pt;" /></p>`
     : `<p style="margin:0; height:42pt; ${tnFont}">&nbsp;</p>`;
 
+  const facilityLine = `Cơ sở: <strong>${escapeHtml(getFacilityLabel(stateObj.facility))}</strong>`;
+
   const memberLine = stateObj.member
     ? `Thành viên kiểm tra: <strong>${escapeHtml(stateObj.member)}</strong>`
     : `Thành viên kiểm tra: ..........................................................................................................`;
@@ -1374,6 +1464,7 @@ function buildA4DocumentHTML(formObj = currentForm, stateObj = formState) {
       <p style="margin:0 0 8pt 0; text-align:center; font-weight:bold; font-size:13.5pt; ${tnFont}">
         ${escapeHtml(f.title)}
       </p>
+      <p style="margin:0 0 3pt 0; font-size:12.5pt; ${tnFont}">${facilityLine}</p>
       <p style="margin:0 0 3pt 0; font-size:12.5pt; ${tnFont}">${memberLine}</p>
       <p style="margin:0 0 3pt 0; font-size:12.5pt; ${tnFont}">${locLine}</p>
       <p style="margin:0 0 8pt 0; font-size:12.5pt; ${tnFont}">
@@ -1481,18 +1572,19 @@ function exportWord() {
 function submitToSharedList() {
   saveCurrentState();
   if (!APPS_SCRIPT_URL) {
-    alert("Bạn chưa dán APPS_SCRIPT_URL vào mã nguồn index.html.");
+    alert("Bạn chưa cấu hình APPS_SCRIPT_URL.");
     return;
   }
+  const fac = normalizeFacility(formState.facility);
   const payload = {
     action: "create",
     created_at: new Date().toISOString(),
     form_id: currentForm.id,
     form_title: currentForm.title,
     member: formState.member || "",
-    location: formState.location || "",
+    location: `[${fac}] ${formState.location || ""}`.trim(),
     export_name: getExportFileNameFor(currentForm, formState),
-    state: formState
+    state: { ...formState, facility: fac }
   };
 
   fetch(APPS_SCRIPT_URL, {
@@ -1502,7 +1594,7 @@ function submitToSharedList() {
     .then(r => r.json())
     .then(res => {
       if (res && res.ok) {
-        alert("Đã gửi phiếu lên danh sách chung thành công.");
+        alert(`Đã gửi phiếu cơ sở ${fac} lên danh sách chung thành công.`);
       } else {
         alert("Gửi chưa thành công: " + (res && res.error ? res.error : "Lỗi không xác định"));
       }
@@ -1523,7 +1615,7 @@ function openSharedList() {
 function loadSharedRecords() {
   const container = document.getElementById("shared-list-container");
   if (!APPS_SCRIPT_URL) {
-    container.innerHTML = `<div class="card">Chưa cấu hình <strong>APPS_SCRIPT_URL</strong> trong file <code>index.html</code>.</div>`;
+    container.innerHTML = `<div class="card">Chưa cấu hình <strong>APPS_SCRIPT_URL</strong>.</div>`;
     return;
   }
   container.innerHTML = `<div class="card">Đang tải danh sách phiếu từ Google Sheets...</div>`;
@@ -1532,7 +1624,15 @@ function loadSharedRecords() {
     .then(r => r.json())
     .then(res => {
       if (res && res.ok) {
-        sharedRecords = res.items || [];
+        sharedRecords = (res.items || []).map(rec => {
+          const st = rec.state || {};
+          const fac = normalizeFacility(
+            st.facility ||
+            (rec.location && rec.location.startsWith("[NB]") ? "NB" :
+             rec.location && rec.location.startsWith("[HN]") ? "HN" : "HN")
+          );
+          return { ...rec, facility: fac, state: { ...st, facility: fac } };
+        });
         renderSharedList();
       } else {
         container.innerHTML = `<div class="card">Lỗi tải dữ liệu: ${escapeHtml(res.error || "")}</div>`;
@@ -1544,12 +1644,14 @@ function loadSharedRecords() {
 }
 
 function getFilteredSharedRecords() {
+  const facFilter = document.getElementById("filter-facility").value;
   const fId = document.getElementById("filter-form").value;
   const kw = (document.getElementById("filter-keyword").value || "").trim().toLowerCase();
   return sharedRecords.filter(rec => {
+    if (facFilter && normalizeFacility(rec.facility) !== facFilter) return false;
     if (fId && rec.form_id !== fId) return false;
     if (kw) {
-      const hay = `${rec.form_title} ${rec.member} ${rec.location} ${rec.export_name}`.toLowerCase();
+      const hay = `${rec.facility} ${rec.form_title} ${rec.member} ${rec.location} ${rec.export_name}`.toLowerCase();
       if (!hay.includes(kw)) return false;
     }
     return true;
@@ -1569,14 +1671,15 @@ function renderSharedList() {
   container.innerHTML = "";
   list.forEach(rec => {
     const checked = selectedIds.has(rec.id) ? "checked" : "";
+    const fac = normalizeFacility(rec.facility);
     const row = document.createElement("div");
     row.className = "shared-item";
     row.innerHTML = `
       <input type="checkbox" ${checked} onchange="toggleSelectRecord('${rec.id}', this.checked)" />
       <div class="shared-item-main">
-        <div class="shared-item-title">${escapeHtml(rec.form_title)}</div>
+        <div class="shared-item-title"><span class="shared-badge">${fac}</span>${escapeHtml(rec.form_title)}</div>
         <div class="shared-item-meta">
-          Tên xuất: <strong>${escapeHtml(rec.export_name || "")}</strong><br/>
+          Tên xuất: <strong>${escapeHtml(rec.export_name || getExportFileNameFor(FORMS.find(x => x.id === rec.form_id), rec.state || {}))}</strong><br/>
           Người kiểm tra: ${escapeHtml(rec.member || "—")} • Địa điểm: ${escapeHtml(rec.location || "—")}
         </div>
         <div class="shared-item-btns">
@@ -1636,6 +1739,12 @@ function getSelectedRecords() {
   return sharedRecords.filter(r => selectedIds.has(r.id));
 }
 
+function getBatchFileBaseName(picked) {
+  const facSet = new Set(picked.map(r => normalizeFacility(r.facility)));
+  const facTag = facSet.size === 1 ? `_${[...facSet][0]}` : "";
+  return `TongHop${facTag}_${picked.length}_Phieu_Kiem_Tra`;
+}
+
 function exportSelectedPDF() {
   const picked = getSelectedRecords();
   if (!picked.length) {
@@ -1648,7 +1757,7 @@ function exportSelectedPDF() {
     const cls = idx > 0 ? 'class="print-page-break"' : "";
     return `<div ${cls}>${buildA4DocumentHTML(f, rec.state || {})}</div>`;
   }).join("");
-  triggerPrintWithHtml(html, `TongHop_${picked.length}_Phieu_Kiem_Tra`);
+  triggerPrintWithHtml(html, getBatchFileBaseName(picked));
 }
 
 function exportSelectedWord() {
@@ -1663,7 +1772,7 @@ function exportSelectedWord() {
     const cls = idx > 0 ? 'class="word-page-break"' : "";
     return `<div ${cls}>${buildA4DocumentHTML(f, rec.state || {})}</div>`;
   }).join("");
-  triggerWordDownload(html, `TongHop_${picked.length}_Phieu_Kiem_Tra`);
+  triggerWordDownload(html, getBatchFileBaseName(picked));
 }
 
 function deleteSharedRecord(id) {
