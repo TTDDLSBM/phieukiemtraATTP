@@ -330,6 +330,16 @@
       border-radius: 5px;
       margin-right: 6px;
     }
+    .owner-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+    }
     .shared-item-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
     .shared-item-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 
@@ -524,6 +534,18 @@
 
 <script>
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwdjiBmY72TwL4vknSG54nM2C5asYkVce732iEvadcx9Z_c6bk0wHSORPnoeyxU5Z7p/exec";
+
+function getOrCreateSenderId() {
+  const key = "attp_sender_id";
+  let sid = localStorage.getItem(key);
+  if (!sid) {
+    sid = "DEV_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    localStorage.setItem(key, sid);
+  }
+  return sid;
+}
+
+const MY_SENDER_ID = getOrCreateSenderId();
 
 const FORMS = [
   {
@@ -1083,7 +1105,8 @@ function openForm(formId, overrideState = null) {
     signLeftName: "",
     signRightName: "",
     signLeftImg: "",
-    signRightImg: ""
+    signRightImg: "",
+    sender_id: MY_SENDER_ID
   };
 
   if (overrideState) {
@@ -1192,6 +1215,7 @@ function saveCurrentState() {
   formState.notes = document.getElementById("inp-notes").value;
   formState.signLeftName = document.getElementById("inp-sign-left-name").value;
   formState.signRightName = document.getElementById("inp-sign-right-name").value;
+  formState.sender_id = MY_SENDER_ID;
   localStorage.setItem("attp_draft_" + currentForm.id, JSON.stringify(formState));
 }
 
@@ -1283,7 +1307,6 @@ function pad2(val) {
   return digits.padStart(2, "0");
 }
 
-/* MẪU CHUẨN: [Ngày 2 số][Tháng 2 số][Năm]_[Giờ 2 số][Phút 2 số]_[HN|NB] [TÊN PHIẾU] */
 function getExportFileNameFor(formObj = currentForm, stateObj = formState) {
   const now = new Date();
   const dayStr = pad2((stateObj.day || "").trim() || String(now.getDate()));
@@ -1576,6 +1599,7 @@ function submitToSharedList() {
     return;
   }
   const fac = normalizeFacility(formState.facility);
+  const stateWithSender = { ...formState, facility: fac, sender_id: MY_SENDER_ID };
   const payload = {
     action: "create",
     created_at: new Date().toISOString(),
@@ -1583,8 +1607,9 @@ function submitToSharedList() {
     form_title: currentForm.title,
     member: formState.member || "",
     location: `[${fac}] ${formState.location || ""}`.trim(),
-    export_name: getExportFileNameFor(currentForm, formState),
-    state: { ...formState, facility: fac }
+    export_name: getExportFileNameFor(currentForm, stateWithSender),
+    sender_id: MY_SENDER_ID,
+    state: stateWithSender
   };
 
   fetch(APPS_SCRIPT_URL, {
@@ -1631,7 +1656,8 @@ function loadSharedRecords() {
             (rec.location && rec.location.startsWith("[NB]") ? "NB" :
              rec.location && rec.location.startsWith("[HN]") ? "HN" : "HN")
           );
-          return { ...rec, facility: fac, state: { ...st, facility: fac } };
+          const senderId = String(rec.sender_id || st.sender_id || "").trim();
+          return { ...rec, facility: fac, sender_id: senderId, state: { ...st, facility: fac, sender_id: senderId } };
         });
         renderSharedList();
       } else {
@@ -1672,12 +1698,15 @@ function renderSharedList() {
   list.forEach(rec => {
     const checked = selectedIds.has(rec.id) ? "checked" : "";
     const fac = normalizeFacility(rec.facility);
+    const isMine = Boolean(rec.sender_id && rec.sender_id === MY_SENDER_ID);
+    const ownerTag = isMine ? `<span class="owner-badge">Phiếu của máy này</span>` : "";
+
     const row = document.createElement("div");
     row.className = "shared-item";
     row.innerHTML = `
       <input type="checkbox" ${checked} onchange="toggleSelectRecord('${rec.id}', this.checked)" />
       <div class="shared-item-main">
-        <div class="shared-item-title"><span class="shared-badge">${fac}</span>${escapeHtml(rec.form_title)}</div>
+        <div class="shared-item-title"><span class="shared-badge">${fac}</span>${escapeHtml(rec.form_title)}${ownerTag}</div>
         <div class="shared-item-meta">
           Tên xuất: <strong>${escapeHtml(rec.export_name || getExportFileNameFor(FORMS.find(x => x.id === rec.form_id), rec.state || {}))}</strong><br/>
           Người kiểm tra: ${escapeHtml(rec.member || "—")} • Địa điểm: ${escapeHtml(rec.location || "—")}
@@ -1686,7 +1715,7 @@ function renderSharedList() {
           <button class="btn-small" onclick="openRecordInEditor('${rec.id}')">Mở / Sửa</button>
           <button class="btn-small" onclick="exportSingleRecordWord('${rec.id}')">Tải Word</button>
           <button class="btn-small" onclick="exportSingleRecordPDF('${rec.id}')">In / PDF</button>
-          <button class="btn-small" style="background:#fee2e2; color:#b91c1c;" onclick="deleteSharedRecord('${rec.id}')">Xóa</button>
+          <button class="btn-small" style="background:#fee2e2; color:#b91c1c;" onclick="deleteSharedRecord('${rec.id}')">${isMine ? "Xóa phiếu" : "Xóa (PIN)"}</button>
         </div>
       </div>
     `;
@@ -1776,10 +1805,30 @@ function exportSelectedWord() {
 }
 
 function deleteSharedRecord(id) {
-  if (!confirm("Xóa phiếu này khỏi danh sách chung?")) return;
+  const rec = sharedRecords.find(r => r.id === id);
+  const isMine = Boolean(rec && rec.sender_id && rec.sender_id === MY_SENDER_ID);
+
+  let pin = "";
+  if (isMine) {
+    if (!confirm("Xóa phiếu do thiết bị này gửi lên danh sách chung?")) return;
+  } else {
+    const entered = prompt("Đây là phiếu của người/máy khác. Nhập mã PIN quản trị để xóa:");
+    if (entered === null) return;
+    pin = entered.trim();
+    if (!pin) {
+      alert("Vui lòng nhập mã PIN quản trị.");
+      return;
+    }
+  }
+
   fetch(APPS_SCRIPT_URL, {
     method: "POST",
-    body: JSON.stringify({ action: "delete", id: id })
+    body: JSON.stringify({
+      action: "delete",
+      id: id,
+      sender_id: MY_SENDER_ID,
+      pin: pin
+    })
   })
     .then(r => r.json())
     .then(res => {
@@ -1787,10 +1836,12 @@ function deleteSharedRecord(id) {
         selectedIds.delete(id);
         sharedRecords = sharedRecords.filter(r => r.id !== id);
         renderSharedList();
+        alert("Đã xóa phiếu khỏi danh sách chung.");
       } else {
-        alert("Không xóa được phiếu.");
+        alert(res && res.error ? res.error : "Không xóa được phiếu.");
       }
-    });
+    })
+    .catch(() => alert("Không kết nối được tới Google Apps Script."));
 }
 
 initHome();
