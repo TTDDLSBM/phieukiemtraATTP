@@ -29,10 +29,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 90px;
+      padding-bottom: 96px;
     }
 
-    /* TOP BAR */
     .topbar {
       position: sticky;
       top: 0;
@@ -58,19 +57,35 @@
       color: #fff;
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 14px;
     }
 
-    /* HOME MENU */
+    .home-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-shared-open {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+    }
     .home-intro {
       background: #fff;
       border-radius: 12px;
@@ -80,6 +95,7 @@
       font-size: 14px;
       color: var(--muted);
     }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -96,9 +112,7 @@
       gap: 12px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease;
     }
-    .form-card:active { transform: scale(0.99); border-color: var(--primary); }
     .form-card-badge {
       width: 38px;
       height: 38px;
@@ -117,7 +131,6 @@
     .form-card-sub { font-size: 12.5px; color: var(--muted); }
     .form-card-arrow { color: #94a3b8; font-size: 20px; font-weight: bold; }
 
-    /* FORM SECTIONS */
     .card {
       background: var(--card);
       border-radius: 14px;
@@ -135,6 +148,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .field-group { margin-bottom: 10px; }
     .field-group label {
@@ -144,7 +158,7 @@
       margin-bottom: 4px;
       color: var(--muted);
     }
-    input[type="text"], textarea {
+    input[type="text"], textarea, select {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -154,20 +168,12 @@
       background: #fff;
       color: var(--text);
     }
-    input[type="text"]:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
-    }
     .time-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
-    .time-cell input {
-      text-align: center;
-      padding: 8px 4px;
-    }
+    .time-cell input { text-align: center; padding: 8px 4px; }
     .time-cell span {
       display: block;
       text-align: center;
@@ -179,14 +185,13 @@
       background: #e2e8f0;
       border: none;
       border-radius: 7px;
-      padding: 5px 9px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
     }
 
-    /* CHECKLIST ITEMS */
     .group-header {
       background: #f0fdfa;
       border-left: 4px solid var(--primary);
@@ -218,11 +223,7 @@
       flex-direction: column;
       gap: 9px;
     }
-    .check-item-text {
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: var(--text);
-    }
+    .check-item-text { font-size: 14.5px; line-height: 1.45; color: var(--text); }
     .check-stt {
       display: inline-block;
       background: #e2e8f0;
@@ -233,11 +234,7 @@
       border-radius: 5px;
       margin-right: 6px;
     }
-    .check-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .check-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .toggle-btn {
       border: 1.5px solid var(--border);
       background: #f8fafc;
@@ -247,37 +244,13 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-    .toggle-btn.active-yes {
-      background: var(--yes-bg);
-      border-color: var(--yes);
-      color: var(--yes);
-    }
-    .toggle-btn.active-no {
-      background: var(--no-bg);
-      border-color: var(--no);
-      color: var(--no);
-    }
+    .toggle-btn.active-yes { background: var(--yes-bg); border-color: var(--yes); color: var(--yes); }
+    .toggle-btn.active-no { background: var(--no-bg); border-color: var(--no); color: var(--no); }
 
-    /* SIGNATURE PAD */
-    .sig-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 640px) {
-      .sig-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .sig-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px;
-      background: #f8fafc;
-    }
+    .sig-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .sig-grid { grid-template-columns: 1fr 1fr; } }
+    .sig-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; background: #f8fafc; }
     .sig-box-title {
       font-weight: 700;
       font-size: 13.5px;
@@ -297,7 +270,27 @@
       margin-bottom: 8px;
     }
 
-    /* BOTTOM ACTION BAR */
+    .shared-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .shared-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .shared-item-main { flex: 1; }
+    .shared-item-title { font-weight: 700; font-size: 14.5px; color: var(--text); }
+    .shared-item-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .shared-item-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -305,9 +298,9 @@
       right: 0;
       background: #fff;
       border-top: 1px solid #cbd5e1;
-      padding: 10px 12px;
+      padding: 10px 10px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       z-index: 60;
       box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
     }
@@ -315,40 +308,36 @@
       flex: 1;
       border: none;
       border-radius: 10px;
-      padding: 11px 8px;
-      font-size: 13.5px;
+      padding: 11px 6px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
     }
-    .btn-pdf { background: var(--primary); color: #fff; }
+    .btn-sync { background: #0f766e; color: #fff; }
+    .btn-pdf { background: #0d9488; color: #fff; }
     .btn-word { background: #1d4ed8; color: #fff; }
-    .btn-clear { background: #fee2e2; color: #b91c1c; flex: 0.55; }
+    .btn-clear { background: #fee2e2; color: #b91c1c; flex: 0.65; }
 
-    /* PRINT / A4 SHEET PREVIEW */
-    #print-area {
-      display: none;
-    }
+    #print-area { display: none; }
 
     @media print {
       @page {
         size: A4 portrait;
         margin: 12mm 14mm 12mm 14mm;
       }
-      body {
-        background: #fff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      #app-ui {
-        display: none !important;
-      }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      #app-ui { display: none !important; }
       #print-area {
         display: block !important;
         font-family: "Times New Roman", Times, serif;
         color: #000;
         font-size: 12.5pt;
         line-height: 1.35;
+      }
+      .print-page-break {
+        page-break-before: always;
+        break-before: page;
       }
     }
   </style>
@@ -358,13 +347,16 @@
 <div id="app-ui">
   <div class="topbar">
     <h1 id="topbar-title">Danh Sách Phiếu Kiểm Tra</h1>
-    <button id="btn-back" class="btn-back" style="display:none;" onclick="goHome()">← Chọn phiếu</button>
+    <button id="btn-back" class="btn-back" style="display:none;" onclick="goHome()">← Trang chủ</button>
   </div>
 
   <!-- MÀN HÌNH 1: CHỌN PHIẾU -->
   <div id="home-view" class="container">
+    <div class="home-actions">
+      <button class="btn-shared-open" onclick="openSharedList()">📋 Xem danh sách chung & Xuất hàng loạt</button>
+    </div>
     <div class="home-intro">
-      Chọn biểu mẫu bên dưới để tích, ghi nhận xét, ký tên và xuất file <strong>PDF hoặc Word khổ A4</strong>. Dữ liệu đang nhập tự động lưu trên máy.
+      Chọn 1 trong 6 phiếu kiểm tra để điền trên điện thoại/máy tính, gửi lên danh sách chung hoặc xuất riêng từng phiếu ra <strong>PDF / Word A4</strong>.
     </div>
     <div id="form-list" class="form-grid"></div>
   </div>
@@ -398,15 +390,11 @@
 
     <div id="checklist-container"></div>
 
-    <!-- PHẦN NHẬN XÉT / GHI CHÚ -->
     <div class="card" id="notes-card">
-      <div class="section-title">
-        <span>Nhận xét / Ghi chú (Dòng kẻ cuối phiếu)</span>
-      </div>
-      <textarea id="inp-notes" rows="5" placeholder="Nhập nội dung nhận xét, kiến nghị (nếu để trống khi xuất file sẽ in ra các dòng chấm như mẫu giấy)..." oninput="saveCurrentState()"></textarea>
+      <div class="section-title"><span>Nhận xét / Ghi chú</span></div>
+      <textarea id="inp-notes" rows="5" placeholder="Nhập nội dung nhận xét, kiến nghị (nếu để trống khi xuất file sẽ in ra các dòng chấm)..." oninput="saveCurrentState()"></textarea>
     </div>
 
-    <!-- PHẦN CHỮ KÝ -->
     <div class="card">
       <div class="section-title"><span>Ký xác nhận</span></div>
       <div class="sig-grid">
@@ -430,17 +418,55 @@
     </div>
   </div>
 
+  <!-- MÀN HÌNH 3: DANH SÁCH CHUNG & XUẤT HÀNG LOẠT -->
+  <div id="shared-view" class="container" style="display:none;">
+    <div class="card">
+      <div class="section-title">
+        <span>Danh sách phiếu chung</span>
+        <button class="btn-small" onclick="loadSharedRecords()">↻ Tải lại</button>
+      </div>
+      <div class="field-group">
+        <label>Lọc theo loại phiếu</label>
+        <select id="filter-form" onchange="renderSharedList()">
+          <option value="">-- Tất cả 6 phiếu kiểm tra --</option>
+        </select>
+      </div>
+      <div class="field-group" style="margin-bottom:0;">
+        <label>Tìm theo địa điểm hoặc người kiểm tra</label>
+        <input type="text" id="filter-keyword" placeholder="Gõ tên địa điểm hoặc người kiểm tra..." oninput="renderSharedList()" />
+      </div>
+    </div>
+
+    <div class="card" style="padding:10px 14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:13.5px; cursor:pointer;">
+          <input type="checkbox" id="chk-select-all" onchange="toggleSelectAll(this.checked)" />
+          <span>Chọn tất cả phiếu đang hiển thị (<span id="selected-count">0</span> đã chọn)</span>
+        </label>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-small" style="background:#0d9488; color:#fff;" onclick="exportSelectedPDF()">In / PDF phiếu đã chọn</button>
+          <button class="btn-small" style="background:#1d4ed8; color:#fff;" onclick="exportSelectedWord()">Word phiếu đã chọn</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="shared-list-container"></div>
+  </div>
+
   <div id="bottom-bar" class="bottom-bar" style="display:none;">
     <button class="btn-action btn-clear" onclick="resetCurrentForm()">Làm mới</button>
-    <button class="btn-action btn-pdf" onclick="exportPDF()">In / Lưu PDF A4</button>
-    <button class="btn-action btn-word" onclick="exportWord()">Tải Word (.doc)</button>
+    <button class="btn-action btn-sync" onclick="submitToSharedList()">Gửi lên DS chung</button>
+    <button class="btn-action btn-pdf" onclick="exportPDF()">PDF A4</button>
+    <button class="btn-action btn-word" onclick="exportWord()">Word (.doc)</button>
   </div>
 </div>
 
-<!-- VÙNG DÀN TRANG CHUẨN A4 ĐỂ IN / XUẤT PDF -->
 <div id="print-area"></div>
 
 <script>
+// DÁN LINK WEB APP CỦA GOOGLE APPS SCRIPT VÀO DÒNG DƯỚI ĐÂY:
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwdjiBmY72TwL4vknSG54nM2C5asYkVce732iEvadcx9Z_c6bk0wHSORPnoeyxU5Z7p/exec";
+
 const FORMS = [
   {
     id: "phieu-suat-an",
@@ -891,26 +917,27 @@ const FORMS = [
 let currentForm = null;
 let formState = {};
 const sigPads = {};
+let sharedRecords = [];
+let selectedIds = new Set();
 
 function initHome() {
   const listEl = document.getElementById("form-list");
   listEl.innerHTML = "";
   FORMS.forEach((f, idx) => {
     const saved = localStorage.getItem("attp_draft_" + f.id);
-    let badgeText = (idx + 1);
     let extraNote = "";
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         const count = Object.keys(parsed.checks || {}).length;
-        if (count > 0) extraNote = ` • Đã tick ${count} mục`;
+        if (count > 0) extraNote = ` • Nháp: ${count} mục`;
       } catch (e) {}
     }
     const card = document.createElement("div");
     card.className = "form-card";
     card.onclick = () => openForm(f.id);
     card.innerHTML = `
-      <div class="form-card-badge">${badgeText}</div>
+      <div class="form-card-badge">${idx + 1}</div>
       <div class="form-card-body">
         <div class="form-card-title">${f.title}</div>
         <div class="form-card-sub">${f.subtitle}${extraNote}</div>
@@ -919,13 +946,39 @@ function initHome() {
     `;
     listEl.appendChild(card);
   });
+
+  const filterSel = document.getElementById("filter-form");
+  filterSel.innerHTML = `<option value="">-- Tất cả 6 phiếu kiểm tra --</option>`;
+  FORMS.forEach(f => {
+    const opt = document.createElement("option");
+    opt.value = f.id;
+    opt.textContent = f.title;
+    filterSel.appendChild(opt);
+  });
 }
 
-function openForm(formId) {
+function hideAllViews() {
+  document.getElementById("home-view").style.display = "none";
+  document.getElementById("editor-view").style.display = "none";
+  document.getElementById("shared-view").style.display = "none";
+  document.getElementById("bottom-bar").style.display = "none";
+}
+
+function goHome() {
+  saveCurrentState();
+  currentForm = null;
+  hideAllViews();
+  document.getElementById("home-view").style.display = "block";
+  document.getElementById("btn-back").style.display = "none";
+  document.getElementById("topbar-title").textContent = "Danh Sách Phiếu Kiểm Tra";
+  initHome();
+}
+
+function openForm(formId, overrideState = null) {
   currentForm = FORMS.find(f => f.id === formId);
   if (!currentForm) return;
 
-  document.getElementById("home-view").style.display = "none";
+  hideAllViews();
   document.getElementById("editor-view").style.display = "block";
   document.getElementById("bottom-bar").style.display = "flex";
   document.getElementById("btn-back").style.display = "inline-block";
@@ -951,11 +1004,13 @@ function openForm(formId) {
     signRightImg: ""
   };
 
-  const saved = localStorage.getItem("attp_draft_" + currentForm.id);
-  if (saved) {
-    try {
-      formState = { ...formState, ...JSON.parse(saved) };
-    } catch (e) {}
+  if (overrideState) {
+    formState = { ...formState, ...overrideState };
+  } else {
+    const saved = localStorage.getItem("attp_draft_" + currentForm.id);
+    if (saved) {
+      try { formState = { ...formState, ...JSON.parse(saved) }; } catch (e) {}
+    }
   }
 
   document.getElementById("inp-member").value = formState.member || "";
@@ -975,17 +1030,6 @@ function openForm(formId) {
     setupSignatureCanvas("right", "sig-right", formState.signRightImg);
   }, 50);
   window.scrollTo(0, 0);
-}
-
-function goHome() {
-  saveCurrentState();
-  currentForm = null;
-  document.getElementById("home-view").style.display = "block";
-  document.getElementById("editor-view").style.display = "none";
-  document.getElementById("bottom-bar").style.display = "none";
-  document.getElementById("btn-back").style.display = "none";
-  document.getElementById("topbar-title").textContent = "Danh Sách Phiếu Kiểm Tra";
-  initHome();
 }
 
 function fillCurrentDateTime() {
@@ -1010,11 +1054,9 @@ function renderChecklist() {
       gh.textContent = prefix + sec.groupName;
       container.appendChild(gh);
     }
-
     if (sec.items) {
       sec.items.forEach(item => container.appendChild(createCheckItemEl(item)));
     }
-
     if (sec.subgroups) {
       sec.subgroups.forEach(sub => {
         const sgh = document.createElement("div");
@@ -1033,7 +1075,6 @@ function createCheckItemEl(item) {
   div.className = "check-item";
   const sttHtml = item.stt ? `<span class="check-stt">${item.stt}</span>` : "";
   const textHtml = item.text.replace(/\n/g, "<br/>");
-
   div.innerHTML = `
     <div class="check-item-text">${sttHtml}${textHtml}</div>
     <div class="check-actions">
@@ -1045,13 +1086,9 @@ function createCheckItemEl(item) {
 }
 
 function toggleCheck(itemId, choice, btnEl) {
-  if (formState.checks[itemId] === choice) {
-    delete formState.checks[itemId];
-  } else {
-    formState.checks[itemId] = choice;
-  }
-  const parent = btnEl.parentElement;
-  const btns = parent.querySelectorAll(".toggle-btn");
+  if (formState.checks[itemId] === choice) delete formState.checks[itemId];
+  else formState.checks[itemId] = choice;
+  const btns = btnEl.parentElement.querySelectorAll(".toggle-btn");
   btns[0].classList.toggle("active-yes", formState.checks[itemId] === "yes");
   btns[1].classList.toggle("active-no", formState.checks[itemId] === "no");
   saveCurrentState();
@@ -1073,12 +1110,11 @@ function saveCurrentState() {
 }
 
 function resetCurrentForm() {
-  if (!confirm("Xóa toàn bộ nội dung đã nhập của phiếu này?")) return;
+  if (!confirm("Xóa toàn bộ nội dung đang nhập của phiếu này?")) return;
   localStorage.removeItem("attp_draft_" + currentForm.id);
-  openForm(currentForm.id);
+  openForm(currentForm.id, {});
 }
 
-/* SIGNATURE PAD */
 function setupSignatureCanvas(key, canvasId, existingDataUrl) {
   const canvas = document.getElementById(canvasId);
   const ratio = Math.max(window.devicePixelRatio || 1, 1);
@@ -1156,28 +1192,26 @@ function clearSignature(key) {
   saveCurrentState();
 }
 
-/* TÊN FILE TỰ ĐỘNG: [Ngày 2 số][Tháng 2 số][Năm]_[Giờ 2 số][Phút 2 số] [TÊN PHIẾU] */
 function pad2(val) {
   const digits = String(val || "").replace(/\D/g, "");
   return digits.padStart(2, "0");
 }
 
-function getExportFileName() {
+function getExportFileNameFor(formObj = currentForm, stateObj = formState) {
   const now = new Date();
-  const dayStr = pad2((formState.day || "").trim() || String(now.getDate()));
-  const monthStr = pad2((formState.month || "").trim() || String(now.getMonth() + 1));
-  const yearStr = String((formState.year || "").trim() || String(now.getFullYear())).replace(/\D/g, "") || String(now.getFullYear());
-  const hourStr = pad2((formState.hour || "").trim() || String(now.getHours()));
-  const minuteStr = pad2((formState.minute || "").trim() || String(now.getMinutes()));
+  const dayStr = pad2((stateObj.day || "").trim() || String(now.getDate()));
+  const monthStr = pad2((stateObj.month || "").trim() || String(now.getMonth() + 1));
+  const yearStr = String((stateObj.year || "").trim() || String(now.getFullYear())).replace(/\D/g, "") || String(now.getFullYear());
+  const hourStr = pad2((stateObj.hour || "").trim() || String(now.getHours()));
+  const minuteStr = pad2((stateObj.minute || "").trim() || String(now.getMinutes()));
 
-  const formTitle = (currentForm && currentForm.title ? currentForm.title : "PHIẾU KIỂM TRA")
+  const formTitle = (formObj && formObj.title ? formObj.title : "PHIẾU KIỂM TRA")
     .replace(/[\\/:*?"<>|]/g, "")
     .trim();
 
   return `${dayStr}${monthStr}${yearStr}_${hourStr}${minuteStr} ${formTitle}`;
 }
 
-/* BUILD A4 HTML DOCUMENT */
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -1191,44 +1225,37 @@ function dotFill(val, minDots) {
   return ".".repeat(minDots);
 }
 
-function buildA4DocumentHTML() {
-  const f = currentForm;
+function buildA4DocumentHTML(formObj = currentForm, stateObj = formState) {
+  const f = formObj;
   const sttHeader = f.sttLabel || "STT";
-  const checks = formState.checks || {};
+  const checks = stateObj.checks || {};
   const tnFont = "font-family:'Times New Roman', Times, serif; mso-fareast-font-family:'Times New Roman'; mso-hansi-font-family:'Times New Roman'; mso-bidi-font-family:'Times New Roman'; color:#000000;";
 
   const cellText = (html, sizePt = 12, extraStyle = "") =>
     `<p style="margin:0; padding:0; font-size:${sizePt}pt; line-height:1.3; ${tnFont} ${extraStyle}">${html}</p>`;
 
-  let tableHead = "";
-  if (f.hasGroupCol) {
-    tableHead = `
+  let tableHead = f.hasGroupCol
+    ? `
       <tr>
         <th style="width:7%; text-align:center; ${tnFont}">${cellText(sttHeader, 12, "font-weight:bold; text-align:center;")}</th>
         <th colspan="2" style="width:75%; text-align:center; ${tnFont}">${cellText(f.colHeader, 12, "font-weight:bold; text-align:center;")}</th>
         <th style="width:9%; text-align:center; ${tnFont}">${cellText("Có", 12, "font-weight:bold; text-align:center;")}</th>
         <th style="width:9%; text-align:center; ${tnFont}">${cellText("Không", 12, "font-weight:bold; text-align:center;")}</th>
-      </tr>
-    `;
-  } else {
-    tableHead = `
+      </tr>`
+    : `
       <tr>
         <th style="width:7%; text-align:center; ${tnFont}">${cellText(sttHeader, 12, "font-weight:bold; text-align:center;")}</th>
         <th style="width:75%; text-align:center; ${tnFont}">${cellText(f.colHeader, 12, "font-weight:bold; text-align:center;")}</th>
         <th style="width:9%; text-align:center; ${tnFont}">${cellText("Có", 12, "font-weight:bold; text-align:center;")}</th>
         <th style="width:9%; text-align:center; ${tnFont}">${cellText("Không", 12, "font-weight:bold; text-align:center;")}</th>
-      </tr>
-    `;
-  }
+      </tr>`;
 
   let rowsHtml = "";
 
   if (f.hasGroupCol) {
     f.sections.forEach(sec => {
       let flatRows = [];
-      if (sec.items) {
-        sec.items.forEach(it => flatRows.push({ type: "item", item: it }));
-      }
+      if (sec.items) sec.items.forEach(it => flatRows.push({ type: "item", item: it }));
       if (sec.subgroups) {
         sec.subgroups.forEach(sub => {
           flatRows.push({ type: "sub", title: sub.title });
@@ -1262,8 +1289,7 @@ function buildA4DocumentHTML() {
             <td style="${tnFont}">${cellText(escapeHtml(sec.groupName), 12, "font-weight:bold;")}</td>
             <td style="${tnFont}">${cellText("", 12)}</td>
             <td style="${tnFont}">${cellText("", 12)}</td>
-          </tr>
-        `;
+          </tr>`;
       }
       if (sec.items) {
         sec.items.forEach(it => {
@@ -1274,8 +1300,7 @@ function buildA4DocumentHTML() {
               <td style="${tnFont}">${cellText(escapeHtml(it.text).replace(/\n/g, "<br/>"), 12)}</td>
               <td style="text-align:center; ${tnFont}">${cellText(v === "yes" ? "✓" : "", 12, "font-weight:bold; text-align:center;")}</td>
               <td style="text-align:center; ${tnFont}">${cellText(v === "no" ? "✓" : "", 12, "font-weight:bold; text-align:center;")}</td>
-            </tr>
-          `;
+            </tr>`;
         });
       }
       if (sec.subgroups) {
@@ -1286,8 +1311,7 @@ function buildA4DocumentHTML() {
               <td style="${tnFont}">${cellText(escapeHtml(sub.title), 12, "font-weight:bold; font-style:italic;")}</td>
               <td style="${tnFont}">${cellText("", 12)}</td>
               <td style="${tnFont}">${cellText("", 12)}</td>
-            </tr>
-          `;
+            </tr>`;
           sub.items.forEach(it => {
             const v = checks[it.id];
             rowsHtml += `
@@ -1296,8 +1320,7 @@ function buildA4DocumentHTML() {
                 <td style="${tnFont}">${cellText(escapeHtml(it.text).replace(/\n/g, "<br/>"), 12)}</td>
                 <td style="text-align:center; ${tnFont}">${cellText(v === "yes" ? "✓" : "", 12, "font-weight:bold; text-align:center;")}</td>
                 <td style="text-align:center; ${tnFont}">${cellText(v === "no" ? "✓" : "", 12, "font-weight:bold; text-align:center;")}</td>
-              </tr>
-            `;
+              </tr>`;
           });
         });
       }
@@ -1306,7 +1329,7 @@ function buildA4DocumentHTML() {
 
   let notesHtml = "";
   if (f.noteLines > 0) {
-    const rawNotes = (formState.notes || "").trim();
+    const rawNotes = (stateObj.notes || "").trim();
     if (rawNotes) {
       const lines = rawNotes.split("\n");
       const total = Math.max(f.noteLines, lines.length);
@@ -1324,27 +1347,27 @@ function buildA4DocumentHTML() {
     notesHtml = `<p style="margin:0; height: 14pt; ${tnFont}">&nbsp;</p>`;
   }
 
-  const leftImgHtml = formState.signLeftImg
-    ? `<p style="margin:4pt 0; text-align:center; ${tnFont}"><img src="${formState.signLeftImg}" style="height:42pt; max-width:120pt;" /></p>`
+  const leftImgHtml = stateObj.signLeftImg
+    ? `<p style="margin:4pt 0; text-align:center; ${tnFont}"><img src="${stateObj.signLeftImg}" style="height:42pt; max-width:120pt;" /></p>`
     : `<p style="margin:0; height:42pt; ${tnFont}">&nbsp;</p>`;
 
-  const rightImgHtml = formState.signRightImg
-    ? `<p style="margin:4pt 0; text-align:center; ${tnFont}"><img src="${formState.signRightImg}" style="height:42pt; max-width:120pt;" /></p>`
+  const rightImgHtml = stateObj.signRightImg
+    ? `<p style="margin:4pt 0; text-align:center; ${tnFont}"><img src="${stateObj.signRightImg}" style="height:42pt; max-width:120pt;" /></p>`
     : `<p style="margin:0; height:42pt; ${tnFont}">&nbsp;</p>`;
 
-  const memberLine = formState.member
-    ? `Thành viên kiểm tra: <strong>${escapeHtml(formState.member)}</strong>`
+  const memberLine = stateObj.member
+    ? `Thành viên kiểm tra: <strong>${escapeHtml(stateObj.member)}</strong>`
     : `Thành viên kiểm tra: ..........................................................................................................`;
 
-  const locLine = formState.location
-    ? `Địa điểm kiểm tra: <strong>${escapeHtml(formState.location)}</strong>`
+  const locLine = stateObj.location
+    ? `Địa điểm kiểm tra: <strong>${escapeHtml(stateObj.location)}</strong>`
     : `Địa điểm kiểm tra: ...............................................................................................................`;
 
-  const h = dotFill(formState.hour, 8);
-  const m = dotFill(formState.minute, 8);
-  const d = dotFill(formState.day, 6);
-  const mo = dotFill(formState.month, 6);
-  const y = dotFill(formState.year, 10);
+  const h = dotFill(stateObj.hour, 8);
+  const m = dotFill(stateObj.minute, 8);
+  const d = dotFill(stateObj.day, 6);
+  const mo = dotFill(stateObj.month, 6);
+  const y = dotFill(stateObj.year, 10);
 
   return `
     <div style="${tnFont} font-size:12.5pt; line-height:1.35;">
@@ -1369,12 +1392,12 @@ function buildA4DocumentHTML() {
           <td style="width:50%; text-align:center; vertical-align:top; border:none; ${tnFont}">
             ${cellText(escapeHtml(f.leftSignTitle), 12.5, "font-weight:bold; text-align:center;")}
             ${leftImgHtml}
-            ${cellText(escapeHtml(formState.signLeftName), 12.5, "font-weight:bold; text-align:center;")}
+            ${cellText(escapeHtml(stateObj.signLeftName), 12.5, "font-weight:bold; text-align:center;")}
           </td>
           <td style="width:50%; text-align:center; vertical-align:top; border:none; ${tnFont}">
             ${cellText(escapeHtml(f.rightSignTitle), 12.5, "font-weight:bold; text-align:center;")}
             ${rightImgHtml}
-            ${cellText(escapeHtml(formState.signRightName), 12.5, "font-weight:bold; text-align:center;")}
+            ${cellText(escapeHtml(stateObj.signRightName), 12.5, "font-weight:bold; text-align:center;")}
           </td>
         </tr>
       </table>
@@ -1382,34 +1405,23 @@ function buildA4DocumentHTML() {
   `;
 }
 
-function exportPDF() {
-  saveCurrentState();
+function triggerPrintWithHtml(htmlContent, titleName) {
   const prevTitle = document.title;
-  const exportName = getExportFileName();
   const printArea = document.getElementById("print-area");
-
-  printArea.innerHTML = buildA4DocumentHTML();
-  document.title = exportName;
-
+  printArea.innerHTML = htmlContent;
+  document.title = titleName;
   window.print();
-
-  setTimeout(() => {
-    document.title = prevTitle;
-  }, 1000);
+  setTimeout(() => { document.title = prevTitle; }, 1000);
 }
 
-function exportWord() {
-  saveCurrentState();
-  const exportName = getExportFileName();
-  const bodyContent = buildA4DocumentHTML();
-
+function triggerWordDownload(htmlContent, fileBaseName) {
   const wordHtml = `
     <html xmlns:o="urn:schemas-microsoft-com:office:office"
           xmlns:w="urn:schemas-microsoft-com:office:word"
           xmlns="http://www.w3.org/TR/REC-html40">
     <head>
       <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-      <title>${escapeHtml(exportName)}</title>
+      <title>${escapeHtml(fileBaseName)}</title>
       <style>
         @page WordSection1 {
           size: 595.3pt 841.9pt;
@@ -1431,27 +1443,245 @@ function exportWord() {
           border: 1pt solid #000000;
           padding: 4pt 5pt;
         }
+        .word-page-break {
+          page-break-before: always;
+          break-before: page;
+        }
       </style>
     </head>
     <body style="font-family: 'Times New Roman', Times, serif; color: #000000; margin: 0;">
-      <div class="WordSection1">${bodyContent}</div>
+      <div class="WordSection1">${htmlContent}</div>
     </body>
     </html>
   `;
-
-  const blob = new Blob(["\ufeff", wordHtml], {
-    type: "application/msword;charset=utf-8"
-  });
-  const fileName = `${exportName}.doc`;
-
+  const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = fileName;
+  a.download = `${fileBaseName}.doc`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function exportPDF() {
+  saveCurrentState();
+  const exportName = getExportFileNameFor(currentForm, formState);
+  triggerPrintWithHtml(buildA4DocumentHTML(currentForm, formState), exportName);
+}
+
+function exportWord() {
+  saveCurrentState();
+  const exportName = getExportFileNameFor(currentForm, formState);
+  triggerWordDownload(buildA4DocumentHTML(currentForm, formState), exportName);
+}
+
+/* DANH SÁCH CHUNG QUA GOOGLE APPS SCRIPT */
+function submitToSharedList() {
+  saveCurrentState();
+  if (!APPS_SCRIPT_URL) {
+    alert("Bạn chưa dán APPS_SCRIPT_URL vào mã nguồn index.html.");
+    return;
+  }
+  const payload = {
+    action: "create",
+    created_at: new Date().toISOString(),
+    form_id: currentForm.id,
+    form_title: currentForm.title,
+    member: formState.member || "",
+    location: formState.location || "",
+    export_name: getExportFileNameFor(currentForm, formState),
+    state: formState
+  };
+
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  })
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.ok) {
+        alert("Đã gửi phiếu lên danh sách chung thành công.");
+      } else {
+        alert("Gửi chưa thành công: " + (res && res.error ? res.error : "Lỗi không xác định"));
+      }
+    })
+    .catch(() => alert("Không kết nối được tới Google Apps Script. Kiểm tra lại URL và quyền triển khai."));
+}
+
+function openSharedList() {
+  saveCurrentState();
+  currentForm = null;
+  hideAllViews();
+  document.getElementById("shared-view").style.display = "block";
+  document.getElementById("btn-back").style.display = "inline-block";
+  document.getElementById("topbar-title").textContent = "Danh Sách Phiếu Chung";
+  loadSharedRecords();
+}
+
+function loadSharedRecords() {
+  const container = document.getElementById("shared-list-container");
+  if (!APPS_SCRIPT_URL) {
+    container.innerHTML = `<div class="card">Chưa cấu hình <strong>APPS_SCRIPT_URL</strong> trong file <code>index.html</code>.</div>`;
+    return;
+  }
+  container.innerHTML = `<div class="card">Đang tải danh sách phiếu từ Google Sheets...</div>`;
+
+  fetch(APPS_SCRIPT_URL)
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.ok) {
+        sharedRecords = res.items || [];
+        renderSharedList();
+      } else {
+        container.innerHTML = `<div class="card">Lỗi tải dữ liệu: ${escapeHtml(res.error || "")}</div>`;
+      }
+    })
+    .catch(() => {
+      container.innerHTML = `<div class="card">Không tải được danh sách. Kiểm tra lại đường dẫn Apps Script.</div>`;
+    });
+}
+
+function getFilteredSharedRecords() {
+  const fId = document.getElementById("filter-form").value;
+  const kw = (document.getElementById("filter-keyword").value || "").trim().toLowerCase();
+  return sharedRecords.filter(rec => {
+    if (fId && rec.form_id !== fId) return false;
+    if (kw) {
+      const hay = `${rec.form_title} ${rec.member} ${rec.location} ${rec.export_name}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function renderSharedList() {
+  const container = document.getElementById("shared-list-container");
+  const list = getFilteredSharedRecords();
+  updateSelectedCount();
+
+  if (!list.length) {
+    container.innerHTML = `<div class="card">Không có phiếu nào khớp bộ lọc.</div>`;
+    return;
+  }
+
+  container.innerHTML = "";
+  list.forEach(rec => {
+    const checked = selectedIds.has(rec.id) ? "checked" : "";
+    const row = document.createElement("div");
+    row.className = "shared-item";
+    row.innerHTML = `
+      <input type="checkbox" ${checked} onchange="toggleSelectRecord('${rec.id}', this.checked)" />
+      <div class="shared-item-main">
+        <div class="shared-item-title">${escapeHtml(rec.form_title)}</div>
+        <div class="shared-item-meta">
+          Tên xuất: <strong>${escapeHtml(rec.export_name || "")}</strong><br/>
+          Người kiểm tra: ${escapeHtml(rec.member || "—")} • Địa điểm: ${escapeHtml(rec.location || "—")}
+        </div>
+        <div class="shared-item-btns">
+          <button class="btn-small" onclick="openRecordInEditor('${rec.id}')">Mở / Sửa</button>
+          <button class="btn-small" onclick="exportSingleRecordWord('${rec.id}')">Tải Word</button>
+          <button class="btn-small" onclick="exportSingleRecordPDF('${rec.id}')">In / PDF</button>
+          <button class="btn-small" style="background:#fee2e2; color:#b91c1c;" onclick="deleteSharedRecord('${rec.id}')">Xóa</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function toggleSelectRecord(id, isChecked) {
+  if (isChecked) selectedIds.add(id);
+  else selectedIds.delete(id);
+  updateSelectedCount();
+}
+
+function toggleSelectAll(isChecked) {
+  const list = getFilteredSharedRecords();
+  list.forEach(rec => {
+    if (isChecked) selectedIds.add(rec.id);
+    else selectedIds.delete(rec.id);
+  });
+  renderSharedList();
+}
+
+function updateSelectedCount() {
+  document.getElementById("selected-count").textContent = String(selectedIds.size);
+}
+
+function openRecordInEditor(id) {
+  const rec = sharedRecords.find(r => r.id === id);
+  if (!rec) return;
+  openForm(rec.form_id, rec.state || {});
+}
+
+function exportSingleRecordWord(id) {
+  const rec = sharedRecords.find(r => r.id === id);
+  const f = FORMS.find(x => x.id === rec.form_id);
+  if (!rec || !f) return;
+  const name = getExportFileNameFor(f, rec.state || {});
+  triggerWordDownload(buildA4DocumentHTML(f, rec.state || {}), name);
+}
+
+function exportSingleRecordPDF(id) {
+  const rec = sharedRecords.find(r => r.id === id);
+  const f = FORMS.find(x => x.id === rec.form_id);
+  if (!rec || !f) return;
+  const name = getExportFileNameFor(f, rec.state || {});
+  triggerPrintWithHtml(buildA4DocumentHTML(f, rec.state || {}), name);
+}
+
+function getSelectedRecords() {
+  return sharedRecords.filter(r => selectedIds.has(r.id));
+}
+
+function exportSelectedPDF() {
+  const picked = getSelectedRecords();
+  if (!picked.length) {
+    alert("Vui lòng tick chọn ít nhất 1 phiếu để xuất PDF.");
+    return;
+  }
+  const html = picked.map((rec, idx) => {
+    const f = FORMS.find(x => x.id === rec.form_id);
+    if (!f) return "";
+    const cls = idx > 0 ? 'class="print-page-break"' : "";
+    return `<div ${cls}>${buildA4DocumentHTML(f, rec.state || {})}</div>`;
+  }).join("");
+  triggerPrintWithHtml(html, `TongHop_${picked.length}_Phieu_Kiem_Tra`);
+}
+
+function exportSelectedWord() {
+  const picked = getSelectedRecords();
+  if (!picked.length) {
+    alert("Vui lòng tick chọn ít nhất 1 phiếu để xuất Word.");
+    return;
+  }
+  const html = picked.map((rec, idx) => {
+    const f = FORMS.find(x => x.id === rec.form_id);
+    if (!f) return "";
+    const cls = idx > 0 ? 'class="word-page-break"' : "";
+    return `<div ${cls}>${buildA4DocumentHTML(f, rec.state || {})}</div>`;
+  }).join("");
+  triggerWordDownload(html, `TongHop_${picked.length}_Phieu_Kiem_Tra`);
+}
+
+function deleteSharedRecord(id) {
+  if (!confirm("Xóa phiếu này khỏi danh sách chung?")) return;
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({ action: "delete", id: id })
+  })
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.ok) {
+        selectedIds.delete(id);
+        sharedRecords = sharedRecords.filter(r => r.id !== id);
+        renderSharedList();
+      } else {
+        alert("Không xóa được phiếu.");
+      }
+    });
 }
 
 initHome();
