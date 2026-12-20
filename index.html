@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#0f766e" />
-  <title>Hệ Thống Phiếu Kiểm Tra ATTP & Suất Ăn</title>
+  <title>Hệ Thống Phiếu Kiểm Tra ATTP &amp; Suất Ăn</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -95,6 +95,14 @@
       font-size: 14px;
       color: var(--muted);
     }
+    .home-group-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin: 14px 0 8px 2px;
+      letter-spacing: 0.3px;
+    }
 
     .form-grid {
       display: grid;
@@ -125,6 +133,10 @@
       justify-content: center;
       flex-shrink: 0;
       font-size: 16px;
+    }
+    .form-card-badge.badge-bb {
+      background: #dbeafe;
+      color: #1d4ed8;
     }
     .form-card-body { flex: 1; }
     .form-card-title { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 4px; }
@@ -280,16 +292,56 @@
     .toggle-btn.active-yes { background: var(--yes-bg); border-color: var(--yes); color: var(--yes); }
     .toggle-btn.active-no { background: var(--no-bg); border-color: var(--no); color: var(--no); }
 
+    /* Bảng nhập Định lượng sống chín */
+    .sc-row-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .sc-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary-dark);
+    }
+    .sc-num-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (min-width: 600px) {
+      .sc-num-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .sc-num-cell label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .sc-num-cell input {
+      padding: 7px 8px;
+      font-size: 14px;
+      text-align: center;
+    }
+
     .sig-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 640px) { .sig-grid { grid-template-columns: 1fr 1fr; } }
     .sig-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; background: #f8fafc; }
     .sig-box-title {
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
     canvas.sig-canvas {
       width: 100%;
@@ -387,6 +439,15 @@
         font-size: 12.5pt;
         line-height: 1.35;
       }
+      #print-area table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      #print-area table.data-table th,
+      #print-area table.data-table td {
+        border: 1pt solid #000000;
+        padding: 4pt 5pt;
+      }
       .print-page-break {
         page-break-before: always;
         break-before: page;
@@ -405,12 +466,12 @@
   <!-- MÀN HÌNH 1: CHỌN PHIẾU -->
   <div id="home-view" class="container">
     <div class="home-actions">
-      <button class="btn-shared-open" onclick="openSharedList()">📋 Xem danh sách chung & Xuất hàng loạt</button>
+      <button class="btn-shared-open" onclick="openSharedList()">📋 Xem danh sách chung &amp; Xuất hàng loạt</button>
     </div>
     <div class="home-intro">
-      Chọn 1 trong 6 phiếu kiểm tra để điền trên điện thoại/máy tính, gửi lên danh sách chung hoặc xuất riêng từng phiếu ra <strong>PDF / Word A4</strong>.
+      Chọn 1 trong <strong>10 biểu mẫu</strong> (6 phiếu kiểm tra &amp; 4 biên bản) để điền trên điện thoại/máy tính, gửi lên danh sách chung hoặc xuất riêng từng phiếu ra <strong>PDF / Word A4</strong>.
     </div>
-    <div id="form-list" class="form-grid"></div>
+    <div id="form-list"></div>
   </div>
 
   <!-- MÀN HÌNH 2: NHẬP LIỆU PHIẾU -->
@@ -427,16 +488,16 @@
           <button type="button" id="btn-fac-NB" class="facility-btn" onclick="setFacility('NB')">Ninh Bình (NB)</button>
         </div>
       </div>
-      <div class="field-group">
+      <div class="field-group" id="fg-member">
         <label>Thành viên kiểm tra</label>
         <input type="text" id="inp-member" placeholder="Nhập họ tên thành viên kiểm tra..." oninput="saveCurrentState()" />
       </div>
-      <div class="field-group">
-        <label>Địa điểm kiểm tra</label>
+      <div class="field-group" id="fg-location">
+        <label id="lbl-location">Địa điểm kiểm tra</label>
         <input type="text" id="inp-location" placeholder="VD: Bếp ăn A11, Căng tin, Cửa hàng tiện ích..." oninput="saveCurrentState()" />
       </div>
       <div class="field-group" style="margin-bottom:0;">
-        <label>Thời gian kiểm tra</label>
+        <label id="lbl-time">Thời gian kiểm tra</label>
         <div class="time-row">
           <div class="time-cell"><input type="text" id="inp-hour" placeholder="00" oninput="saveCurrentState()" /><span>Giờ</span></div>
           <div class="time-cell"><input type="text" id="inp-minute" placeholder="00" oninput="saveCurrentState()" /><span>Phút</span></div>
@@ -448,6 +509,7 @@
     </div>
 
     <div id="checklist-container"></div>
+    <div id="custom-form-container"></div>
 
     <div class="card" id="notes-card">
       <div class="section-title"><span>Nhận xét / Ghi chú</span></div>
@@ -456,24 +518,7 @@
 
     <div class="card">
       <div class="section-title"><span>Ký xác nhận</span></div>
-      <div class="sig-grid">
-        <div class="sig-box">
-          <div class="sig-box-title">
-            <span id="sig-left-label">Xác nhận của Công ty cung cấp suất ăn</span>
-            <button class="btn-small" onclick="clearSignature('left')">Xóa chữ ký</button>
-          </div>
-          <canvas id="sig-left" class="sig-canvas"></canvas>
-          <input type="text" id="inp-sign-left-name" placeholder="Họ và tên người ký bên trái..." oninput="saveCurrentState()" />
-        </div>
-        <div class="sig-box">
-          <div class="sig-box-title">
-            <span id="sig-right-label">Người kiểm tra, giám sát</span>
-            <button class="btn-small" onclick="clearSignature('right')">Xóa chữ ký</button>
-          </div>
-          <canvas id="sig-right" class="sig-canvas"></canvas>
-          <input type="text" id="inp-sign-right-name" placeholder="Họ và tên người kiểm tra..." oninput="saveCurrentState()" />
-        </div>
-      </div>
+      <div id="sig-grid-container" class="sig-grid"></div>
     </div>
   </div>
 
@@ -494,9 +539,9 @@
           </select>
         </div>
         <div class="field-group" style="margin-bottom:0;">
-          <label>Loại phiếu</label>
+          <label>Loại phiếu / biên bản</label>
           <select id="filter-form" onchange="renderSharedList()">
-            <option value="">-- Tất cả 6 phiếu kiểm tra --</option>
+            <option value="">-- Tất cả 10 phiếu &amp; biên bản --</option>
           </select>
         </div>
       </div>
@@ -548,8 +593,10 @@ function getOrCreateSenderId() {
 const MY_SENDER_ID = getOrCreateSenderId();
 
 const FORMS = [
+  /* ==================== 6 PHIẾU KIỂM TRA CŨ (GIỮ NGUYÊN) ==================== */
   {
     id: "phieu-suat-an",
+    formType: "checklist",
     title: "PHIẾU KIỂM TRA VỀ SUẤT ĂN",
     subtitle: "4 nhóm mục: Số lượng, Quy cách suất ăn, Dinh dưỡng & vi sinh, Lưu mẫu",
     colHeader: "Nội dung",
@@ -646,6 +693,7 @@ const FORMS = [
   },
   {
     id: "phieu-van-chuyen",
+    formType: "checklist",
     title: "PHIẾU KIỂM TRA VỀ VẬN CHUYỂN SUẤT ĂN",
     subtitle: "9 tiêu chí kiểm tra vận chuyển, nhiệt độ, bàn giao suất ăn",
     colHeader: "Nội dung",
@@ -671,6 +719,7 @@ const FORMS = [
   },
   {
     id: "phieu-nguon-goc",
+    formType: "checklist",
     title: "PHIẾU KIỂM TRA NGUỒN GỐC THỰC PHẨM",
     subtitle: "Mục I: Kiểm soát nguyên liệu đầu vào & Mục II: Tình trạng cảm quan thực phẩm",
     sttLabel: "TT",
@@ -708,6 +757,7 @@ const FORMS = [
   },
   {
     id: "phieu-ve-sinh-van-hanh",
+    formType: "checklist",
     title: "PHIẾU KIỂM TRA ĐIỀU KIỆN VỆ SINH CHUNG, VẬN HÀNH",
     subtitle: "9 mục từ I đến IX: Dụng cụ, Sơ chế, Chế biến, Sổ sách, Chia suất ăn, Nhân viên, Bảo quản, Test nhanh, Vi phạm khác",
     colHeader: "Nội dung",
@@ -812,6 +862,7 @@ const FORMS = [
   },
   {
     id: "phieu-cua-hang-tien-ich",
+    formType: "checklist",
     title: "PHIẾU KIỂM TRA ATTP TẠI CỬA HÀNG TIỆN ÍCH",
     subtitle: "7 mục từ I đến VII: Pháp lý, Nguyên liệu, Chất lượng thực phẩm, Bảo quản, Vệ sinh, Nhân viên, Vi phạm khác",
     colHeader: "Nội dung",
@@ -904,6 +955,7 @@ const FORMS = [
   },
   {
     id: "phieu-cang-tin",
+    formType: "checklist",
     title: "PHIẾU KIỂM TRA ATTP TẠI CĂNG TIN",
     subtitle: "6 mục từ I đến VI: Pháp lý, Nguyên liệu đầu vào, Chất lượng thực phẩm, Test nhanh, Bảo quản, Vệ sinh chung",
     sttLabel: "TT",
@@ -991,6 +1043,55 @@ const FORMS = [
         items: []
       }
     ]
+  },
+
+  /* ==================== 4 BIÊN BẢN MỚI CẬP NHẬT ==================== */
+  {
+    id: "bien-ban-ghi-nhan-su-viec",
+    formType: "bien-ban-su-viec",
+    category: "bien-ban",
+    title: "BIÊN BẢN GHI NHẬN SỰ VIỆC",
+    subtitle: "Khoa Dinh dưỡng Lâm sàng • Ghi nhận sự việc & nội dung vi phạm",
+    signatures: [
+      { key: "left", label: "Đại diện ĐVCC suất ăn", placeholder: "Họ và tên Đại diện ĐVCC suất ăn..." },
+      { key: "right", label: "Đại diện khoa DDLS", placeholder: "Họ và tên Đại diện khoa DDLS..." }
+    ]
+  },
+  {
+    id: "bien-ban-xac-nhan-loi-vi-pham",
+    formType: "bien-ban-loi-vi-pham",
+    category: "bien-ban",
+    title: "BIÊN BẢN XÁC NHẬN LỖI VI PHẠM",
+    subtitle: "Xác nhận lỗi vi phạm, nguyên nhân, điều khoản xử phạt & khắc phục phòng ngừa",
+    signatures: [
+      { key: "left", label: "Đại diện Đơn vị cung cấp Dịch vụ", placeholder: "Họ và tên Đại diện ĐVCC Dịch vụ..." },
+      { key: "right", label: "Đại diện Khoa DDLS", placeholder: "Họ và tên Đại diện Khoa DDLS..." }
+    ]
+  },
+  {
+    id: "bien-ban-dinh-luong-song-chin",
+    formType: "bien-ban-song-chin",
+    category: "bien-ban",
+    title: "BIÊN BẢN ĐỊNH LƯỢNG SỐNG CHÍN",
+    subtitle: "TT QLCL KCB - BVBM • Bảng định lượng sống, chín, hao hụt (kg & %) và 4 chữ ký",
+    signatures: [
+      { key: "sig1", label: "Công ty CP HNM – Người thực hiện", placeholder: "Họ tên Người thực hiện (Công ty CP HNM)..." },
+      { key: "sig2", label: "Công ty CP HNM – Lãnh đạo đơn vị", placeholder: "Họ tên Lãnh đạo đơn vị (Công ty CP HNM)..." },
+      { key: "sig3", label: "Khoa DDLS – Người thực hiện", placeholder: "Họ tên Người thực hiện (Khoa DDLS)..." },
+      { key: "sig4", label: "Khoa DDLS – Lãnh đạo đơn vị", placeholder: "Họ tên Lãnh đạo đơn vị (Khoa DDLS)..." }
+    ]
+  },
+  {
+    id: "bien-ban-ghi-nhan-su-co",
+    formType: "bien-ban-su-co",
+    category: "bien-ban",
+    title: "BIÊN BẢN GHI NHẬN SỰ CỐ",
+    subtitle: "BM.06. KDDLS.03 • Ghi nhận sự cố, nguyên nhân, khắc phục phòng ngừa & 3 bên ký",
+    signatures: [
+      { key: "sig1", label: "Đại diện ĐVCC suất ăn", placeholder: "Họ và tên Đại diện ĐVCC suất ăn..." },
+      { key: "sig2", label: "Đại diện đơn vị lâm sàng", placeholder: "Họ và tên Đại diện đơn vị lâm sàng..." },
+      { key: "sig3", label: "Đại diện Khoa DDLS", placeholder: "Họ và tên Đại diện Khoa DDLS..." }
+    ]
   }
 ];
 
@@ -1008,6 +1109,50 @@ function getFacilityLabel(val) {
   return normalizeFacility(val) === "NB" ? "Ninh Bình (NB)" : "Hà Nội (HN)";
 }
 
+function getFormSignatures(formObj) {
+  if (formObj && Array.isArray(formObj.signatures) && formObj.signatures.length) {
+    return formObj.signatures;
+  }
+  return [
+    { key: "left", label: formObj.leftSignTitle || "Bên trái", placeholder: "Họ và tên người ký bên trái..." },
+    { key: "right", label: formObj.rightSignTitle || "Bên phải", placeholder: "Họ và tên người kiểm tra..." }
+  ];
+}
+
+function getSigData(stateObj, key) {
+  if (key === "left") {
+    return { name: stateObj.signLeftName || "", img: stateObj.signLeftImg || "" };
+  }
+  if (key === "right") {
+    return { name: stateObj.signRightName || "", img: stateObj.signRightImg || "" };
+  }
+  const s = (stateObj.sigs && stateObj.sigs[key]) ? stateObj.sigs[key] : {};
+  return { name: s.name || "", img: s.img || "" };
+}
+
+function setSigData(stateObj, key, patch) {
+  if (key === "left") {
+    if ("name" in patch) stateObj.signLeftName = patch.name;
+    if ("img" in patch) stateObj.signLeftImg = patch.img;
+    return;
+  }
+  if (key === "right") {
+    if ("name" in patch) stateObj.signRightName = patch.name;
+    if ("img" in patch) stateObj.signRightImg = patch.img;
+    return;
+  }
+  if (!stateObj.sigs) stateObj.sigs = {};
+  stateObj.sigs[key] = { ...(stateObj.sigs[key] || { name: "", img: "" }), ...patch };
+}
+
+function createEmptySongChinRows(count = 10) {
+  const arr = [];
+  for (let i = 0; i < count; i++) {
+    arr.push({ name: "", rawKg: "", cookedKg: "", lossKg: "", lossPct: "" });
+  }
+  return arr;
+}
+
 function updateFacilityButtons() {
   const fac = normalizeFacility(formState.facility);
   const btnHN = document.getElementById("btn-fac-HN");
@@ -1022,36 +1167,66 @@ function setFacility(fac) {
   saveCurrentState();
 }
 
+function getDraftSummaryNote(formObj) {
+  const saved = localStorage.getItem("attp_draft_" + formObj.id);
+  if (!saved) return "";
+  try {
+    const parsed = JSON.parse(saved);
+    const facCode = normalizeFacility(parsed.facility);
+    const fType = formObj.formType || "checklist";
+    if (fType === "checklist") {
+      const count = Object.keys(parsed.checks || {}).length;
+      if (count > 0) return ` • Nháp [${facCode}]: ${count} mục`;
+    } else if (fType === "bien-ban-song-chin") {
+      const rows = Array.isArray(parsed.songChinRows) ? parsed.songChinRows : [];
+      const filled = rows.filter(r => (r.name || r.rawKg || r.cookedKg || "").trim()).length;
+      if (filled > 0) return ` • Nháp [${facCode}]: ${filled} món ăn`;
+    } else {
+      const hasData = Boolean((parsed.location || parsed.repKddls || parsed.repSupplier || parsed.violationContent || "").trim());
+      if (hasData) return ` • Nháp [${facCode}]: Đang nhập`;
+    }
+  } catch (e) {}
+  return "";
+}
+
 function initHome() {
   const listEl = document.getElementById("form-list");
   listEl.innerHTML = "";
-  FORMS.forEach((f, idx) => {
-    const saved = localStorage.getItem("attp_draft_" + f.id);
-    let extraNote = "";
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        const count = Object.keys(parsed.checks || {}).length;
-        const facCode = normalizeFacility(parsed.facility);
-        if (count > 0) extraNote = ` • Nháp [${facCode}]: ${count} mục`;
-      } catch (e) {}
-    }
-    const card = document.createElement("div");
-    card.className = "form-card";
-    card.onclick = () => openForm(f.id);
-    card.innerHTML = `
-      <div class="form-card-badge">${idx + 1}</div>
-      <div class="form-card-body">
-        <div class="form-card-title">${f.title}</div>
-        <div class="form-card-sub">${f.subtitle}${extraNote}</div>
-      </div>
-      <div class="form-card-arrow">›</div>
-    `;
-    listEl.appendChild(card);
-  });
+
+  const checklistForms = FORMS.filter(f => (f.formType || "checklist") === "checklist");
+  const bienBanForms = FORMS.filter(f => (f.formType || "checklist") !== "checklist");
+
+  const renderGroup = (label, items, startIndex, isBienBan) => {
+    const titleEl = document.createElement("div");
+    titleEl.className = "home-group-label";
+    titleEl.textContent = label;
+    listEl.appendChild(titleEl);
+
+    const grid = document.createElement("div");
+    grid.className = "form-grid";
+    items.forEach((f, idx) => {
+      const extraNote = getDraftSummaryNote(f);
+      const card = document.createElement("div");
+      card.className = "form-card";
+      card.onclick = () => openForm(f.id);
+      card.innerHTML = `
+        <div class="form-card-badge ${isBienBan ? "badge-bb" : ""}">${startIndex + idx}</div>
+        <div class="form-card-body">
+          <div class="form-card-title">${escapeHtml(f.title)}</div>
+          <div class="form-card-sub">${escapeHtml(f.subtitle)}${escapeHtml(extraNote)}</div>
+        </div>
+        <div class="form-card-arrow">›</div>
+      `;
+      grid.appendChild(card);
+    });
+    listEl.appendChild(grid);
+  };
+
+  renderGroup("Phiếu kiểm tra ATTP & Suất ăn (1 – 6)", checklistForms, 1, false);
+  renderGroup("Biên bản ghi nhận & Định lượng (7 – 10)", bienBanForms, checklistForms.length + 1, true);
 
   const filterSel = document.getElementById("filter-form");
-  filterSel.innerHTML = `<option value="">-- Tất cả 6 phiếu kiểm tra --</option>`;
+  filterSel.innerHTML = `<option value="">-- Tất cả ${FORMS.length} phiếu &amp; biên bản --</option>`;
   FORMS.forEach(f => {
     const opt = document.createElement("option");
     opt.value = f.id;
@@ -1081,15 +1256,27 @@ function openForm(formId, overrideState = null) {
   currentForm = FORMS.find(f => f.id === formId);
   if (!currentForm) return;
 
+  const fType = currentForm.formType || "checklist";
+
   hideAllViews();
   document.getElementById("editor-view").style.display = "block";
   document.getElementById("bottom-bar").style.display = "flex";
   document.getElementById("btn-back").style.display = "inline-block";
   document.getElementById("topbar-title").textContent = currentForm.title;
 
-  document.getElementById("sig-left-label").textContent = currentForm.leftSignTitle;
-  document.getElementById("sig-right-label").textContent = currentForm.rightSignTitle;
-  document.getElementById("notes-card").style.display = currentForm.noteLines > 0 ? "block" : "none";
+  const isChecklist = fType === "checklist";
+  const isSongChin = fType === "bien-ban-song-chin";
+
+  document.getElementById("fg-member").style.display = isChecklist ? "block" : "none";
+  document.getElementById("fg-location").style.display = (isChecklist || isSongChin) ? "block" : "none";
+  document.getElementById("lbl-location").textContent = isSongChin
+    ? "Địa điểm / Bếp thực hiện (chỉ để lưu & tìm kiếm trong DS chung)"
+    : "Địa điểm kiểm tra";
+  document.getElementById("lbl-time").textContent = isChecklist ? "Thời gian kiểm tra" : "Thời gian lập biên bản";
+
+  document.getElementById("checklist-container").style.display = isChecklist ? "block" : "none";
+  document.getElementById("custom-form-container").style.display = isChecklist ? "none" : "block";
+  document.getElementById("notes-card").style.display = (isChecklist && currentForm.noteLines > 0) ? "block" : "none";
 
   formState = {
     facility: "HN",
@@ -1106,6 +1293,15 @@ function openForm(formId, overrideState = null) {
     signRightName: "",
     signLeftImg: "",
     signRightImg: "",
+    sigs: {},
+    repKddls: "",
+    repClinical: "",
+    repSupplier: "",
+    violationContent: "",
+    rootCause: "",
+    contractClause: "",
+    correctiveAction: "",
+    songChinRows: createEmptySongChinRows(10),
     sender_id: MY_SENDER_ID
   };
 
@@ -1116,6 +1312,13 @@ function openForm(formId, overrideState = null) {
     if (saved) {
       try { formState = { ...formState, ...JSON.parse(saved) }; } catch (e) {}
     }
+  }
+
+  if (!Array.isArray(formState.songChinRows) || formState.songChinRows.length === 0) {
+    formState.songChinRows = createEmptySongChinRows(10);
+  }
+  if (!formState.sigs || typeof formState.sigs !== "object") {
+    formState.sigs = {};
   }
 
   formState.facility = normalizeFacility(formState.facility);
@@ -1129,15 +1332,273 @@ function openForm(formId, overrideState = null) {
   document.getElementById("inp-month").value = formState.month || "";
   document.getElementById("inp-year").value = formState.year || "2026";
   document.getElementById("inp-notes").value = formState.notes || "";
-  document.getElementById("inp-sign-left-name").value = formState.signLeftName || "";
-  document.getElementById("inp-sign-right-name").value = formState.signRightName || "";
 
-  renderChecklist();
+  if (isChecklist) {
+    document.getElementById("custom-form-container").innerHTML = "";
+    renderChecklist();
+  } else {
+    document.getElementById("checklist-container").innerHTML = "";
+    renderCustomFormEditor();
+  }
+
+  renderSignaturesEditor();
   setTimeout(() => {
-    setupSignatureCanvas("left", "sig-left", formState.signLeftImg);
-    setupSignatureCanvas("right", "sig-right", formState.signRightImg);
+    getFormSignatures(currentForm).forEach(sig => {
+      const data = getSigData(formState, sig.key);
+      setupSignatureCanvas(sig.key, "sig-canvas-" + sig.key, data.img);
+    });
   }, 50);
   window.scrollTo(0, 0);
+}
+
+function renderSignaturesEditor() {
+  const container = document.getElementById("sig-grid-container");
+  container.innerHTML = "";
+  const sigDefs = getFormSignatures(currentForm);
+  sigDefs.forEach(sig => {
+    const data = getSigData(formState, sig.key);
+    const box = document.createElement("div");
+    box.className = "sig-box";
+    box.innerHTML = `
+      <div class="sig-box-title">
+        <span>${escapeHtml(sig.label)}</span>
+        <button type="button" class="btn-small" onclick="clearSignature('${sig.key}')">Xóa chữ ký</button>
+      </div>
+      <canvas id="sig-canvas-${sig.key}" class="sig-canvas"></canvas>
+      <input type="text" id="inp-sign-name-${sig.key}" placeholder="${escapeHtml(sig.placeholder || 'Họ và tên người ký...')}" oninput="saveCurrentState()" />
+    `;
+    container.appendChild(box);
+    box.querySelector(`#inp-sign-name-${sig.key}`).value = data.name || "";
+  });
+}
+
+function renderCustomFormEditor() {
+  const container = document.getElementById("custom-form-container");
+  const fType = currentForm.formType;
+
+  if (fType === "bien-ban-su-viec") {
+    container.innerHTML = `
+      <div class="card">
+        <div class="section-title"><span>Nội dung Biên bản ghi nhận sự việc</span></div>
+        <div class="field-group">
+          <label>Địa điểm</label>
+          <input type="text" id="bb-location" placeholder="Nhập địa điểm xảy ra sự việc..." oninput="saveCurrentState()" />
+        </div>
+        <div class="field-group">
+          <label>Đại diện KDDLS</label>
+          <input type="text" id="bb-rep-kddls" placeholder="Nhập họ tên đại diện Khoa Dinh dưỡng Lâm sàng..." oninput="saveCurrentState()" />
+        </div>
+        <div class="field-group">
+          <label>Đại diện Công ty cung cấp suất ăn</label>
+          <input type="text" id="bb-rep-supplier" placeholder="Nhập họ tên đại diện Công ty cung cấp suất ăn..." oninput="saveCurrentState()" />
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label>Nội dung vi phạm</label>
+          <textarea id="bb-violation" rows="9" placeholder="Nhập chi tiết nội dung vi phạm (để trống sẽ in các dòng chấm chuẩn A4)..." oninput="saveCurrentState()"></textarea>
+        </div>
+      </div>
+    `;
+    document.getElementById("bb-location").value = formState.location || "";
+    document.getElementById("bb-rep-kddls").value = formState.repKddls || "";
+    document.getElementById("bb-rep-supplier").value = formState.repSupplier || "";
+    document.getElementById("bb-violation").value = formState.violationContent || "";
+    return;
+  }
+
+  if (fType === "bien-ban-loi-vi-pham") {
+    container.innerHTML = `
+      <div class="card">
+        <div class="section-title"><span>Nội dung Biên bản xác nhận lỗi vi phạm</span></div>
+        <div class="field-group">
+          <label>Địa điểm</label>
+          <input type="text" id="bb-location" placeholder="Nhập địa điểm..." oninput="saveCurrentState()" />
+        </div>
+        <div class="field-group">
+          <label>Đại diện KDDLS</label>
+          <textarea id="bb-rep-kddls" rows="2" placeholder="Nhập đại diện Khoa Dinh dưỡng lâm sàng..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Đại diện Đơn vị Dịch vụ</label>
+          <textarea id="bb-rep-supplier" rows="2" placeholder="Nhập đại diện Đơn vị cung cấp Dịch vụ..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Nội dung vi phạm</label>
+          <textarea id="bb-violation" rows="5" placeholder="Nhập chi tiết nội dung vi phạm..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Xác định nguyên nhân</label>
+          <textarea id="bb-root-cause" rows="4" placeholder="Nhập nguyên nhân..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Điều khoản xử phạt vi phạm trong hợp đồng</label>
+          <textarea id="bb-contract-clause" rows="4" placeholder="Nhập điều khoản xử phạt trong hợp đồng..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label>Hành động khắc phục phòng ngừa</label>
+          <textarea id="bb-corrective" rows="4" placeholder="Nhập biện pháp khắc phục, phòng ngừa..." oninput="saveCurrentState()"></textarea>
+        </div>
+      </div>
+    `;
+    document.getElementById("bb-location").value = formState.location || "";
+    document.getElementById("bb-rep-kddls").value = formState.repKddls || "";
+    document.getElementById("bb-rep-supplier").value = formState.repSupplier || "";
+    document.getElementById("bb-violation").value = formState.violationContent || "";
+    document.getElementById("bb-root-cause").value = formState.rootCause || "";
+    document.getElementById("bb-contract-clause").value = formState.contractClause || "";
+    document.getElementById("bb-corrective").value = formState.correctiveAction || "";
+    return;
+  }
+
+  if (fType === "bien-ban-su-co") {
+    container.innerHTML = `
+      <div class="card">
+        <div class="section-title"><span>Nội dung Biên bản ghi nhận sự cố (BM.06. KDDLS.03)</span></div>
+        <div class="field-group">
+          <label>Địa điểm</label>
+          <input type="text" id="bb-location" placeholder="Nhập địa điểm xảy ra sự cố..." oninput="saveCurrentState()" />
+        </div>
+        <div class="field-group">
+          <label>Đại diện K.DDLS</label>
+          <input type="text" id="bb-rep-kddls" placeholder="Nhập đại diện Khoa Dinh dưỡng Lâm sàng..." oninput="saveCurrentState()" />
+        </div>
+        <div class="field-group">
+          <label>Đại diện đơn vị lâm sàng</label>
+          <input type="text" id="bb-rep-clinical" placeholder="Nhập đại diện đơn vị lâm sàng..." oninput="saveCurrentState()" />
+        </div>
+        <div class="field-group">
+          <label>Đại diện Cty Cung cấp suất ăn</label>
+          <textarea id="bb-rep-supplier" rows="2" placeholder="Nhập đại diện Công ty cung cấp suất ăn..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Nội dung vi phạm</label>
+          <textarea id="bb-violation" rows="5" placeholder="Nhập nội dung vi phạm / mô tả sự cố..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Xác định nguyên nhân</label>
+          <textarea id="bb-root-cause" rows="4" placeholder="Nhập nguyên nhân sự cố..." oninput="saveCurrentState()"></textarea>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label>Hành động khắc phục phòng ngừa</label>
+          <textarea id="bb-corrective" rows="5" placeholder="Nhập hành động khắc phục phòng ngừa..." oninput="saveCurrentState()"></textarea>
+        </div>
+      </div>
+    `;
+    document.getElementById("bb-location").value = formState.location || "";
+    document.getElementById("bb-rep-kddls").value = formState.repKddls || "";
+    document.getElementById("bb-rep-clinical").value = formState.repClinical || "";
+    document.getElementById("bb-rep-supplier").value = formState.repSupplier || "";
+    document.getElementById("bb-violation").value = formState.violationContent || "";
+    document.getElementById("bb-root-cause").value = formState.rootCause || "";
+    document.getElementById("bb-corrective").value = formState.correctiveAction || "";
+    return;
+  }
+
+  if (fType === "bien-ban-song-chin") {
+    container.innerHTML = `
+      <div class="card">
+        <div class="section-title">
+          <span>Bảng định lượng sống – chín</span>
+          <button type="button" class="btn-small" style="background:#0f766e; color:#fff;" onclick="addSongChinRow()">+ Thêm dòng</button>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+          Nhập <strong>Định lượng sống (kg)</strong> và <strong>Định lượng chín (kg)</strong>, hệ thống tự động tính <strong>Hao hụt (kg)</strong> và <strong>Phần trăm hao hụt (%)</strong> (vẫn cho phép chỉnh tay).
+        </div>
+        <div id="song-chin-rows-container"></div>
+      </div>
+    `;
+    renderSongChinRows();
+  }
+}
+
+function parseNumVN(val) {
+  const s = String(val || "").trim().replace(",", ".");
+  if (!s) return NaN;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function formatNumClean(num, decimals = 2) {
+  if (!Number.isFinite(num)) return "";
+  return String(Number(num.toFixed(decimals)));
+}
+
+function renderSongChinRows() {
+  const wrap = document.getElementById("song-chin-rows-container");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const rows = formState.songChinRows || [];
+  rows.forEach((row, idx) => {
+    const div = document.createElement("div");
+    div.className = "sc-row-card";
+    div.innerHTML = `
+      <div class="sc-row-head">
+        <span>Dòng ${idx + 1}</span>
+        ${rows.length > 1 ? `<button type="button" class="btn-small" style="background:#fee2e2; color:#b91c1c;" onclick="removeSongChinRow(${idx})">Xóa</button>` : ""}
+      </div>
+      <input type="text" id="sc-name-${idx}" placeholder="Tên món ăn..." oninput="onSongChinFieldInput(${idx}, 'name', this.value)" />
+      <div class="sc-num-grid">
+        <div class="sc-num-cell">
+          <label>Sống (kg)</label>
+          <input type="text" inputmode="decimal" id="sc-raw-${idx}" placeholder="0" oninput="onSongChinWeightInput(${idx}, 'rawKg', this.value)" />
+        </div>
+        <div class="sc-num-cell">
+          <label>Chín (kg)</label>
+          <input type="text" inputmode="decimal" id="sc-cooked-${idx}" placeholder="0" oninput="onSongChinWeightInput(${idx}, 'cookedKg', this.value)" />
+        </div>
+        <div class="sc-num-cell">
+          <label>Hao hụt (kg)</label>
+          <input type="text" inputmode="decimal" id="sc-loss-${idx}" placeholder="Tự tính" oninput="onSongChinFieldInput(${idx}, 'lossKg', this.value)" />
+        </div>
+        <div class="sc-num-cell">
+          <label>Hao hụt (%)</label>
+          <input type="text" inputmode="decimal" id="sc-pct-${idx}" placeholder="Tự tính" oninput="onSongChinFieldInput(${idx}, 'lossPct', this.value)" />
+        </div>
+      </div>
+    `;
+    wrap.appendChild(div);
+    div.querySelector(`#sc-name-${idx}`).value = row.name || "";
+    div.querySelector(`#sc-raw-${idx}`).value = row.rawKg || "";
+    div.querySelector(`#sc-cooked-${idx}`).value = row.cookedKg || "";
+    div.querySelector(`#sc-loss-${idx}`).value = row.lossKg || "";
+    div.querySelector(`#sc-pct-${idx}`).value = row.lossPct || "";
+  });
+}
+
+function onSongChinFieldInput(idx, field, val) {
+  if (!formState.songChinRows[idx]) return;
+  formState.songChinRows[idx][field] = val;
+  saveCurrentState();
+}
+
+function onSongChinWeightInput(idx, field, val) {
+  const row = formState.songChinRows[idx];
+  if (!row) return;
+  row[field] = val;
+  const raw = parseNumVN(row.rawKg);
+  const cooked = parseNumVN(row.cookedKg);
+  if (!Number.isNaN(raw) && !Number.isNaN(cooked)) {
+    const loss = raw - cooked;
+    row.lossKg = formatNumClean(loss, 3);
+    row.lossPct = raw > 0 ? formatNumClean((loss / raw) * 100, 1) : "";
+    const lossEl = document.getElementById(`sc-loss-${idx}`);
+    const pctEl = document.getElementById(`sc-pct-${idx}`);
+    if (lossEl) lossEl.value = row.lossKg;
+    if (pctEl) pctEl.value = row.lossPct;
+  }
+  saveCurrentState();
+}
+
+function addSongChinRow() {
+  formState.songChinRows.push({ name: "", rawKg: "", cookedKg: "", lossKg: "", lossPct: "" });
+  renderSongChinRows();
+  saveCurrentState();
+}
+
+function removeSongChinRow(idx) {
+  if (formState.songChinRows.length <= 1) return;
+  formState.songChinRows.splice(idx, 1);
+  renderSongChinRows();
+  saveCurrentState();
 }
 
 function fillCurrentDateTime() {
@@ -1204,17 +1665,50 @@ function toggleCheck(itemId, choice, btnEl) {
 
 function saveCurrentState() {
   if (!currentForm) return;
+  const fType = currentForm.formType || "checklist";
+
   formState.facility = normalizeFacility(formState.facility);
-  formState.member = document.getElementById("inp-member").value;
-  formState.location = document.getElementById("inp-location").value;
   formState.hour = document.getElementById("inp-hour").value;
   formState.minute = document.getElementById("inp-minute").value;
   formState.day = document.getElementById("inp-day").value;
   formState.month = document.getElementById("inp-month").value;
   formState.year = document.getElementById("inp-year").value;
-  formState.notes = document.getElementById("inp-notes").value;
-  formState.signLeftName = document.getElementById("inp-sign-left-name").value;
-  formState.signRightName = document.getElementById("inp-sign-right-name").value;
+
+  getFormSignatures(currentForm).forEach(sig => {
+    const inp = document.getElementById("inp-sign-name-" + sig.key);
+    if (inp) setSigData(formState, sig.key, { name: inp.value });
+  });
+
+  if (fType === "checklist") {
+    formState.member = document.getElementById("inp-member").value;
+    formState.location = document.getElementById("inp-location").value;
+    formState.notes = document.getElementById("inp-notes").value;
+  } else if (fType === "bien-ban-song-chin") {
+    formState.location = document.getElementById("inp-location").value;
+    const kddlsExec = getSigData(formState, "sig3").name;
+    const kddlsLead = getSigData(formState, "sig4").name;
+    formState.member = kddlsExec || kddlsLead || "";
+  } else {
+    const elLoc = document.getElementById("bb-location");
+    const elKddls = document.getElementById("bb-rep-kddls");
+    const elClin = document.getElementById("bb-rep-clinical");
+    const elSup = document.getElementById("bb-rep-supplier");
+    const elVio = document.getElementById("bb-violation");
+    const elCause = document.getElementById("bb-root-cause");
+    const elClause = document.getElementById("bb-contract-clause");
+    const elCorr = document.getElementById("bb-corrective");
+
+    if (elLoc) formState.location = elLoc.value;
+    if (elKddls) formState.repKddls = elKddls.value;
+    if (elClin) formState.repClinical = elClin.value;
+    if (elSup) formState.repSupplier = elSup.value;
+    if (elVio) formState.violationContent = elVio.value;
+    if (elCause) formState.rootCause = elCause.value;
+    if (elClause) formState.contractClause = elClause.value;
+    if (elCorr) formState.correctiveAction = elCorr.value;
+    formState.member = (formState.repKddls || "").trim();
+  }
+
   formState.sender_id = MY_SENDER_ID;
   localStorage.setItem("attp_draft_" + currentForm.id, JSON.stringify(formState));
 }
@@ -1227,6 +1721,7 @@ function resetCurrentForm() {
 
 function setupSignatureCanvas(key, canvasId, existingDataUrl) {
   const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
   const ratio = Math.max(window.devicePixelRatio || 1, 1);
   const rect = canvas.getBoundingClientRect();
   canvas.width = rect.width * ratio;
@@ -1277,15 +1772,15 @@ function setupSignatureCanvas(key, canvasId, existingDataUrl) {
     drawing = false;
     if (hasStroke) {
       const dataUrl = canvas.toDataURL("image/png");
-      if (key === "left") formState.signLeftImg = dataUrl;
-      else formState.signRightImg = dataUrl;
+      setSigData(formState, key, { img: dataUrl });
       saveCurrentState();
     }
   }
 
   canvas.onmousedown = start;
   canvas.onmousemove = move;
-  window.addEventListener("mouseup", end);
+  canvas.onmouseup = end;
+  canvas.onmouseleave = end;
   canvas.ontouchstart = start;
   canvas.ontouchmove = move;
   canvas.ontouchend = end;
@@ -1297,8 +1792,7 @@ function clearSignature(key) {
   const pad = sigPads[key];
   if (!pad) return;
   pad.ctx.clearRect(0, 0, pad.rect.width, pad.rect.height);
-  if (key === "left") formState.signLeftImg = "";
-  else formState.signRightImg = "";
+  setSigData(formState, key, { img: "" });
   saveCurrentState();
 }
 
@@ -1336,11 +1830,380 @@ function dotFill(val, minDots) {
   return ".".repeat(minDots);
 }
 
+/* ==================== HỖ TRỢ XUẤT A4 CHO 4 BIÊN BẢN MỚI ==================== */
+function wrapTextToLines(text, firstLineMax, otherLineMax) {
+  const raw = String(text || "").replace(/\r\n/g, "\n");
+  if (!raw.trim()) return [""];
+  const paragraphs = raw.split("\n");
+  const lines = [];
+  paragraphs.forEach(para => {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      lines.push("");
+      return;
+    }
+    let current = "";
+    words.forEach(w => {
+      const limit = lines.length === 0 ? firstLineMax : otherLineMax;
+      if (!current) {
+        current = w;
+      } else if ((current + " " + w).length <= limit) {
+        current += " " + w;
+      } else {
+        lines.push(current);
+        current = w;
+      }
+    });
+    if (current) lines.push(current);
+  });
+  return lines.length ? lines : [""];
+}
+
+function buildDottedFieldHtml(opts) {
+  const {
+    label,
+    labelPct,
+    value,
+    extraBlankLines = 0,
+    lineHeightPt = 21,
+    firstLineMax = 55,
+    otherLineMax = 84,
+    marginTopPt = 0,
+    tnFont
+  } = opts;
+
+  const lines = wrapTextToLines(value, firstLineMax, otherLineMax);
+  const totalLines = Math.max(1 + extraBlankLines, lines.length);
+  const firstText = lines[0] ? escapeHtml(lines[0]) : "&nbsp;";
+  const rightPct = 100 - labelPct;
+
+  let html = `
+    <table style="width:100%; border-collapse:collapse; border:none; margin-top:${marginTopPt}pt; margin-bottom:0; ${tnFont}" cellspacing="0" cellpadding="0">
+      <tr>
+        <td style="width:${labelPct}%; white-space:nowrap; border:none; padding:2pt 3pt 1pt 0; vertical-align:bottom; ${tnFont}">
+          <p style="margin:0; font-size:12.5pt; line-height:1.25; ${tnFont}">${escapeHtml(label)}</p>
+        </td>
+        <td style="width:${rightPct}%; border:none; border-bottom:1pt dotted #000000; padding:2pt 0 1pt 2pt; vertical-align:bottom; ${tnFont}">
+          <p style="margin:0; font-size:12.5pt; line-height:1.25; ${tnFont}">${firstText}</p>
+        </td>
+      </tr>
+    </table>
+  `;
+  for (let i = 1; i < totalLines; i++) {
+    const txt = lines[i] ? escapeHtml(lines[i]) : "&nbsp;";
+    html += `<p style="margin:0; border-bottom:1pt dotted #000000; min-height:${lineHeightPt}pt; line-height:${lineHeightPt}pt; font-size:12.5pt; ${tnFont}">${txt}</p>`;
+  }
+  return html;
+}
+
+function formatBienBanDateLine(stateObj, withMinutes = false) {
+  const h = escapeHtml((stateObj.hour || "").trim());
+  const m = escapeHtml((stateObj.minute || "").trim());
+  const d = escapeHtml((stateObj.day || "").trim());
+  const mo = escapeHtml((stateObj.month || "").trim());
+  const y = escapeHtml((stateObj.year || "").trim() || "2026");
+
+  if (withMinutes) {
+    const hTxt = h || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+    const mTxt = m || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+    const dTxt = d || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+    const moTxt = mo || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+    return `${hTxt} giờ ${mTxt} phút, ngày ${dTxt} tháng ${moTxt} năm ${y}`;
+  } else {
+    const dTxt = d || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+    const moTxt = mo || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+    if (h) {
+      const timePart = m ? `${h} giờ ${m}` : `${h} giờ`;
+      return `${timePart},&nbsp;&nbsp;ngày ${dTxt} tháng ${moTxt} năm ${y}`;
+    }
+    return `Giờ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ngày ${dTxt} tháng ${moTxt} năm ${y}`;
+  }
+}
+
+function buildNationalHeaderHtml({ khoaText, quocHieu, separatorHtml, underlineMotto, tnFont }) {
+  const mottoStyle = underlineMotto
+    ? `margin:0; font-size:12pt; font-weight:bold; font-style:italic; text-align:center; text-decoration:underline; ${tnFont}`
+    : `margin:0; font-size:12pt; font-weight:bold; font-style:italic; text-align:center; ${tnFont}`;
+  return `
+    <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:10pt; ${tnFont}" cellspacing="0" cellpadding="0">
+      <tr>
+        <td style="width:42%; text-align:center; vertical-align:top; border:none; ${tnFont}">
+          <p style="margin:0; font-size:11.5pt; font-weight:bold; text-align:center; ${tnFont}">BỆNH VIỆN BẠCH MAI</p>
+          <p style="margin:1pt 0 0 0; font-size:11.5pt; font-weight:bold; text-align:center; ${tnFont}">${escapeHtml(khoaText)}</p>
+        </td>
+        <td style="width:58%; text-align:center; vertical-align:top; border:none; ${tnFont}">
+          <p style="margin:0; font-size:11.5pt; font-weight:bold; text-align:center; ${tnFont}">${escapeHtml(quocHieu)}</p>
+          <p style="${mottoStyle}">Độc lập – Tự do – Hạnh phúc</p>
+          ${separatorHtml ? `<p style="margin:1pt 0 0 0; font-size:10.5pt; text-align:center; ${tnFont}">${separatorHtml}</p>` : ""}
+        </td>
+      </tr>
+    </table>
+  `;
+}
+
+function buildSigCellHtml(title, sigData, widthPct, tnFont) {
+  const imgHtml = sigData.img
+    ? `<p style="margin:4pt 0; text-align:center; ${tnFont}"><img src="${sigData.img}" style="height:46pt; max-width:120pt;" /></p>`
+    : `<p style="margin:0; height:48pt; ${tnFont}">&nbsp;</p>`;
+  const nameHtml = sigData.name
+    ? `<p style="margin:2pt 0 0 0; font-size:12pt; font-weight:bold; text-align:center; ${tnFont}">${escapeHtml(sigData.name)}</p>`
+    : "";
+  return `
+    <td style="width:${widthPct}%; text-align:center; vertical-align:top; border:none; ${tnFont}">
+      <p style="margin:0; font-size:12.5pt; text-align:center; ${tnFont}">${escapeHtml(title)}</p>
+      ${imgHtml}
+      ${nameHtml}
+    </td>
+  `;
+}
+
+function buildBienBanSuViecHTML(stateObj, tnFont) {
+  const headerHtml = buildNationalHeaderHtml({
+    khoaText: "Khoa Dinh dưỡng Lâm sàng",
+    quocHieu: "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+    separatorHtml: "------ooOoo------",
+    underlineMotto: false,
+    tnFont
+  });
+
+  const bodyHtml =
+    buildDottedFieldHtml({ label: "-   Địa điểm:", labelPct: 16, value: stateObj.location, extraBlankLines: 0, lineHeightPt: 21, firstLineMax: 66, otherLineMax: 84, marginTopPt: 2, tnFont }) +
+    buildDottedFieldHtml({ label: "-   Đại diện KDDLS:", labelPct: 24, value: stateObj.repKddls, extraBlankLines: 0, lineHeightPt: 21, firstLineMax: 58, otherLineMax: 84, marginTopPt: 4, tnFont }) +
+    buildDottedFieldHtml({ label: "-   Đại diện Công ty cung cấp suất ăn:", labelPct: 41, value: stateObj.repSupplier, extraBlankLines: 0, lineHeightPt: 21, firstLineMax: 44, otherLineMax: 84, marginTopPt: 4, tnFont }) +
+    buildDottedFieldHtml({ label: "-   Nội dung vi phạm:", labelPct: 25, value: stateObj.violationContent, extraBlankLines: 18, lineHeightPt: 21, firstLineMax: 58, otherLineMax: 84, marginTopPt: 4, tnFont });
+
+  const dateStr = formatBienBanDateLine(stateObj, true);
+  const sigLeft = getSigData(stateObj, "left");
+  const sigRight = getSigData(stateObj, "right");
+
+  return `
+    <div style="${tnFont} font-size:12.5pt; line-height:1.35;">
+      ${headerHtml}
+      <p style="margin:6pt 0 12pt 0; text-align:center; font-weight:bold; font-size:14pt; ${tnFont}">
+        BIÊN BẢN GHI NHẬN SỰ VIỆC
+      </p>
+      ${bodyHtml}
+      <p style="margin:12pt 0 6pt 0; text-align:right; font-style:italic; font-size:12pt; padding-right:8pt; ${tnFont}">
+        ${dateStr}
+      </p>
+      <table style="width:100%; border-collapse:collapse; border:none; margin-top:4pt; ${tnFont}" cellspacing="0" cellpadding="0">
+        <tr>
+          ${buildSigCellHtml("Đại diện ĐVCC suất ăn", sigLeft, 50, tnFont)}
+          ${buildSigCellHtml("Đại diện khoa DDLS", sigRight, 50, tnFont)}
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+function buildBienBanLoiViPhamHTML(stateObj, tnFont) {
+  const headerHtml = buildNationalHeaderHtml({
+    khoaText: "Khoa Dinh dưỡng lâm sàng",
+    quocHieu: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+    separatorHtml: "",
+    underlineMotto: true,
+    tnFont
+  });
+
+  const bodyHtml =
+    buildDottedFieldHtml({ label: "- Địa điểm:", labelPct: 15, value: stateObj.location, extraBlankLines: 0, lineHeightPt: 19.5, firstLineMax: 68, otherLineMax: 84, marginTopPt: 2, tnFont }) +
+    buildDottedFieldHtml({ label: "- Đại diện KDDLS:", labelPct: 22, value: stateObj.repKddls, extraBlankLines: 1, lineHeightPt: 19.5, firstLineMax: 60, otherLineMax: 84, marginTopPt: 3, tnFont }) +
+    buildDottedFieldHtml({ label: "- Đại diện Đơn vị Dịch vụ:", labelPct: 30, value: stateObj.repSupplier, extraBlankLines: 1, lineHeightPt: 19.5, firstLineMax: 52, otherLineMax: 84, marginTopPt: 4, tnFont }) +
+    buildDottedFieldHtml({ label: "- Nội dung vi phạm:", labelPct: 23, value: stateObj.violationContent, extraBlankLines: 5, lineHeightPt: 19.5, firstLineMax: 60, otherLineMax: 84, marginTopPt: 4, tnFont }) +
+    buildDottedFieldHtml({ label: "- Xác định nguyên nhân:", labelPct: 28, value: stateObj.rootCause, extraBlankLines: 3, lineHeightPt: 19.5, firstLineMax: 54, otherLineMax: 84, marginTopPt: 6, tnFont }) +
+    buildDottedFieldHtml({ label: "- Điều khoản xử phạt vi phạm trong hợp đồng:", labelPct: 50, value: stateObj.contractClause, extraBlankLines: 4, lineHeightPt: 19.5, firstLineMax: 36, otherLineMax: 84, marginTopPt: 6, tnFont }) +
+    buildDottedFieldHtml({ label: "- Hành động khắc phục phòng ngừa:", labelPct: 39, value: stateObj.correctiveAction, extraBlankLines: 3, lineHeightPt: 19.5, firstLineMax: 46, otherLineMax: 84, marginTopPt: 6, tnFont });
+
+  const dateStr = formatBienBanDateLine(stateObj, false);
+  const sigLeft = getSigData(stateObj, "left");
+  const sigRight = getSigData(stateObj, "right");
+
+  return `
+    <div style="${tnFont} font-size:12.5pt; line-height:1.3;">
+      ${headerHtml}
+      <p style="margin:6pt 0 10pt 0; text-align:center; font-weight:bold; font-size:13.5pt; ${tnFont}">
+        BIÊN BẢN XÁC NHẬN LỖI VI PHẠM
+      </p>
+      ${bodyHtml}
+      <p style="margin:12pt 0 6pt 0; text-align:right; font-style:italic; font-size:12pt; padding-right:10pt; ${tnFont}">
+        ${dateStr}
+      </p>
+      <table style="width:100%; border-collapse:collapse; border:none; margin-top:4pt; ${tnFont}" cellspacing="0" cellpadding="0">
+        <tr>
+          ${buildSigCellHtml("Đại diện Đơn vị cung cấp Dịch vụ", sigLeft, 50, tnFont)}
+          ${buildSigCellHtml("Đại diện Khoa DDLS", sigRight, 50, tnFont)}
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+function buildBienBanSongChinHTML(stateObj, tnFont) {
+  const cellText = (html, sizePt = 12, extraStyle = "") =>
+    `<p style="margin:0; padding:0; font-size:${sizePt}pt; line-height:1.3; ${tnFont} ${extraStyle}">${html}</p>`;
+
+  const dTxt = escapeHtml((stateObj.day || "").trim()) || "....";
+  const moTxt = escapeHtml((stateObj.month || "").trim()) || "....";
+  const yTxt = escapeHtml((stateObj.year || "").trim()) || "...";
+
+  const srcRows = Array.isArray(stateObj.songChinRows) ? stateObj.songChinRows : [];
+  const totalRows = Math.max(10, srcRows.length);
+  let rowsHtml = "";
+  let filledIdx = 0;
+
+  for (let i = 0; i < totalRows; i++) {
+    const r = srcRows[i] || { name: "", rawKg: "", cookedKg: "", lossKg: "", lossPct: "" };
+    const hasContent = Boolean((r.name || r.rawKg || r.cookedKg || r.lossKg || r.lossPct || "").trim());
+    const sttStr = hasContent ? String(++filledIdx) : "&nbsp;";
+    rowsHtml += `
+      <tr style="height:28pt;">
+        <td style="text-align:center; vertical-align:middle; ${tnFont}">${cellText(sttStr, 12, "text-align:center;")}</td>
+        <td style="vertical-align:middle; ${tnFont}">${cellText(r.name ? escapeHtml(r.name) : "&nbsp;", 12)}</td>
+        <td style="text-align:center; vertical-align:middle; ${tnFont}">${cellText(r.rawKg ? escapeHtml(r.rawKg) : "&nbsp;", 12, "text-align:center;")}</td>
+        <td style="text-align:center; vertical-align:middle; ${tnFont}">${cellText(r.cookedKg ? escapeHtml(r.cookedKg) : "&nbsp;", 12, "text-align:center;")}</td>
+        <td style="text-align:center; vertical-align:middle; ${tnFont}">${cellText(r.lossKg ? escapeHtml(r.lossKg) : "&nbsp;", 12, "text-align:center;")}</td>
+        <td style="text-align:center; vertical-align:middle; ${tnFont}">${cellText(r.lossPct ? escapeHtml(r.lossPct) : "&nbsp;", 12, "text-align:center;")}</td>
+      </tr>
+    `;
+  }
+
+  const s1 = getSigData(stateObj, "sig1");
+  const s2 = getSigData(stateObj, "sig2");
+  const s3 = getSigData(stateObj, "sig3");
+  const s4 = getSigData(stateObj, "sig4");
+
+  const renderSongChinSigCol = (roleTitle, sigData) => {
+    const imgHtml = sigData.img
+      ? `<p style="margin:4pt 0; text-align:center; ${tnFont}"><img src="${sigData.img}" style="height:44pt; max-width:95pt;" /></p>`
+      : `<p style="margin:0; height:52pt; ${tnFont}">&nbsp;</p>`;
+    const nameHtml = sigData.name
+      ? `<p style="margin:4pt 0 0 0; font-size:11.5pt; font-weight:bold; text-align:center; ${tnFont}">${escapeHtml(sigData.name)}</p>`
+      : "";
+    return `
+      <td style="width:25%; text-align:center; vertical-align:top; border:none; padding:2pt; ${tnFont}">
+        <p style="margin:0; font-size:12pt; text-align:center; ${tnFont}">${escapeHtml(roleTitle)}</p>
+        ${imgHtml}
+        <p style="margin:0; font-size:11.5pt; font-style:italic; text-align:center; ${tnFont}">(Ký, ghi rõ họ tên)</p>
+        ${nameHtml}
+      </td>
+    `;
+  };
+
+  return `
+    <div style="${tnFont} font-size:12.5pt; line-height:1.35;">
+      <table style="width:100%; border-collapse:collapse; border:none; margin-bottom:10pt; ${tnFont}" cellspacing="0" cellpadding="0">
+        <tr>
+          <td style="width:46%; text-align:center; vertical-align:top; border:none; ${tnFont}">
+            <p style="margin:0; font-size:12pt; font-weight:bold; text-align:center; ${tnFont}">TT QLCL KCB - BVBM</p>
+            <p style="margin:1pt 0 0 0; font-size:12pt; text-align:center; ${tnFont}">KHOA DINH DƯỠNG LÂM SÀNG</p>
+          </td>
+          <td style="width:54%; border:none;">&nbsp;</td>
+        </tr>
+      </table>
+
+      <p style="margin:6pt 0 2pt 0; text-align:center; font-weight:bold; font-size:13.5pt; ${tnFont}">
+        BIÊN BẢN ĐỊNH LƯỢNG SỐNG CHÍN
+      </p>
+      <p style="margin:0 0 12pt 0; text-align:center; font-style:italic; font-size:12.5pt; ${tnFont}">
+        Ngày ${dTxt} Tháng ${moTxt} Năm ${yTxt}
+      </p>
+
+      <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12pt; ${tnFont}" border="1" cellspacing="0" cellpadding="5">
+        <thead>
+          <tr>
+            <th style="width:8%; text-align:center; vertical-align:middle; ${tnFont}">${cellText("STT", 12, "font-weight:bold; text-align:center;")}</th>
+            <th style="width:30%; text-align:center; vertical-align:middle; ${tnFont}">${cellText("Tên món ăn", 12, "font-weight:bold; text-align:center;")}</th>
+            <th style="width:16%; text-align:center; vertical-align:middle; ${tnFont}">${cellText("Định lượng<br/>sống (kg)", 12, "font-weight:bold; text-align:center;")}</th>
+            <th style="width:16%; text-align:center; vertical-align:middle; ${tnFont}">${cellText("Định lượng<br/>chín (kg)", 12, "font-weight:bold; text-align:center;")}</th>
+            <th style="width:15%; text-align:center; vertical-align:middle; ${tnFont}">${cellText("Số lượng<br/>hao hụt<br/>(kg)", 12, "font-weight:bold; text-align:center;")}</th>
+            <th style="width:15%; text-align:center; vertical-align:middle; ${tnFont}">${cellText("Phần trăm<br/>hao hụt<br/>(%)", 12, "font-weight:bold; text-align:center;")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+
+      <table style="width:100%; border-collapse:collapse; border:none; margin-top:18pt; ${tnFont}" cellspacing="0" cellpadding="2">
+        <tr>
+          <td colspan="2" style="width:50%; text-align:center; border:none; padding-bottom:4pt; ${tnFont}">
+            <p style="margin:0; font-size:12.5pt; font-weight:bold; text-align:center; ${tnFont}">Công ty CP HNM</p>
+          </td>
+          <td colspan="2" style="width:50%; text-align:center; border:none; padding-bottom:4pt; ${tnFont}">
+            <p style="margin:0; font-size:12.5pt; font-weight:bold; text-align:center; ${tnFont}">Khoa Dinh dưỡng lâm sàng</p>
+          </td>
+        </tr>
+        <tr>
+          ${renderSongChinSigCol("Người thực hiện", s1)}
+          ${renderSongChinSigCol("Lãnh đạo đơn vị", s2)}
+          ${renderSongChinSigCol("Người thực hiện", s3)}
+          ${renderSongChinSigCol("Lãnh đạo đơn vị", s4)}
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+function buildBienBanSuCoHTML(stateObj, tnFont) {
+  const headerHtml = buildNationalHeaderHtml({
+    khoaText: "Khoa Dinh dưỡng Lâm sàng",
+    quocHieu: "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+    separatorHtml: "-------&amp;-------",
+    underlineMotto: false,
+    tnFont
+  });
+
+  const bodyHtml =
+    buildDottedFieldHtml({ label: "- Địa điểm:", labelPct: 15, value: stateObj.location, extraBlankLines: 0, lineHeightPt: 20, firstLineMax: 68, otherLineMax: 84, marginTopPt: 2, tnFont }) +
+    buildDottedFieldHtml({ label: "- Đại diện K.DDLS:", labelPct: 23, value: stateObj.repKddls, extraBlankLines: 0, lineHeightPt: 20, firstLineMax: 60, otherLineMax: 84, marginTopPt: 3, tnFont }) +
+    buildDottedFieldHtml({ label: "- Đại diện đơn vị lâm sàng:", labelPct: 30, value: stateObj.repClinical, extraBlankLines: 0, lineHeightPt: 20, firstLineMax: 52, otherLineMax: 84, marginTopPt: 3, tnFont }) +
+    buildDottedFieldHtml({ label: "- Đại diện Cty Cung cấp suất ăn:", labelPct: 36, value: stateObj.repSupplier, extraBlankLines: 1, lineHeightPt: 20, firstLineMax: 48, otherLineMax: 84, marginTopPt: 3, tnFont }) +
+    buildDottedFieldHtml({ label: "- Nội dung vi phạm:", labelPct: 23, value: stateObj.violationContent, extraBlankLines: 5, lineHeightPt: 20, firstLineMax: 60, otherLineMax: 84, marginTopPt: 6, tnFont }) +
+    buildDottedFieldHtml({ label: "- Xác định nguyên nhân:", labelPct: 28, value: stateObj.rootCause, extraBlankLines: 4, lineHeightPt: 20, firstLineMax: 54, otherLineMax: 84, marginTopPt: 6, tnFont }) +
+    buildDottedFieldHtml({ label: "- Hành động khắc phục phòng ngừa:", labelPct: 39, value: stateObj.correctiveAction, extraBlankLines: 5, lineHeightPt: 20, firstLineMax: 46, otherLineMax: 84, marginTopPt: 6, tnFont });
+
+  const dateStr = formatBienBanDateLine(stateObj, false);
+  const s1 = getSigData(stateObj, "sig1");
+  const s2 = getSigData(stateObj, "sig2");
+  const s3 = getSigData(stateObj, "sig3");
+
+  return `
+    <div style="${tnFont} font-size:12.5pt; line-height:1.3;">
+      <p style="margin:0 0 8pt 0; font-size:12pt; font-weight:bold; ${tnFont}">
+        BM.06. KDDLS.03 Biên bản ghi nhận sự cố
+      </p>
+      ${headerHtml}
+      <p style="margin:4pt 0 10pt 0; text-align:center; font-weight:bold; font-size:13.5pt; ${tnFont}">
+        BIÊN BẢN GHI NHẬN SỰ CỐ
+      </p>
+      ${bodyHtml}
+      <p style="margin:10pt 0 6pt 0; text-align:right; font-style:italic; font-size:12pt; padding-right:8pt; ${tnFont}">
+        ${dateStr}
+      </p>
+      <table style="width:100%; border-collapse:collapse; border:none; margin-top:4pt; ${tnFont}" cellspacing="0" cellpadding="0">
+        <tr>
+          ${buildSigCellHtml("Đại diện ĐVCC suất ăn", s1, 33.3, tnFont)}
+          ${buildSigCellHtml("Đại diện đơn vị lâm sàng", s2, 33.4, tnFont)}
+          ${buildSigCellHtml("Đại diện Khoa DDLS", s3, 33.3, tnFont)}
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+/* ==================== XUẤT TÀI LIỆU A4 (CHUNG CHO 10 PHIẾU) ==================== */
 function buildA4DocumentHTML(formObj = currentForm, stateObj = formState) {
   const f = formObj;
+  const tnFont = "font-family:'Times New Roman', Times, serif; mso-fareast-font-family:'Times New Roman'; mso-hansi-font-family:'Times New Roman'; mso-bidi-font-family:'Times New Roman'; color:#000000;";
+
+  if (f.formType === "bien-ban-su-viec") return buildBienBanSuViecHTML(stateObj, tnFont);
+  if (f.formType === "bien-ban-loi-vi-pham") return buildBienBanLoiViPhamHTML(stateObj, tnFont);
+  if (f.formType === "bien-ban-song-chin") return buildBienBanSongChinHTML(stateObj, tnFont);
+  if (f.formType === "bien-ban-su-co") return buildBienBanSuCoHTML(stateObj, tnFont);
+
+  /* GIỮ NGUYÊN 100% FORMAT 6 PHIẾU KIỂM TRA CŨ */
   const sttHeader = f.sttLabel || "STT";
   const checks = stateObj.checks || {};
-  const tnFont = "font-family:'Times New Roman', Times, serif; mso-fareast-font-family:'Times New Roman'; mso-hansi-font-family:'Times New Roman'; mso-bidi-font-family:'Times New Roman'; color:#000000;";
 
   const cellText = (html, sizePt = 12, extraStyle = "") =>
     `<p style="margin:0; padding:0; font-size:${sizePt}pt; line-height:1.3; ${tnFont} ${extraStyle}">${html}</p>`;
@@ -1591,7 +2454,7 @@ function exportWord() {
   triggerWordDownload(buildA4DocumentHTML(currentForm, formState), exportName);
 }
 
-/* DANH SÁCH CHUNG QUA GOOGLE APPS SCRIPT */
+/* ==================== DANH SÁCH CHUNG QUA GOOGLE APPS SCRIPT ==================== */
 function submitToSharedList() {
   saveCurrentState();
   if (!APPS_SCRIPT_URL) {
@@ -1709,7 +2572,7 @@ function renderSharedList() {
         <div class="shared-item-title"><span class="shared-badge">${fac}</span>${escapeHtml(rec.form_title)}${ownerTag}</div>
         <div class="shared-item-meta">
           Tên xuất: <strong>${escapeHtml(rec.export_name || getExportFileNameFor(FORMS.find(x => x.id === rec.form_id), rec.state || {}))}</strong><br/>
-          Người kiểm tra: ${escapeHtml(rec.member || "—")} • Địa điểm: ${escapeHtml(rec.location || "—")}
+          Người kiểm tra / Đại diện: ${escapeHtml(rec.member || "—")} • Địa điểm: ${escapeHtml(rec.location || "—")}
         </div>
         <div class="shared-item-btns">
           <button class="btn-small" onclick="openRecordInEditor('${rec.id}')">Mở / Sửa</button>
