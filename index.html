@@ -1223,7 +1223,7 @@ function initHome() {
   };
 
   renderGroup("Phiếu kiểm tra ATTP & Suất ăn (1 – 6)", checklistForms, 1, false);
-  renderGroup("Biên bản ghi nhận & Định lượng (7 – 10)", bienBanForms, checklistForms.length + 1, true);
+  renderGroup("Biên bản ", bienBanForms, checklistForms.length + 1, true);
 
   const filterSel = document.getElementById("filter-form");
   filterSel.innerHTML = `<option value="">-- Tất cả ${FORMS.length} phiếu &amp; biên bản --</option>`;
