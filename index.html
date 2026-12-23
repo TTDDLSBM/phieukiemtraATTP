@@ -69,10 +69,46 @@
       padding: 14px;
     }
 
+    .device-bar {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--primary-dark);
+    }
+
+    .mode-banner {
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      display: none;
+    }
+    .mode-banner.owner {
+      display: block;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+    .mode-banner.readonly {
+      display: block;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
     .home-actions {
       display: flex;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .btn-shared-open {
@@ -180,6 +216,11 @@
       background: #fff;
       color: var(--text);
     }
+    input[type="text"]:disabled, textarea:disabled, select:disabled {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: not-allowed;
+    }
     .facility-choice {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -200,6 +241,10 @@
       background: #ccfbf1;
       border-color: var(--primary);
       color: var(--primary-dark);
+    }
+    .facility-btn:disabled {
+      opacity: 0.78;
+      cursor: not-allowed;
     }
 
     .filter-row-2 {
@@ -234,6 +279,10 @@
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
+    }
+    .btn-small:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .group-header {
@@ -291,6 +340,7 @@
     }
     .toggle-btn.active-yes { background: var(--yes-bg); border-color: var(--yes); color: var(--yes); }
     .toggle-btn.active-no { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+    .toggle-btn:disabled { cursor: not-allowed; opacity: 0.85; }
 
     /* Bảng nhập Định lượng sống chín */
     .sc-row-card {
@@ -331,9 +381,19 @@
       text-align: center;
     }
 
+    /* Chữ ký & trạng thái khóa */
     .sig-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 640px) { .sig-grid { grid-template-columns: 1fr 1fr; } }
-    .sig-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; background: #f8fafc; }
+    .sig-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+    .sig-box.sig-locked {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
     .sig-box-title {
       font-weight: 700;
       font-size: 13px;
@@ -342,6 +402,27 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sig-status-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 5px;
+    }
+    .sig-status-tag.locked {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .sig-status-tag.unlocked {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .sig-canvas-wrap {
+      position: relative;
+      margin-bottom: 8px;
     }
     canvas.sig-canvas {
       width: 100%;
@@ -351,7 +432,35 @@
       border-radius: 8px;
       touch-action: none;
       display: block;
-      margin-bottom: 8px;
+    }
+    .sig-box.sig-locked canvas.sig-canvas {
+      border-style: solid;
+      border-color: #86efac;
+      pointer-events: none;
+    }
+    .sig-lock-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: rgba(240, 253, 244, 0.12);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 5px 7px;
+      pointer-events: all;
+      cursor: not-allowed;
+    }
+    .sig-lock-pill {
+      background: rgba(22, 101, 52, 0.88);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .btn-sig-pass {
+      background: #fee2e2;
+      color: #b91c1c;
     }
 
     .shared-item {
@@ -392,6 +501,30 @@
       border-radius: 5px;
       margin-left: 6px;
     }
+    .signonly-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 6px;
+    }
+    .sig-progress-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-left: 6px;
+    }
+    .sig-progress-badge.full {
+      background: #dcfce7;
+      color: #166534;
+    }
     .shared-item-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
     .shared-item-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 
@@ -421,7 +554,8 @@
     .btn-sync { background: #0f766e; color: #fff; }
     .btn-pdf { background: #0d9488; color: #fff; }
     .btn-word { background: #1d4ed8; color: #fff; }
-    .btn-clear { background: #fee2e2; color: #b91c1c; flex: 0.65; }
+    .btn-clear { background: #fee2e2; color: #b91c1c; flex: 0.72; }
+    .btn-neutral { background: #e2e8f0; color: #1e293b; flex: 0.72; }
 
     #print-area { display: none; }
 
@@ -465,21 +599,31 @@
 
   <!-- MÀN HÌNH 1: CHỌN PHIẾU -->
   <div id="home-view" class="container">
+    <div class="device-bar">
+      <div>
+        <strong>Thiết bị đăng nhập:</strong> <span id="device-label-display"></span>
+        <span style="opacity:0.75;">(<code id="device-id-display"></code>)</span>
+      </div>
+      <button type="button" class="btn-small" onclick="renameDevice()">Đổi tên thiết bị</button>
+    </div>
+
     <div class="home-actions">
       <button class="btn-shared-open" onclick="openSharedList()">📋 Xem danh sách chung &amp; Xuất hàng loạt</button>
     </div>
     <div class="home-intro">
-      Chọn 1 trong <strong>10 biểu mẫu</strong> (6 phiếu kiểm tra &amp; 4 biên bản) để điền trên điện thoại/máy tính, gửi lên danh sách chung hoặc xuất riêng từng phiếu ra <strong>PDF / Word A4</strong>.
+      Chọn 1 trong <strong>10 biểu mẫu</strong> (6 phiếu kiểm tra &amp; 4 biên bản). Dữ liệu đang nhập tự động lưu trên máy; khi gửi lên danh sách chung, chỉ thiết bị tạo mới sửa được nội dung, còn thiết bị nào cũng có thể ký vào ô trống.
     </div>
     <div id="form-list"></div>
   </div>
 
   <!-- MÀN HÌNH 2: NHẬP LIỆU PHIẾU -->
   <div id="editor-view" class="container" style="display:none;">
+    <div id="mode-banner" class="mode-banner"></div>
+
     <div class="card">
       <div class="section-title">
         <span>Thông tin chung</span>
-        <button class="btn-small" onclick="fillCurrentDateTime()">Điền giờ hiện tại</button>
+        <button id="btn-fill-now" class="btn-small" onclick="fillCurrentDateTime()">Điền giờ hiện tại</button>
       </div>
       <div class="field-group">
         <label>Cơ sở kiểm tra</label>
@@ -517,7 +661,10 @@
     </div>
 
     <div class="card">
-      <div class="section-title"><span>Ký xác nhận</span></div>
+      <div class="section-title">
+        <span>Ký xác nhận</span>
+        <span style="font-size:11.5px; font-weight:600; color:var(--muted); text-transform:none;">Ô đã ký sẽ khóa; cần mật khẩu để xóa ký lại</span>
+      </div>
       <div id="sig-grid-container" class="sig-grid"></div>
     </div>
   </div>
@@ -568,8 +715,8 @@
   </div>
 
   <div id="bottom-bar" class="bottom-bar" style="display:none;">
-    <button class="btn-action btn-clear" onclick="resetCurrentForm()">Làm mới</button>
-    <button class="btn-action btn-sync" onclick="submitToSharedList()">Gửi lên DS chung</button>
+    <button id="btn-bottom-left" class="btn-action btn-clear" onclick="handleBottomLeftAction()">Làm mới</button>
+    <button id="btn-bottom-sync" class="btn-action btn-sync" onclick="submitToSharedList()">Gửi lên DS chung</button>
     <button class="btn-action btn-pdf" onclick="exportPDF()">PDF A4</button>
     <button class="btn-action btn-word" onclick="exportWord()">Word (.doc)</button>
   </div>
@@ -591,6 +738,27 @@ function getOrCreateSenderId() {
 }
 
 const MY_SENDER_ID = getOrCreateSenderId();
+
+function getDeviceLabel() {
+  return localStorage.getItem("attp_device_label") || "Thiết bị này";
+}
+
+function updateDeviceDisplay() {
+  const lblEl = document.getElementById("device-label-display");
+  const idEl = document.getElementById("device-id-display");
+  if (lblEl) lblEl.textContent = getDeviceLabel();
+  if (idEl) idEl.textContent = MY_SENDER_ID;
+}
+
+function renameDevice() {
+  const current = localStorage.getItem("attp_device_label") || "";
+  const next = prompt("Nhập tên thiết bị hoặc họ tên người sử dụng trên máy này:", current);
+  if (next === null) return;
+  const cleaned = next.trim();
+  if (cleaned) localStorage.setItem("attp_device_label", cleaned);
+  else localStorage.removeItem("attp_device_label");
+  updateDeviceDisplay();
+}
 
 const FORMS = [
   /* ==================== 6 PHIẾU KIỂM TRA CŨ (GIỮ NGUYÊN) ==================== */
@@ -1045,7 +1213,7 @@ const FORMS = [
     ]
   },
 
-  /* ==================== 4 BIÊN BẢN MỚI CẬP NHẬT ==================== */
+  /* ==================== 4 BIÊN BẢN ==================== */
   {
     id: "bien-ban-ghi-nhan-su-viec",
     formType: "bien-ban-su-viec",
@@ -1101,6 +1269,14 @@ const sigPads = {};
 let sharedRecords = [];
 let selectedIds = new Set();
 
+/* Trạng thái phân quyền khi mở phiếu từ danh sách chung */
+let editingRecordId = null;        // null = phiếu nháp mới trên máy; string = id phiếu trên DS chung
+let editingRecordOwnerId = "";     // sender_id của thiết bị đã tạo phiếu
+let isContentReadOnly = false;     // true khi thiết bị khác mở phiếu trên DS chung
+let serverLockedSigs = {};         // { key: true } các ô chữ ký đã lưu & khóa trên server
+let unlockedSigPasswords = {};     // { key: "password" } các ô đã xác thực mật khẩu để xóa/ký lại
+let clearedSigKeys = {};           // { key: true } các ô người dùng chủ động xóa sau khi mở khóa
+
 function normalizeFacility(val) {
   return (val === "NB" || val === "HN") ? val : "HN";
 }
@@ -1145,6 +1321,34 @@ function setSigData(stateObj, key, patch) {
   stateObj.sigs[key] = { ...(stateObj.sigs[key] || { name: "", img: "" }), ...patch };
 }
 
+function isSigLocked(key) {
+  return Boolean(serverLockedSigs[key] && !unlockedSigPasswords[key]);
+}
+
+function computeServerLockedSigs(formObj, stateObj) {
+  const map = {};
+  getFormSignatures(formObj).forEach(sig => {
+    const data = getSigData(stateObj, sig.key);
+    const meta = (stateObj.sigMeta && stateObj.sigMeta[sig.key]) || {};
+    if (String(data.img || "").trim() || meta.locked === true) {
+      if (String(data.img || "").trim()) {
+        map[sig.key] = true;
+      }
+    }
+  });
+  return map;
+}
+
+function countSignedSlots(formObj, stateObj) {
+  const sigDefs = getFormSignatures(formObj);
+  let signed = 0;
+  sigDefs.forEach(sig => {
+    const data = getSigData(stateObj || {}, sig.key);
+    if (String(data.img || "").trim()) signed++;
+  });
+  return { signed, total: sigDefs.length };
+}
+
 function createEmptySongChinRows(count = 10) {
   const arr = [];
   for (let i = 0; i < count; i++) {
@@ -1157,11 +1361,18 @@ function updateFacilityButtons() {
   const fac = normalizeFacility(formState.facility);
   const btnHN = document.getElementById("btn-fac-HN");
   const btnNB = document.getElementById("btn-fac-NB");
-  if (btnHN) btnHN.classList.toggle("active", fac === "HN");
-  if (btnNB) btnNB.classList.toggle("active", fac === "NB");
+  if (btnHN) {
+    btnHN.classList.toggle("active", fac === "HN");
+    btnHN.disabled = isContentReadOnly;
+  }
+  if (btnNB) {
+    btnNB.classList.toggle("active", fac === "NB");
+    btnNB.disabled = isContentReadOnly;
+  }
 }
 
 function setFacility(fac) {
+  if (isContentReadOnly) return;
   formState.facility = normalizeFacility(fac);
   updateFacilityButtons();
   saveCurrentState();
@@ -1190,6 +1401,7 @@ function getDraftSummaryNote(formObj) {
 }
 
 function initHome() {
+  updateDeviceDisplay();
   const listEl = document.getElementById("form-list");
   listEl.innerHTML = "";
 
@@ -1208,7 +1420,7 @@ function initHome() {
       const extraNote = getDraftSummaryNote(f);
       const card = document.createElement("div");
       card.className = "form-card";
-      card.onclick = () => openForm(f.id);
+      card.onclick = () => openForm(f.id, null);
       card.innerHTML = `
         <div class="form-card-badge ${isBienBan ? "badge-bb" : ""}">${startIndex + idx}</div>
         <div class="form-card-body">
@@ -1223,7 +1435,7 @@ function initHome() {
   };
 
   renderGroup("Phiếu kiểm tra ATTP & Suất ăn (1 – 6)", checklistForms, 1, false);
-  renderGroup("Biên bản ", bienBanForms, checklistForms.length + 1, true);
+  renderGroup("Biên bản ghi nhận & Định lượng (7 – 10)", bienBanForms, checklistForms.length + 1, true);
 
   const filterSel = document.getElementById("filter-form");
   filterSel.innerHTML = `<option value="">-- Tất cả ${FORMS.length} phiếu &amp; biên bản --</option>`;
@@ -1245,6 +1457,12 @@ function hideAllViews() {
 function goHome() {
   saveCurrentState();
   currentForm = null;
+  editingRecordId = null;
+  editingRecordOwnerId = "";
+  isContentReadOnly = false;
+  serverLockedSigs = {};
+  unlockedSigPasswords = {};
+  clearedSigKeys = {};
   hideAllViews();
   document.getElementById("home-view").style.display = "block";
   document.getElementById("btn-back").style.display = "none";
@@ -1252,11 +1470,62 @@ function goHome() {
   initHome();
 }
 
-function openForm(formId, overrideState = null) {
+function applyEditorPermissionsUI() {
+  const banner = document.getElementById("mode-banner");
+  const btnLeft = document.getElementById("btn-bottom-left");
+  const btnSync = document.getElementById("btn-bottom-sync");
+
+  if (!editingRecordId) {
+    banner.className = "mode-banner";
+    banner.innerHTML = "";
+    btnLeft.textContent = "Làm mới";
+    btnLeft.className = "btn-action btn-clear";
+    btnSync.textContent = "Gửi lên DS chung";
+  } else if (!isContentReadOnly) {
+    banner.className = "mode-banner owner";
+    banner.innerHTML = `<strong>🔓 Phiếu trên danh sách chung (Thiết bị của bạn):</strong> Bạn có quyền chỉnh sửa nội dung và ký tên. Các ô chữ ký đã lưu sẽ được khóa để bảo mật.`;
+    btnLeft.textContent = "Quay lại DS";
+    btnLeft.className = "btn-action btn-neutral";
+    btnSync.textContent = "Lưu cập nhật";
+  } else {
+    banner.className = "mode-banner readonly";
+    banner.innerHTML = `<strong>🔒 Chế độ Chỉ xem nội dung &amp; Ký tên:</strong> Phiếu này do thiết bị khác tạo nên phần nội dung đã bị khóa. Bạn có thể ký vào các ô còn trống và bấm <strong>Lưu chữ ký</strong>.`;
+    btnLeft.textContent = "Quay lại DS";
+    btnLeft.className = "btn-action btn-neutral";
+    btnSync.textContent = "Lưu chữ ký";
+  }
+
+  const contentInputIds = [
+    "inp-member", "inp-location", "inp-hour", "inp-minute",
+    "inp-day", "inp-month", "inp-year", "inp-notes"
+  ];
+  contentInputIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = isContentReadOnly;
+  });
+  const btnNow = document.getElementById("btn-fill-now");
+  if (btnNow) btnNow.disabled = isContentReadOnly;
+  updateFacilityButtons();
+}
+
+function openForm(formId, sharedRecord = null) {
   currentForm = FORMS.find(f => f.id === formId);
   if (!currentForm) return;
 
   const fType = currentForm.formType || "checklist";
+
+  if (sharedRecord && sharedRecord.id) {
+    editingRecordId = String(sharedRecord.id);
+    editingRecordOwnerId = String(sharedRecord.sender_id || (sharedRecord.state && sharedRecord.state.sender_id) || "").trim();
+    isContentReadOnly = !(editingRecordOwnerId && editingRecordOwnerId === MY_SENDER_ID);
+  } else {
+    editingRecordId = null;
+    editingRecordOwnerId = MY_SENDER_ID;
+    isContentReadOnly = false;
+  }
+
+  unlockedSigPasswords = {};
+  clearedSigKeys = {};
 
   hideAllViews();
   document.getElementById("editor-view").style.display = "block";
@@ -1294,6 +1563,7 @@ function openForm(formId, overrideState = null) {
     signLeftImg: "",
     signRightImg: "",
     sigs: {},
+    sigMeta: {},
     repKddls: "",
     repClinical: "",
     repSupplier: "",
@@ -1305,9 +1575,11 @@ function openForm(formId, overrideState = null) {
     sender_id: MY_SENDER_ID
   };
 
-  if (overrideState) {
-    formState = { ...formState, ...overrideState };
+  if (sharedRecord && sharedRecord.state) {
+    formState = { ...formState, ...JSON.parse(JSON.stringify(sharedRecord.state)) };
+    serverLockedSigs = computeServerLockedSigs(currentForm, formState);
   } else {
+    serverLockedSigs = {};
     const saved = localStorage.getItem("attp_draft_" + currentForm.id);
     if (saved) {
       try { formState = { ...formState, ...JSON.parse(saved) }; } catch (e) {}
@@ -1320,9 +1592,11 @@ function openForm(formId, overrideState = null) {
   if (!formState.sigs || typeof formState.sigs !== "object") {
     formState.sigs = {};
   }
+  if (!formState.sigMeta || typeof formState.sigMeta !== "object") {
+    formState.sigMeta = {};
+  }
 
   formState.facility = normalizeFacility(formState.facility);
-  updateFacilityButtons();
 
   document.getElementById("inp-member").value = formState.member || "";
   document.getElementById("inp-location").value = formState.location || "";
@@ -1333,6 +1607,8 @@ function openForm(formId, overrideState = null) {
   document.getElementById("inp-year").value = formState.year || "2026";
   document.getElementById("inp-notes").value = formState.notes || "";
 
+  applyEditorPermissionsUI();
+
   if (isChecklist) {
     document.getElementById("custom-form-container").innerHTML = "";
     renderChecklist();
@@ -1342,13 +1618,16 @@ function openForm(formId, overrideState = null) {
   }
 
   renderSignaturesEditor();
-  setTimeout(() => {
-    getFormSignatures(currentForm).forEach(sig => {
-      const data = getSigData(formState, sig.key);
-      setupSignatureCanvas(sig.key, "sig-canvas-" + sig.key, data.img);
-    });
-  }, 50);
+  setTimeout(initAllSignatureCanvases, 50);
   window.scrollTo(0, 0);
+}
+
+function initAllSignatureCanvases() {
+  if (!currentForm) return;
+  getFormSignatures(currentForm).forEach(sig => {
+    const data = getSigData(formState, sig.key);
+    setupSignatureCanvas(sig.key, "sig-canvas-" + sig.key, data.img);
+  });
 }
 
 function renderSignaturesEditor() {
@@ -1357,15 +1636,33 @@ function renderSignaturesEditor() {
   const sigDefs = getFormSignatures(currentForm);
   sigDefs.forEach(sig => {
     const data = getSigData(formState, sig.key);
+    const locked = isSigLocked(sig.key);
+    const wasUnlocked = Boolean(serverLockedSigs[sig.key] && unlockedSigPasswords[sig.key]);
+
+    const statusTag = locked
+      ? `<span class="sig-status-tag locked">🔒 Đã ký</span>`
+      : (wasUnlocked ? `<span class="sig-status-tag unlocked">🔓 Đã mở khóa ký lại</span>` : "");
+
+    const clearBtnHtml = locked
+      ? `<button type="button" class="btn-small btn-sig-pass" onclick="handleClearSignatureClick('${sig.key}')">🔒 Xóa (Mật khẩu)</button>`
+      : `<button type="button" class="btn-small" onclick="handleClearSignatureClick('${sig.key}')">Xóa chữ ký</button>`;
+
+    const overlayHtml = locked
+      ? `<div class="sig-lock-overlay" title="Ô chữ ký đã khóa. Nhập mật khẩu chỉnh sửa để xóa và ký lại."><span class="sig-lock-pill">Đã khóa chữ ký</span></div>`
+      : "";
+
     const box = document.createElement("div");
-    box.className = "sig-box";
+    box.className = "sig-box" + (locked ? " sig-locked" : "");
     box.innerHTML = `
       <div class="sig-box-title">
-        <span>${escapeHtml(sig.label)}</span>
-        <button type="button" class="btn-small" onclick="clearSignature('${sig.key}')">Xóa chữ ký</button>
+        <span>${escapeHtml(sig.label)}${statusTag}</span>
+        ${clearBtnHtml}
       </div>
-      <canvas id="sig-canvas-${sig.key}" class="sig-canvas"></canvas>
-      <input type="text" id="inp-sign-name-${sig.key}" placeholder="${escapeHtml(sig.placeholder || 'Họ và tên người ký...')}" oninput="saveCurrentState()" />
+      <div class="sig-canvas-wrap">
+        <canvas id="sig-canvas-${sig.key}" class="sig-canvas"></canvas>
+        ${overlayHtml}
+      </div>
+      <input type="text" id="inp-sign-name-${sig.key}" placeholder="${escapeHtml(sig.placeholder || 'Họ và tên người ký...')}" ${locked ? "disabled" : ""} oninput="saveCurrentState()" />
     `;
     container.appendChild(box);
     box.querySelector(`#inp-sign-name-${sig.key}`).value = data.name || "";
@@ -1375,6 +1672,7 @@ function renderSignaturesEditor() {
 function renderCustomFormEditor() {
   const container = document.getElementById("custom-form-container");
   const fType = currentForm.formType;
+  const dis = isContentReadOnly ? "disabled" : "";
 
   if (fType === "bien-ban-su-viec") {
     container.innerHTML = `
@@ -1382,19 +1680,19 @@ function renderCustomFormEditor() {
         <div class="section-title"><span>Nội dung Biên bản ghi nhận sự việc</span></div>
         <div class="field-group">
           <label>Địa điểm</label>
-          <input type="text" id="bb-location" placeholder="Nhập địa điểm xảy ra sự việc..." oninput="saveCurrentState()" />
+          <input type="text" id="bb-location" ${dis} placeholder="Nhập địa điểm xảy ra sự việc..." oninput="saveCurrentState()" />
         </div>
         <div class="field-group">
           <label>Đại diện KDDLS</label>
-          <input type="text" id="bb-rep-kddls" placeholder="Nhập họ tên đại diện Khoa Dinh dưỡng Lâm sàng..." oninput="saveCurrentState()" />
+          <input type="text" id="bb-rep-kddls" ${dis} placeholder="Nhập họ tên đại diện Khoa Dinh dưỡng Lâm sàng..." oninput="saveCurrentState()" />
         </div>
         <div class="field-group">
           <label>Đại diện Công ty cung cấp suất ăn</label>
-          <input type="text" id="bb-rep-supplier" placeholder="Nhập họ tên đại diện Công ty cung cấp suất ăn..." oninput="saveCurrentState()" />
+          <input type="text" id="bb-rep-supplier" ${dis} placeholder="Nhập họ tên đại diện Công ty cung cấp suất ăn..." oninput="saveCurrentState()" />
         </div>
         <div class="field-group" style="margin-bottom:0;">
           <label>Nội dung vi phạm</label>
-          <textarea id="bb-violation" rows="9" placeholder="Nhập chi tiết nội dung vi phạm (để trống sẽ in các dòng chấm chuẩn A4)..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-violation" rows="9" ${dis} placeholder="Nhập chi tiết nội dung vi phạm (để trống sẽ in các dòng chấm chuẩn A4)..." oninput="saveCurrentState()"></textarea>
         </div>
       </div>
     `;
@@ -1411,31 +1709,31 @@ function renderCustomFormEditor() {
         <div class="section-title"><span>Nội dung Biên bản xác nhận lỗi vi phạm</span></div>
         <div class="field-group">
           <label>Địa điểm</label>
-          <input type="text" id="bb-location" placeholder="Nhập địa điểm..." oninput="saveCurrentState()" />
+          <input type="text" id="bb-location" ${dis} placeholder="Nhập địa điểm..." oninput="saveCurrentState()" />
         </div>
         <div class="field-group">
           <label>Đại diện KDDLS</label>
-          <textarea id="bb-rep-kddls" rows="2" placeholder="Nhập đại diện Khoa Dinh dưỡng lâm sàng..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-rep-kddls" rows="2" ${dis} placeholder="Nhập đại diện Khoa Dinh dưỡng lâm sàng..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group">
           <label>Đại diện Đơn vị Dịch vụ</label>
-          <textarea id="bb-rep-supplier" rows="2" placeholder="Nhập đại diện Đơn vị cung cấp Dịch vụ..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-rep-supplier" rows="2" ${dis} placeholder="Nhập đại diện Đơn vị cung cấp Dịch vụ..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group">
           <label>Nội dung vi phạm</label>
-          <textarea id="bb-violation" rows="5" placeholder="Nhập chi tiết nội dung vi phạm..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-violation" rows="5" ${dis} placeholder="Nhập chi tiết nội dung vi phạm..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group">
           <label>Xác định nguyên nhân</label>
-          <textarea id="bb-root-cause" rows="4" placeholder="Nhập nguyên nhân..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-root-cause" rows="4" ${dis} placeholder="Nhập nguyên nhân..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group">
           <label>Điều khoản xử phạt vi phạm trong hợp đồng</label>
-          <textarea id="bb-contract-clause" rows="4" placeholder="Nhập điều khoản xử phạt trong hợp đồng..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-contract-clause" rows="4" ${dis} placeholder="Nhập điều khoản xử phạt trong hợp đồng..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group" style="margin-bottom:0;">
           <label>Hành động khắc phục phòng ngừa</label>
-          <textarea id="bb-corrective" rows="4" placeholder="Nhập biện pháp khắc phục, phòng ngừa..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-corrective" rows="4" ${dis} placeholder="Nhập biện pháp khắc phục, phòng ngừa..." oninput="saveCurrentState()"></textarea>
         </div>
       </div>
     `;
@@ -1455,31 +1753,31 @@ function renderCustomFormEditor() {
         <div class="section-title"><span>Nội dung Biên bản ghi nhận sự cố (BM.06. KDDLS.03)</span></div>
         <div class="field-group">
           <label>Địa điểm</label>
-          <input type="text" id="bb-location" placeholder="Nhập địa điểm xảy ra sự cố..." oninput="saveCurrentState()" />
+          <input type="text" id="bb-location" ${dis} placeholder="Nhập địa điểm xảy ra sự cố..." oninput="saveCurrentState()" />
         </div>
         <div class="field-group">
           <label>Đại diện K.DDLS</label>
-          <input type="text" id="bb-rep-kddls" placeholder="Nhập đại diện Khoa Dinh dưỡng Lâm sàng..." oninput="saveCurrentState()" />
+          <input type="text" id="bb-rep-kddls" ${dis} placeholder="Nhập đại diện Khoa Dinh dưỡng Lâm sàng..." oninput="saveCurrentState()" />
         </div>
         <div class="field-group">
           <label>Đại diện đơn vị lâm sàng</label>
-          <input type="text" id="bb-rep-clinical" placeholder="Nhập đại diện đơn vị lâm sàng..." oninput="saveCurrentState()" />
+          <input type="text" id="bb-rep-clinical" ${dis} placeholder="Nhập đại diện đơn vị lâm sàng..." oninput="saveCurrentState()" />
         </div>
         <div class="field-group">
           <label>Đại diện Cty Cung cấp suất ăn</label>
-          <textarea id="bb-rep-supplier" rows="2" placeholder="Nhập đại diện Công ty cung cấp suất ăn..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-rep-supplier" rows="2" ${dis} placeholder="Nhập đại diện Công ty cung cấp suất ăn..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group">
           <label>Nội dung vi phạm</label>
-          <textarea id="bb-violation" rows="5" placeholder="Nhập nội dung vi phạm / mô tả sự cố..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-violation" rows="5" ${dis} placeholder="Nhập nội dung vi phạm / mô tả sự cố..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group">
           <label>Xác định nguyên nhân</label>
-          <textarea id="bb-root-cause" rows="4" placeholder="Nhập nguyên nhân sự cố..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-root-cause" rows="4" ${dis} placeholder="Nhập nguyên nhân sự cố..." oninput="saveCurrentState()"></textarea>
         </div>
         <div class="field-group" style="margin-bottom:0;">
           <label>Hành động khắc phục phòng ngừa</label>
-          <textarea id="bb-corrective" rows="5" placeholder="Nhập hành động khắc phục phòng ngừa..." oninput="saveCurrentState()"></textarea>
+          <textarea id="bb-corrective" rows="5" ${dis} placeholder="Nhập hành động khắc phục phòng ngừa..." oninput="saveCurrentState()"></textarea>
         </div>
       </div>
     `;
@@ -1494,11 +1792,14 @@ function renderCustomFormEditor() {
   }
 
   if (fType === "bien-ban-song-chin") {
+    const addBtnHtml = isContentReadOnly
+      ? ""
+      : `<button type="button" class="btn-small" style="background:#0f766e; color:#fff;" onclick="addSongChinRow()">+ Thêm dòng</button>`;
     container.innerHTML = `
       <div class="card">
         <div class="section-title">
           <span>Bảng định lượng sống – chín</span>
-          <button type="button" class="btn-small" style="background:#0f766e; color:#fff;" onclick="addSongChinRow()">+ Thêm dòng</button>
+          ${addBtnHtml}
         </div>
         <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
           Nhập <strong>Định lượng sống (kg)</strong> và <strong>Định lượng chín (kg)</strong>, hệ thống tự động tính <strong>Hao hụt (kg)</strong> và <strong>Phần trăm hao hụt (%)</strong> (vẫn cho phép chỉnh tay).
@@ -1527,31 +1828,35 @@ function renderSongChinRows() {
   if (!wrap) return;
   wrap.innerHTML = "";
   const rows = formState.songChinRows || [];
+  const dis = isContentReadOnly ? "disabled" : "";
   rows.forEach((row, idx) => {
+    const delBtn = (!isContentReadOnly && rows.length > 1)
+      ? `<button type="button" class="btn-small" style="background:#fee2e2; color:#b91c1c;" onclick="removeSongChinRow(${idx})">Xóa</button>`
+      : "";
     const div = document.createElement("div");
     div.className = "sc-row-card";
     div.innerHTML = `
       <div class="sc-row-head">
         <span>Dòng ${idx + 1}</span>
-        ${rows.length > 1 ? `<button type="button" class="btn-small" style="background:#fee2e2; color:#b91c1c;" onclick="removeSongChinRow(${idx})">Xóa</button>` : ""}
+        ${delBtn}
       </div>
-      <input type="text" id="sc-name-${idx}" placeholder="Tên món ăn..." oninput="onSongChinFieldInput(${idx}, 'name', this.value)" />
+      <input type="text" id="sc-name-${idx}" ${dis} placeholder="Tên món ăn..." oninput="onSongChinFieldInput(${idx}, 'name', this.value)" />
       <div class="sc-num-grid">
         <div class="sc-num-cell">
           <label>Sống (kg)</label>
-          <input type="text" inputmode="decimal" id="sc-raw-${idx}" placeholder="0" oninput="onSongChinWeightInput(${idx}, 'rawKg', this.value)" />
+          <input type="text" inputmode="decimal" id="sc-raw-${idx}" ${dis} placeholder="0" oninput="onSongChinWeightInput(${idx}, 'rawKg', this.value)" />
         </div>
         <div class="sc-num-cell">
           <label>Chín (kg)</label>
-          <input type="text" inputmode="decimal" id="sc-cooked-${idx}" placeholder="0" oninput="onSongChinWeightInput(${idx}, 'cookedKg', this.value)" />
+          <input type="text" inputmode="decimal" id="sc-cooked-${idx}" ${dis} placeholder="0" oninput="onSongChinWeightInput(${idx}, 'cookedKg', this.value)" />
         </div>
         <div class="sc-num-cell">
           <label>Hao hụt (kg)</label>
-          <input type="text" inputmode="decimal" id="sc-loss-${idx}" placeholder="Tự tính" oninput="onSongChinFieldInput(${idx}, 'lossKg', this.value)" />
+          <input type="text" inputmode="decimal" id="sc-loss-${idx}" ${dis} placeholder="Tự tính" oninput="onSongChinFieldInput(${idx}, 'lossKg', this.value)" />
         </div>
         <div class="sc-num-cell">
           <label>Hao hụt (%)</label>
-          <input type="text" inputmode="decimal" id="sc-pct-${idx}" placeholder="Tự tính" oninput="onSongChinFieldInput(${idx}, 'lossPct', this.value)" />
+          <input type="text" inputmode="decimal" id="sc-pct-${idx}" ${dis} placeholder="Tự tính" oninput="onSongChinFieldInput(${idx}, 'lossPct', this.value)" />
         </div>
       </div>
     `;
@@ -1565,12 +1870,13 @@ function renderSongChinRows() {
 }
 
 function onSongChinFieldInput(idx, field, val) {
-  if (!formState.songChinRows[idx]) return;
+  if (isContentReadOnly || !formState.songChinRows[idx]) return;
   formState.songChinRows[idx][field] = val;
   saveCurrentState();
 }
 
 function onSongChinWeightInput(idx, field, val) {
+  if (isContentReadOnly) return;
   const row = formState.songChinRows[idx];
   if (!row) return;
   row[field] = val;
@@ -1589,19 +1895,21 @@ function onSongChinWeightInput(idx, field, val) {
 }
 
 function addSongChinRow() {
+  if (isContentReadOnly) return;
   formState.songChinRows.push({ name: "", rawKg: "", cookedKg: "", lossKg: "", lossPct: "" });
   renderSongChinRows();
   saveCurrentState();
 }
 
 function removeSongChinRow(idx) {
-  if (formState.songChinRows.length <= 1) return;
+  if (isContentReadOnly || formState.songChinRows.length <= 1) return;
   formState.songChinRows.splice(idx, 1);
   renderSongChinRows();
   saveCurrentState();
 }
 
 function fillCurrentDateTime() {
+  if (isContentReadOnly) return;
   const now = new Date();
   document.getElementById("inp-hour").value = String(now.getHours()).padStart(2, "0");
   document.getElementById("inp-minute").value = String(now.getMinutes()).padStart(2, "0");
@@ -1640,6 +1948,7 @@ function renderChecklist() {
 
 function createCheckItemEl(item) {
   const val = formState.checks[item.id] || "";
+  const dis = isContentReadOnly ? "disabled" : "";
   const div = document.createElement("div");
   div.className = "check-item";
   const sttHtml = item.stt ? `<span class="check-stt">${item.stt}</span>` : "";
@@ -1647,14 +1956,15 @@ function createCheckItemEl(item) {
   div.innerHTML = `
     <div class="check-item-text">${sttHtml}${textHtml}</div>
     <div class="check-actions">
-      <button type="button" class="toggle-btn ${val === 'yes' ? 'active-yes' : ''}" onclick="toggleCheck('${item.id}', 'yes', this)">✓ Có</button>
-      <button type="button" class="toggle-btn ${val === 'no' ? 'active-no' : ''}" onclick="toggleCheck('${item.id}', 'no', this)">✕ Không</button>
+      <button type="button" ${dis} class="toggle-btn ${val === 'yes' ? 'active-yes' : ''}" onclick="toggleCheck('${item.id}', 'yes', this)">✓ Có</button>
+      <button type="button" ${dis} class="toggle-btn ${val === 'no' ? 'active-no' : ''}" onclick="toggleCheck('${item.id}', 'no', this)">✕ Không</button>
     </div>
   `;
   return div;
 }
 
 function toggleCheck(itemId, choice, btnEl) {
+  if (isContentReadOnly) return;
   if (formState.checks[itemId] === choice) delete formState.checks[itemId];
   else formState.checks[itemId] = choice;
   const btns = btnEl.parentElement.querySelectorAll(".toggle-btn");
@@ -1667,56 +1977,75 @@ function saveCurrentState() {
   if (!currentForm) return;
   const fType = currentForm.formType || "checklist";
 
-  formState.facility = normalizeFacility(formState.facility);
-  formState.hour = document.getElementById("inp-hour").value;
-  formState.minute = document.getElementById("inp-minute").value;
-  formState.day = document.getElementById("inp-day").value;
-  formState.month = document.getElementById("inp-month").value;
-  formState.year = document.getElementById("inp-year").value;
-
+  // Luôn cập nhật tên người ký cho các ô KHÔNG bị khóa
   getFormSignatures(currentForm).forEach(sig => {
-    const inp = document.getElementById("inp-sign-name-" + sig.key);
-    if (inp) setSigData(formState, sig.key, { name: inp.value });
+    if (!isSigLocked(sig.key)) {
+      const inp = document.getElementById("inp-sign-name-" + sig.key);
+      if (inp) setSigData(formState, sig.key, { name: inp.value });
+    }
   });
 
-  if (fType === "checklist") {
-    formState.member = document.getElementById("inp-member").value;
-    formState.location = document.getElementById("inp-location").value;
-    formState.notes = document.getElementById("inp-notes").value;
-  } else if (fType === "bien-ban-song-chin") {
-    formState.location = document.getElementById("inp-location").value;
-    const kddlsExec = getSigData(formState, "sig3").name;
-    const kddlsLead = getSigData(formState, "sig4").name;
-    formState.member = kddlsExec || kddlsLead || "";
-  } else {
-    const elLoc = document.getElementById("bb-location");
-    const elKddls = document.getElementById("bb-rep-kddls");
-    const elClin = document.getElementById("bb-rep-clinical");
-    const elSup = document.getElementById("bb-rep-supplier");
-    const elVio = document.getElementById("bb-violation");
-    const elCause = document.getElementById("bb-root-cause");
-    const elClause = document.getElementById("bb-contract-clause");
-    const elCorr = document.getElementById("bb-corrective");
+  // Chỉ cập nhật phần nội dung khi thiết bị có quyền sửa nội dung
+  if (!isContentReadOnly) {
+    formState.facility = normalizeFacility(formState.facility);
+    formState.hour = document.getElementById("inp-hour").value;
+    formState.minute = document.getElementById("inp-minute").value;
+    formState.day = document.getElementById("inp-day").value;
+    formState.month = document.getElementById("inp-month").value;
+    formState.year = document.getElementById("inp-year").value;
 
-    if (elLoc) formState.location = elLoc.value;
-    if (elKddls) formState.repKddls = elKddls.value;
-    if (elClin) formState.repClinical = elClin.value;
-    if (elSup) formState.repSupplier = elSup.value;
-    if (elVio) formState.violationContent = elVio.value;
-    if (elCause) formState.rootCause = elCause.value;
-    if (elClause) formState.contractClause = elClause.value;
-    if (elCorr) formState.correctiveAction = elCorr.value;
-    formState.member = (formState.repKddls || "").trim();
+    if (fType === "checklist") {
+      formState.member = document.getElementById("inp-member").value;
+      formState.location = document.getElementById("inp-location").value;
+      formState.notes = document.getElementById("inp-notes").value;
+    } else if (fType === "bien-ban-song-chin") {
+      formState.location = document.getElementById("inp-location").value;
+      const kddlsExec = getSigData(formState, "sig3").name;
+      const kddlsLead = getSigData(formState, "sig4").name;
+      formState.member = kddlsExec || kddlsLead || "";
+    } else {
+      const elLoc = document.getElementById("bb-location");
+      const elKddls = document.getElementById("bb-rep-kddls");
+      const elClin = document.getElementById("bb-rep-clinical");
+      const elSup = document.getElementById("bb-rep-supplier");
+      const elVio = document.getElementById("bb-violation");
+      const elCause = document.getElementById("bb-root-cause");
+      const elClause = document.getElementById("bb-contract-clause");
+      const elCorr = document.getElementById("bb-corrective");
+
+      if (elLoc) formState.location = elLoc.value;
+      if (elKddls) formState.repKddls = elKddls.value;
+      if (elClin) formState.repClinical = elClin.value;
+      if (elSup) formState.repSupplier = elSup.value;
+      if (elVio) formState.violationContent = elVio.value;
+      if (elCause) formState.rootCause = elCause.value;
+      if (elClause) formState.contractClause = elClause.value;
+      if (elCorr) formState.correctiveAction = elCorr.value;
+      formState.member = (formState.repKddls || "").trim();
+    }
   }
 
-  formState.sender_id = MY_SENDER_ID;
-  localStorage.setItem("attp_draft_" + currentForm.id, JSON.stringify(formState));
+  // Giữ nguyên tính năng tự động lưu nháp trên máy cho phiếu mới (không ghi đè khi mở phiếu từ DS chung)
+  if (!editingRecordId) {
+    formState.sender_id = MY_SENDER_ID;
+    localStorage.setItem("attp_draft_" + currentForm.id, JSON.stringify(formState));
+  }
+}
+
+function handleBottomLeftAction() {
+  if (editingRecordId) {
+    openSharedList();
+  } else {
+    resetCurrentForm();
+  }
 }
 
 function resetCurrentForm() {
-  if (!confirm("Xóa toàn bộ nội dung đang nhập của phiếu này?")) return;
+  if (!confirm("Xóa toàn bộ nội dung đang nhập của phiếu nháp này?")) return;
   localStorage.removeItem("attp_draft_" + currentForm.id);
-  openForm(currentForm.id, { facility: formState.facility });
+  const keepFac = formState.facility;
+  openForm(currentForm.id, null);
+  setFacility(keepFac);
 }
 
 function setupSignatureCanvas(key, canvasId, existingDataUrl) {
@@ -1751,6 +2080,7 @@ function setupSignatureCanvas(key, canvasId, existingDataUrl) {
   }
 
   function start(e) {
+    if (isSigLocked(key)) return;
     drawing = true;
     hasStroke = true;
     const pos = getPos(e);
@@ -1760,7 +2090,7 @@ function setupSignatureCanvas(key, canvasId, existingDataUrl) {
   }
 
   function move(e) {
-    if (!drawing) return;
+    if (!drawing || isSigLocked(key)) return;
     const pos = getPos(e);
     ctx.lineTo(pos.x, pos.y);
     ctx.stroke();
@@ -1770,9 +2100,10 @@ function setupSignatureCanvas(key, canvasId, existingDataUrl) {
   function end() {
     if (!drawing) return;
     drawing = false;
-    if (hasStroke) {
+    if (hasStroke && !isSigLocked(key)) {
       const dataUrl = canvas.toDataURL("image/png");
       setSigData(formState, key, { img: dataUrl });
+      delete clearedSigKeys[key];
       saveCurrentState();
     }
   }
@@ -1788,12 +2119,59 @@ function setupSignatureCanvas(key, canvasId, existingDataUrl) {
   sigPads[key] = { canvas, ctx, rect };
 }
 
-function clearSignature(key) {
+function clearSignatureImmediate(key) {
   const pad = sigPads[key];
-  if (!pad) return;
-  pad.ctx.clearRect(0, 0, pad.rect.width, pad.rect.height);
+  if (pad) {
+    pad.ctx.clearRect(0, 0, pad.rect.width, pad.rect.height);
+  }
   setSigData(formState, key, { img: "" });
+  if (serverLockedSigs[key]) {
+    clearedSigKeys[key] = true;
+  }
   saveCurrentState();
+}
+
+function handleClearSignatureClick(key) {
+  // Nếu ô chưa bị khóa trên server (nháp hoặc mới vẽ chưa lưu, hoặc vừa mở khóa) -> xóa ngay
+  if (!isSigLocked(key)) {
+    clearSignatureImmediate(key);
+    return;
+  }
+
+  // Ô chữ ký đã khóa -> bắt buộc nhập mật khẩu chỉnh sửa và xác thực qua Apps Script
+  const entered = prompt("Chữ ký này đã được khóa. Vui lòng nhập mật khẩu chỉnh sửa để xóa và ký lại:");
+  if (entered === null) return;
+  const password = entered.trim();
+  if (!password) {
+    alert("Vui lòng nhập mật khẩu chỉnh sửa.");
+    return;
+  }
+
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "verify_password",
+      password: password
+    })
+  })
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.ok && res.verified === true) {
+        unlockedSigPasswords[key] = password;
+        clearedSigKeys[key] = true;
+        setSigData(formState, key, { img: "" });
+        renderSignaturesEditor();
+        setTimeout(initAllSignatureCanvases, 30);
+        alert("Mật khẩu hợp lệ! Đã xóa chữ ký cũ và mở khóa ô này. Bạn hãy ký lại rồi bấm Lưu để cập nhật lên danh sách chung.");
+      } else if (res && res.ok && res.verified === undefined) {
+        alert("Apps Script chưa được triển khai phiên bản mới. Vui lòng cập nhật mã Apps Script và Deploy bản mới (New version).");
+      } else {
+        alert((res && res.error) ? res.error : "Mật khẩu chỉnh sửa không đúng.");
+      }
+    })
+    .catch(() => {
+      alert("Không kết nối được tới Google Apps Script để xác thực mật khẩu.");
+    });
 }
 
 function pad2(val) {
@@ -1830,7 +2208,7 @@ function dotFill(val, minDots) {
   return ".".repeat(minDots);
 }
 
-/* ==================== HỖ TRỢ XUẤT A4 CHO 4 BIÊN BẢN MỚI ==================== */
+/* ==================== HỖ TRỢ XUẤT A4 CHO 4 BIÊN BẢN ==================== */
 function wrapTextToLines(text, firstLineMax, otherLineMax) {
   const raw = String(text || "").replace(/\r\n/g, "\n");
   if (!raw.trim()) return [""];
@@ -2201,7 +2579,6 @@ function buildA4DocumentHTML(formObj = currentForm, stateObj = formState) {
   if (f.formType === "bien-ban-song-chin") return buildBienBanSongChinHTML(stateObj, tnFont);
   if (f.formType === "bien-ban-su-co") return buildBienBanSuCoHTML(stateObj, tnFont);
 
-  /* GIỮ NGUYÊN 100% FORMAT 6 PHIẾU KIỂM TRA CŨ */
   const sttHeader = f.sttLabel || "STT";
   const checks = stateObj.checks || {};
 
@@ -2461,19 +2838,45 @@ function submitToSharedList() {
     alert("Bạn chưa cấu hình APPS_SCRIPT_URL.");
     return;
   }
+
   const fac = normalizeFacility(formState.facility);
-  const stateWithSender = { ...formState, facility: fac, sender_id: MY_SENDER_ID };
-  const payload = {
-    action: "create",
-    created_at: new Date().toISOString(),
-    form_id: currentForm.id,
-    form_title: currentForm.title,
-    member: formState.member || "",
-    location: `[${fac}] ${formState.location || ""}`.trim(),
-    export_name: getExportFileNameFor(currentForm, stateWithSender),
-    sender_id: MY_SENDER_ID,
-    state: stateWithSender
+  const btnSync = document.getElementById("btn-bottom-sync");
+  const prevBtnText = btnSync ? btnSync.textContent : "";
+  if (btnSync) {
+    btnSync.disabled = true;
+    btnSync.textContent = "Đang lưu...";
+  }
+
+  const isUpdate = Boolean(editingRecordId);
+  const stateToSend = {
+    ...formState,
+    facility: fac,
+    sender_id: isUpdate ? (editingRecordOwnerId || MY_SENDER_ID) : MY_SENDER_ID
   };
+
+  const payload = isUpdate
+    ? {
+        action: "update",
+        id: editingRecordId,
+        sender_id: MY_SENDER_ID,
+        member: formState.member || "",
+        location: `[${fac}] ${formState.location || ""}`.trim(),
+        export_name: getExportFileNameFor(currentForm, stateToSend),
+        sig_unlock_passwords: unlockedSigPasswords,
+        cleared_sig_keys: clearedSigKeys,
+        state: stateToSend
+      }
+    : {
+        action: "create",
+        created_at: new Date().toISOString(),
+        form_id: currentForm.id,
+        form_title: currentForm.title,
+        member: formState.member || "",
+        location: `[${fac}] ${formState.location || ""}`.trim(),
+        export_name: getExportFileNameFor(currentForm, stateToSend),
+        sender_id: MY_SENDER_ID,
+        state: stateToSend
+      };
 
   fetch(APPS_SCRIPT_URL, {
     method: "POST",
@@ -2482,17 +2885,70 @@ function submitToSharedList() {
     .then(r => r.json())
     .then(res => {
       if (res && res.ok) {
-        alert(`Đã gửi phiếu cơ sở ${fac} lên danh sách chung thành công.`);
+        if (isUpdate && !res.updated) {
+          alert("Lưu ý: Google Apps Script chưa được triển khai phiên bản mới nên đã tạo dòng mới thay vì cập nhật. Hãy Deploy phiên bản mới (New version) cho Apps Script.");
+        }
+        const savedState = (res.state && typeof res.state === "object") ? res.state : stateToSend;
+        formState = { ...formState, ...savedState };
+
+        if (!isUpdate && res.id) {
+          editingRecordId = String(res.id);
+          editingRecordOwnerId = MY_SENDER_ID;
+          isContentReadOnly = false;
+        }
+
+        // Khóa ngay các ô chữ ký đã lưu lên server & xóa mật khẩu tạm trong bộ nhớ
+        serverLockedSigs = computeServerLockedSigs(currentForm, formState);
+        unlockedSigPasswords = {};
+        clearedSigKeys = {};
+
+        // Đồng bộ lại cache sharedRecords nếu có
+        if (editingRecordId) {
+          const idx = sharedRecords.findIndex(r => String(r.id) === String(editingRecordId));
+          if (idx >= 0) {
+            sharedRecords[idx] = {
+              ...sharedRecords[idx],
+              member: res.member !== undefined ? res.member : sharedRecords[idx].member,
+              location: res.location !== undefined ? res.location : sharedRecords[idx].location,
+              export_name: res.export_name || sharedRecords[idx].export_name,
+              state: formState
+            };
+          }
+        }
+
+        applyEditorPermissionsUI();
+        renderSignaturesEditor();
+        setTimeout(initAllSignatureCanvases, 30);
+
+        if (isUpdate) {
+          alert(isContentReadOnly
+            ? "Đã lưu chữ ký lên danh sách chung thành công. Ô chữ ký vừa ký đã được khóa."
+            : "Đã cập nhật phiếu lên danh sách chung thành công.");
+        } else {
+          alert(`Đã gửi phiếu cơ sở ${fac} lên danh sách chung thành công.`);
+        }
       } else {
-        alert("Gửi chưa thành công: " + (res && res.error ? res.error : "Lỗi không xác định"));
+        alert("Lưu chưa thành công: " + (res && res.error ? res.error : "Lỗi không xác định"));
       }
     })
-    .catch(() => alert("Không kết nối được tới Google Apps Script. Kiểm tra lại URL và quyền triển khai."));
+    .catch(() => alert("Không kết nối được tới Google Apps Script. Kiểm tra lại URL và quyền triển khai."))
+    .finally(() => {
+      if (btnSync) {
+        btnSync.disabled = false;
+        applyEditorPermissionsUI();
+      }
+    });
 }
 
 function openSharedList() {
   saveCurrentState();
   currentForm = null;
+  editingRecordId = null;
+  editingRecordOwnerId = "";
+  isContentReadOnly = false;
+  serverLockedSigs = {};
+  unlockedSigPasswords = {};
+  clearedSigKeys = {};
   hideAllViews();
   document.getElementById("shared-view").style.display = "block";
   document.getElementById("btn-back").style.display = "inline-block";
@@ -2562,20 +3018,32 @@ function renderSharedList() {
     const checked = selectedIds.has(rec.id) ? "checked" : "";
     const fac = normalizeFacility(rec.facility);
     const isMine = Boolean(rec.sender_id && rec.sender_id === MY_SENDER_ID);
-    const ownerTag = isMine ? `<span class="owner-badge">Phiếu của máy này</span>` : "";
+    const roleTag = isMine
+      ? `<span class="owner-badge">Phiếu của máy này</span>`
+      : `<span class="signonly-badge">Chỉ xem &amp; Ký tên</span>`;
+
+    const formDef = FORMS.find(x => x.id === rec.form_id);
+    let sigTag = "";
+    if (formDef) {
+      const counts = countSignedSlots(formDef, rec.state || {});
+      const isFull = counts.signed >= counts.total;
+      sigTag = `<span class="sig-progress-badge ${isFull ? "full" : ""}">Ký: ${counts.signed}/${counts.total}${isFull ? " ✓" : ""}</span>`;
+    }
+
+    const openBtnLabel = isMine ? "Mở / Sửa" : "Xem / Ký tên";
 
     const row = document.createElement("div");
     row.className = "shared-item";
     row.innerHTML = `
       <input type="checkbox" ${checked} onchange="toggleSelectRecord('${rec.id}', this.checked)" />
       <div class="shared-item-main">
-        <div class="shared-item-title"><span class="shared-badge">${fac}</span>${escapeHtml(rec.form_title)}${ownerTag}</div>
+        <div class="shared-item-title"><span class="shared-badge">${fac}</span>${escapeHtml(rec.form_title)}${roleTag}${sigTag}</div>
         <div class="shared-item-meta">
-          Tên xuất: <strong>${escapeHtml(rec.export_name || getExportFileNameFor(FORMS.find(x => x.id === rec.form_id), rec.state || {}))}</strong><br/>
+          Tên xuất: <strong>${escapeHtml(rec.export_name || getExportFileNameFor(formDef, rec.state || {}))}</strong><br/>
           Người kiểm tra / Đại diện: ${escapeHtml(rec.member || "—")} • Địa điểm: ${escapeHtml(rec.location || "—")}
         </div>
         <div class="shared-item-btns">
-          <button class="btn-small" onclick="openRecordInEditor('${rec.id}')">Mở / Sửa</button>
+          <button class="btn-small" style="background:#0f766e; color:#fff;" onclick="openRecordInEditor('${rec.id}')">${openBtnLabel}</button>
           <button class="btn-small" onclick="exportSingleRecordWord('${rec.id}')">Tải Word</button>
           <button class="btn-small" onclick="exportSingleRecordPDF('${rec.id}')">In / PDF</button>
           <button class="btn-small" style="background:#fee2e2; color:#b91c1c;" onclick="deleteSharedRecord('${rec.id}')">${isMine ? "Xóa phiếu" : "Xóa (PIN)"}</button>
@@ -2608,7 +3076,7 @@ function updateSelectedCount() {
 function openRecordInEditor(id) {
   const rec = sharedRecords.find(r => r.id === id);
   if (!rec) return;
-  openForm(rec.form_id, rec.state || {});
+  openForm(rec.form_id, rec);
 }
 
 function exportSingleRecordWord(id) {
